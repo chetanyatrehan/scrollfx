@@ -1,0 +1,183 @@
+import {
+  type ResolvedOptions,
+  readElementOptions,
+  resolveGlobalOptions,
+  type ScrollfxOptions,
+} from "./options";
+
+const READY_CLASS = "sfx-ready";
+const IN_CLASS = "sfx-in";
+const SELECTOR = "[data-scrollfx],[data-aos]";
+
+type StyledElement = HTMLElement | SVGElement;
+
+interface TrackedElement {
+  once: boolean;
+  offsetObserver: IntersectionObserver;
+  /** True when the engine copied `data-aos` into `data-scrollfx`, so destroy() can undo it. */
+  copiedAosName: boolean;
+}
+
+interface EngineState {
+  defaults: ResolvedOptions;
+  /** Every element the engine has touched, including `once` elements that are already shown. */
+  tracked: Map<StyledElement, TrackedElement>;
+  /** One observer per offset, because IntersectionObserver margins are fixed per observer. */
+  offsetObservers: Map<number, IntersectionObserver>;
+  /**
+   * Watches the plain viewport. It reveals elements that are fully visible but
+   * can never cross the offset line (for example, a short element at the very
+   * end of the page), and resets elements that leave through the bottom.
+   */
+  viewportObserver: IntersectionObserver;
+  mutationObserver: MutationObserver | undefined;
+}
+
+let state: EngineState | null = null;
+
+function isStyled(element: Element): element is StyledElement {
+  return element instanceof HTMLElement || element instanceof SVGElement;
+}
+
+function stopObserving(element: StyledElement, entry: TrackedElement): void {
+  entry.offsetObserver.unobserve(element);
+  state?.viewportObserver.unobserve(element);
+}
+
+function reveal(element: Element): void {
+  if (!isStyled(element)) return;
+  element.classList.add(IN_CLASS);
+  const entry = state?.tracked.get(element);
+  if (entry?.once) stopObserving(element, entry);
+}
+
+function onOffsetChange(entries: IntersectionObserverEntry[]): void {
+  for (const entry of entries) {
+    if (entry.isIntersecting) reveal(entry.target);
+  }
+}
+
+function onViewportChange(entries: IntersectionObserverEntry[]): void {
+  for (const entry of entries) {
+    if (entry.intersectionRatio >= 1) {
+      reveal(entry.target);
+    } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+      // Below the viewport: reset so it animates again when scrolled back into view.
+      // Elements that left through the top stay visible, like in AOS.
+      entry.target.classList.remove(IN_CLASS);
+    }
+  }
+}
+
+function getOffsetObserver(current: EngineState, offset: number): IntersectionObserver {
+  let observer = current.offsetObservers.get(offset);
+  if (!observer) {
+    observer = new IntersectionObserver(onOffsetChange, {
+      rootMargin: `0px 0px ${-offset}px 0px`,
+    });
+    current.offsetObservers.set(offset, observer);
+  }
+  return observer;
+}
+
+function track(element: Element): void {
+  if (!state || !isStyled(element) || state.tracked.has(element)) return;
+
+  const aosName = element.getAttribute("data-aos");
+  const copiedAosName = !element.hasAttribute("data-scrollfx") && aosName !== null;
+  if (copiedAosName) element.setAttribute("data-scrollfx", aosName);
+
+  const options = readElementOptions(element, state.defaults);
+  element.style.setProperty("--sfx-duration", `${options.duration}ms`);
+  element.style.setProperty("--sfx-delay", `${options.delay}ms`);
+  element.style.setProperty("--sfx-easing", options.easing);
+
+  const offsetObserver = getOffsetObserver(state, options.offset);
+  state.tracked.set(element, { once: options.once, offsetObserver, copiedAosName });
+  offsetObserver.observe(element);
+  state.viewportObserver.observe(element);
+}
+
+/** Forgets an element. With `restore`, also removes everything the engine added to it. */
+function untrack(element: Element, restore: boolean): void {
+  if (!state || !isStyled(element)) return;
+  const entry = state.tracked.get(element);
+  if (!entry) return;
+
+  stopObserving(element, entry);
+  state.tracked.delete(element);
+
+  if (restore) {
+    element.classList.remove(IN_CLASS);
+    element.style.removeProperty("--sfx-duration");
+    element.style.removeProperty("--sfx-delay");
+    element.style.removeProperty("--sfx-easing");
+    if (entry.copiedAosName) element.removeAttribute("data-scrollfx");
+  }
+}
+
+function forEachMatch(node: Node, callback: (element: Element) => void): void {
+  if (!(node instanceof Element)) return;
+  if (node.matches(SELECTOR)) callback(node);
+  for (const element of node.querySelectorAll(SELECTOR)) callback(element);
+}
+
+function onMutations(records: MutationRecord[]): void {
+  for (const record of records) {
+    for (const node of record.addedNodes) forEachMatch(node, track);
+    for (const node of record.removedNodes) {
+      forEachMatch(node, (element) => {
+        // A node that was only moved is still in the document; keep tracking it.
+        if (!element.isConnected) untrack(element, false);
+      });
+    }
+  }
+}
+
+/**
+ * Starts animating every `[data-scrollfx]` and `[data-aos]` element on the page.
+ *
+ * Elements added to the page later are picked up automatically. Calling `init()`
+ * again restarts with the new options. Does nothing during server-side rendering
+ * or in browsers without IntersectionObserver, where content is simply shown.
+ *
+ * @example
+ * init({ duration: 600, once: true });
+ */
+export function init(options: ScrollfxOptions = {}): void {
+  if (typeof document === "undefined" || typeof IntersectionObserver === "undefined") return;
+  destroy();
+
+  state = {
+    defaults: resolveGlobalOptions(options),
+    tracked: new Map(),
+    offsetObservers: new Map(),
+    viewportObserver: new IntersectionObserver(onViewportChange, { threshold: [0, 1] }),
+    mutationObserver:
+      typeof MutationObserver === "undefined" ? undefined : new MutationObserver(onMutations),
+  };
+
+  document.documentElement.classList.add(READY_CLASS);
+  refresh();
+  state.mutationObserver?.observe(document.documentElement, { childList: true, subtree: true });
+}
+
+/**
+ * Looks for elements the engine has not seen yet. New elements are found
+ * automatically, so this is only needed in browsers without MutationObserver.
+ */
+export function refresh(): void {
+  if (!state) return;
+  for (const element of document.querySelectorAll(SELECTOR)) track(element);
+}
+
+/** Stops all observers and restores every element to its original state. */
+export function destroy(): void {
+  if (!state) return;
+  for (const element of [...state.tracked.keys()]) untrack(element, true);
+  for (const observer of state.offsetObservers.values()) observer.disconnect();
+  state.viewportObserver.disconnect();
+  state.mutationObserver?.disconnect();
+  document.documentElement.classList.remove(READY_CLASS);
+  state = null;
+}
