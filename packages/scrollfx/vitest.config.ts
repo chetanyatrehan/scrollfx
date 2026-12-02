@@ -5,5 +5,8 @@ export default defineConfig({
     // jsdom gives tests a document and window, which the scroll engine needs.
     environment: "jsdom",
     include: ["tests/**/*.test.ts"],
+    // Vitest replaces CSS imports with empty strings by default; the style
+    // tests read the real stylesheet.
+    css: { include: [/src\/style\.css/] },
   },
 });

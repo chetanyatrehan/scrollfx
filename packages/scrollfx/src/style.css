@@ -1,5 +1,137 @@
 /*
  * scrollfx styles.
- * Animation rules arrive in Milestone 1; this file exists so the
- * "@chetanyatrehan/scrollfx/style.css" export is stable from the first release.
+ *
+ * Elements are only hidden once init() adds .sfx-ready to <html>, so content
+ * stays visible if JavaScript fails or is disabled. The engine sets
+ * --sfx-duration, --sfx-delay and --sfx-easing on every tracked element, and
+ * adds .sfx-in when the element should be shown.
+ *
+ * Only opacity and transform are animated: browsers run both on the compositor
+ * without layout or paint work, which keeps scrolling smooth.
  */
+
+.sfx-ready [data-scrollfx] {
+  transition-property: opacity, transform;
+  transition-duration: var(--sfx-duration, 900ms);
+  transition-delay: var(--sfx-delay, 0ms);
+  transition-timing-function: var(--sfx-easing, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+
+/* Fade */
+.sfx-ready [data-scrollfx^="fade"] {
+  opacity: 0;
+}
+.sfx-ready [data-scrollfx="fade-up"] {
+  transform: translate3d(0, 50px, 0);
+}
+.sfx-ready [data-scrollfx="fade-down"] {
+  transform: translate3d(0, -50px, 0);
+}
+.sfx-ready [data-scrollfx="fade-left"] {
+  transform: translate3d(60px, 0, 0);
+}
+.sfx-ready [data-scrollfx="fade-right"] {
+  transform: translate3d(-60px, 0, 0);
+}
+.sfx-ready [data-scrollfx="fade-up-right"] {
+  transform: translate3d(-50px, 50px, 0);
+}
+.sfx-ready [data-scrollfx="fade-up-left"] {
+  transform: translate3d(50px, 50px, 0);
+}
+.sfx-ready [data-scrollfx="fade-down-right"] {
+  transform: translate3d(-50px, -50px, 0);
+}
+.sfx-ready [data-scrollfx="fade-down-left"] {
+  transform: translate3d(50px, -50px, 0);
+}
+
+/* Zoom */
+.sfx-ready [data-scrollfx^="zoom"] {
+  opacity: 0;
+}
+.sfx-ready [data-scrollfx="zoom-in"] {
+  transform: scale(0.6);
+}
+.sfx-ready [data-scrollfx="zoom-in-up"] {
+  transform: translate3d(0, 60px, 0) scale(0.6);
+}
+.sfx-ready [data-scrollfx="zoom-in-down"] {
+  transform: translate3d(0, -60px, 0) scale(0.6);
+}
+.sfx-ready [data-scrollfx="zoom-in-left"] {
+  transform: translate3d(60px, 0, 0) scale(0.6);
+}
+.sfx-ready [data-scrollfx="zoom-in-right"] {
+  transform: translate3d(-60px, 0, 0) scale(0.6);
+}
+.sfx-ready [data-scrollfx="zoom-out"] {
+  transform: scale(1.4);
+}
+.sfx-ready [data-scrollfx="zoom-out-up"] {
+  transform: translate3d(0, 60px, 0) scale(1.4);
+}
+.sfx-ready [data-scrollfx="zoom-out-down"] {
+  transform: translate3d(0, -60px, 0) scale(1.4);
+}
+.sfx-ready [data-scrollfx="zoom-out-left"] {
+  transform: translate3d(60px, 0, 0) scale(1.4);
+}
+.sfx-ready [data-scrollfx="zoom-out-right"] {
+  transform: translate3d(-60px, 0, 0) scale(1.4);
+}
+
+/* Slide: moves by the element's own size, without fading. */
+.sfx-ready [data-scrollfx="slide-up"] {
+  transform: translate3d(0, 100%, 0);
+}
+.sfx-ready [data-scrollfx="slide-down"] {
+  transform: translate3d(0, -100%, 0);
+}
+.sfx-ready [data-scrollfx="slide-left"] {
+  transform: translate3d(100%, 0, 0);
+}
+.sfx-ready [data-scrollfx="slide-right"] {
+  transform: translate3d(-100%, 0, 0);
+}
+
+/* Flip: the end state keeps the same perspective so the rotation interpolates cleanly. */
+.sfx-ready [data-scrollfx^="flip"] {
+  backface-visibility: hidden;
+}
+.sfx-ready [data-scrollfx="flip-up"] {
+  transform: perspective(600px) rotateX(-90deg);
+}
+.sfx-ready [data-scrollfx="flip-down"] {
+  transform: perspective(600px) rotateX(90deg);
+}
+.sfx-ready [data-scrollfx="flip-left"] {
+  transform: perspective(600px) rotateY(-90deg);
+}
+.sfx-ready [data-scrollfx="flip-right"] {
+  transform: perspective(600px) rotateY(90deg);
+}
+
+/* Shown state */
+.sfx-ready [data-scrollfx].sfx-in {
+  opacity: 1;
+  transform: none;
+}
+.sfx-ready [data-scrollfx="flip-up"].sfx-in,
+.sfx-ready [data-scrollfx="flip-down"].sfx-in {
+  transform: perspective(600px) rotateX(0deg);
+}
+.sfx-ready [data-scrollfx="flip-left"].sfx-in,
+.sfx-ready [data-scrollfx="flip-right"].sfx-in {
+  transform: perspective(600px) rotateY(0deg);
+}
+
+/* Reduced motion: no movement, only a short fade. */
+@media (prefers-reduced-motion: reduce) {
+  .sfx-ready [data-scrollfx] {
+    transform: none !important;
+    transition-property: opacity;
+    transition-duration: 200ms;
+    transition-delay: 0ms;
+  }
+}
