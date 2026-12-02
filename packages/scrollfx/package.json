@@ -1,6 +1,6 @@
 {
   "name": "@chetanyatrehan/scrollfx",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Scroll animations driven by CSS, with an IntersectionObserver fallback and AOS-compatible attributes.",
   "license": "MIT",
   "author": "Chetanya Trehan (https://github.com/chetanyatrehan)",
