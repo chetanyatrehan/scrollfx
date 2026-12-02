@@ -13,8 +13,9 @@
       property="og:description"
       content="50 scroll animations. Keeps your AOS markup working. Zero dependencies."
     />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+    <!-- An empty icon: no logo in the browser tab, and no request for /favicon.ico. -->
+    <link rel="icon" href="data:," />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -22,7 +23,10 @@
 
     <header class="site-header">
       <div class="container header-row">
-        <a class="logo" href="#top">scrollfx <span class="version" data-version></span></a>
+        <a class="logo" href="#top" aria-label="scrollfx, back to top">
+          <span class="wordmark">scroll<em>fx</em></span>
+          <span class="version" data-version></span>
+        </a>
         <nav class="site-nav" aria-label="Main">
           <a href="#playground">Playground</a>
           <a href="#demo">Demo</a>
@@ -208,11 +212,14 @@
             </p>
           </header>
 
-          <div class="parallax-scene">
-            <span class="shape shape-a" data-scrollfx="parallax" style="--sfx-parallax: 50px"></span>
-            <span class="shape shape-b" data-scrollfx="parallax" style="--sfx-parallax: 140px"></span>
-            <span class="shape shape-c" data-scrollfx="parallax" style="--sfx-parallax: -90px"></span>
-            <p class="cell-label parallax-label">parallax · three layers, three distances</p>
+          <div class="depth">
+            <p class="cell-label">parallax · three layers, three distances</p>
+            <div class="depth-stage" aria-hidden="true">
+              <span class="depth-far" data-scrollfx="parallax" style="--sfx-parallax: 30px">far</span>
+              <span class="depth-mid" data-scrollfx="parallax" style="--sfx-parallax: 90px">middle</span>
+              <span class="depth-near" data-scrollfx="parallax" style="--sfx-parallax: 170px">near</span>
+            </div>
+            <p class="depth-code"><code>--sfx-parallax: 30px</code> <code>90px</code> <code>170px</code></p>
           </div>
 
           <div class="scale-block" data-scrollfx="scale-on-scroll">
@@ -230,15 +237,15 @@
           </section>
         </div>
 
+        <div class="container">
+          <p class="cell-label horizontal-label">horizontal-scroll · scroll down, the line moves sideways</p>
+        </div>
         <div class="horizontal" data-scrollfx="horizontal-scroll">
-          <div class="horizontal-row">
-            <article class="slide"><p class="cell-label">01 · horizontal-scroll</p><h3>Fade</h3><p>9 animations</p></article>
-            <article class="slide slide-solid"><p class="cell-label">02</p><h3>Zoom</h3><p>10 animations</p></article>
-            <article class="slide"><p class="cell-label">03</p><h3>Slide and flip</h3><p>8 animations</p></article>
-            <article class="slide slide-solid"><p class="cell-label">04</p><h3>New</h3><p>15 animations</p></article>
-            <article class="slide"><p class="cell-label">05</p><h3>Group</h3><p>3 effects</p></article>
-            <article class="slide slide-solid"><p class="cell-label">06</p><h3>Scroll-linked</h3><p>5 effects</p></article>
-          </div>
+          <p class="marquee">
+            <span>fade-up</span> <span class="dim">zoom-in</span> <span>flip-left</span>
+            <span class="dim">blur-in</span> <span>typewriter</span> <span class="dim">counter</span>
+            <span>grid-wave</span> <span class="dim">parallax</span>
+          </p>
         </div>
       </section>
 
@@ -369,8 +376,11 @@ import "@chetanyatrehan/scrollfx/style.css";
     </main>
 
     <footer class="site-footer">
+      <div class="container">
+        <p class="signature" aria-hidden="true" data-scrollfx="fade-up">scroll<em>fx</em></p>
+      </div>
       <div class="container footer-row">
-        <p>scrollfx <span data-version></span></p>
+        <p><span class="wordmark">scroll<em>fx</em></span> <span data-version></span></p>
         <p>MIT licensed. Built by Chetanya Trehan.</p>
         <p><a href="https://www.npmjs.com/package/@chetanyatrehan/scrollfx">npm ↗</a></p>
       </div>

@@ -1,25 +1,27 @@
 /*
  * scrollfx docs site.
  *
- * One theme, black on white. Structure comes from typography and 1px rules,
+ * One theme, white on black. Structure comes from typography and 1px rules,
  * not from colour, shadows or rounded cards.
  */
 
 :root {
-  --black: #000000;
-  --white: #ffffff;
-  --gray-1: #f5f5f5;
-  --gray-2: #e8e8e8;
-  --gray-3: #a3a3a3;
-  --gray-4: #6b6b6b;
-  --gray-5: #404040;
-  --rule: 1px solid var(--black);
+  /* Background and foreground. */
+  --bg: #000000;
+  --fg: #ffffff;
+  /* Greys, from closest to the background to closest to the foreground. */
+  --gray-1: #121212;
+  --gray-2: #2a2a2a;
+  --gray-3: #6e6e6e;
+  --gray-4: #a3a3a3;
+  --gray-5: #d4d4d4;
+  --rule: 1px solid var(--fg);
   --hairline: 1px solid var(--gray-2);
   --font: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   --page: 1200px;
   --gutter: 32px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *,
@@ -41,15 +43,15 @@ html {
 
 body {
   margin: 0;
-  background: var(--white);
-  color: var(--black);
+  background: var(--bg);
+  color: var(--fg);
   font: 16px / 1.55 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--black);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 a {
@@ -64,7 +66,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--black);
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
 
@@ -114,8 +116,8 @@ main {
   top: -60px;
   z-index: 2000;
   padding: 10px 14px;
-  background: var(--black);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .skip-link:focus {
@@ -124,7 +126,7 @@ main {
 
 .page-progress {
   height: 2px;
-  color: var(--black);
+  color: var(--fg);
 }
 
 /*
@@ -160,7 +162,7 @@ dt {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--white);
+  background: var(--bg);
   border-bottom: var(--rule);
 }
 
@@ -175,10 +177,27 @@ dt {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 20px;
   text-decoration: none;
+}
+
+/*
+ * Wordmark: "scroll" in tight grotesque, "fx" in an italic serif. The change of
+ * voice marks the part that moves, without a graphic logo.
+ */
+.wordmark {
+  font-family: var(--font);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.wordmark em,
+.signature em {
+  margin-left: 0.02em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 .version {
@@ -214,8 +233,8 @@ dt {
   height: 44px;
   padding: 0 20px;
   border: var(--rule);
-  background: var(--white);
-  color: var(--black);
+  background: var(--bg);
+  color: var(--fg);
   font: 500 14px var(--font);
   text-decoration: none;
   cursor: pointer;
@@ -223,13 +242,13 @@ dt {
 
 .button:hover,
 .button[aria-pressed="true"] {
-  background: var(--black);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .button-solid {
-  background: var(--black);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .button-solid:hover {
@@ -249,7 +268,7 @@ dt {
   border: 0;
   border-bottom: var(--rule);
   background: none;
-  color: var(--black);
+  color: var(--fg);
   font: 400 13px var(--mono);
   cursor: pointer;
 }
@@ -268,22 +287,22 @@ dt {
   margin: 0 -1px -1px 0;
   padding: 6px 10px;
   border: var(--hairline);
-  background: var(--white);
-  color: var(--black);
+  background: var(--bg);
+  color: var(--fg);
   font: 13px var(--mono);
   cursor: pointer;
 }
 
 .chip:hover {
   position: relative;
-  border-color: var(--black);
+  border-color: var(--fg);
 }
 
 .chip[aria-pressed="true"] {
   position: relative;
-  border-color: var(--black);
-  background: var(--black);
-  color: var(--white);
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 /* Hero */
@@ -337,6 +356,8 @@ dt {
 .install code {
   overflow-x: auto;
   scrollbar-width: none;
+  padding: 0;
+  background: none;
   white-space: nowrap;
   font-size: 14px;
 }
@@ -513,7 +534,7 @@ dt {
 
 .speed input {
   width: 100%;
-  accent-color: var(--black);
+  accent-color: var(--fg);
 }
 
 .speed output {
@@ -574,7 +595,7 @@ dt {
   width: min(260px, 80%);
   padding: 18px;
   border: var(--rule);
-  background: var(--white);
+  background: var(--bg);
 }
 
 .sample-card-head {
@@ -587,7 +608,7 @@ dt {
 .sample-avatar {
   width: 36px;
   height: 36px;
-  background: var(--black);
+  background: var(--fg);
 }
 
 .sample-card-title {
@@ -640,7 +661,7 @@ dt {
 .sample-line {
   display: block;
   width: min(320px, 80vw);
-  color: var(--black);
+  color: var(--fg);
 }
 
 .sample-line path {
@@ -658,7 +679,7 @@ dt {
 .sample-list li {
   padding: 10px 14px;
   border: var(--rule);
-  background: var(--white);
+  background: var(--bg);
   font-size: 15px;
 }
 
@@ -674,7 +695,7 @@ dt {
 
 .sample-grid span {
   aspect-ratio: 1;
-  background: var(--black);
+  background: var(--fg);
 }
 
 .sample-scroll {
@@ -688,7 +709,7 @@ dt {
 }
 
 .sample-scroll-title {
-  color: var(--black);
+  color: var(--fg);
   font: 500 15px var(--mono);
 }
 
@@ -729,8 +750,8 @@ dt {
 }
 
 .tabs button[aria-selected="true"] {
-  border-bottom-color: var(--black);
-  color: var(--black);
+  border-bottom-color: var(--fg);
+  color: var(--fg);
 }
 
 .code {
@@ -811,7 +832,7 @@ dt {
 
 .tiles span {
   aspect-ratio: 1;
-  background: var(--black);
+  background: var(--fg);
 }
 
 .typed {
@@ -823,54 +844,58 @@ dt {
   display: block;
   width: 100%;
   max-width: 440px;
-  color: var(--black);
+  color: var(--fg);
 }
 
 /* Scroll-linked */
 
-.parallax-scene {
+/* Parallax as depth: the nearer the word, the larger, brighter and faster it is. */
+.depth {
+  display: grid;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: var(--hairline);
+}
+
+.depth-stage {
   position: relative;
-  height: 420px;
-  border: var(--rule);
+  height: clamp(320px, 42vw, 520px);
   /* clip, not hidden: hidden would capture the CSS scroll timeline. */
   overflow: clip;
 }
 
-.shape {
+.depth-stage span {
   position: absolute;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
 }
 
-.shape-a {
-  left: 8%;
-  top: 90px;
-  width: 180px;
-  height: 180px;
-  border: var(--rule);
-  border-radius: 50%;
-  background: var(--white);
+.depth-far {
+  left: 0;
+  top: 8%;
+  color: var(--gray-2);
+  font-size: clamp(3rem, 9vw, 8rem);
 }
 
-.shape-b {
-  left: 42%;
-  top: 180px;
-  width: 110px;
-  height: 110px;
-  background: var(--black);
+.depth-mid {
+  left: 22%;
+  top: 34%;
+  color: var(--gray-3);
+  font-size: clamp(4.5rem, 14vw, 12.5rem);
 }
 
-.shape-c {
-  right: 8%;
-  top: 70px;
-  width: 220px;
-  height: 140px;
-  border: var(--rule);
-  background: var(--gray-1);
+.depth-near {
+  right: 0;
+  top: 52%;
+  color: var(--fg);
+  font-size: clamp(6rem, 20vw, 18rem);
 }
 
-.parallax-label {
-  position: absolute;
-  left: 20px;
-  bottom: 16px;
+.depth-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .scale-block {
@@ -879,8 +904,8 @@ dt {
   min-height: 380px;
   margin-top: 24px;
   padding: 28px;
-  background: var(--black);
-  color: var(--white);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .scale-block .cell-label {
@@ -906,7 +931,7 @@ dt {
   gap: 8px;
   padding: 20px 0;
   border-bottom: var(--rule);
-  background: var(--white);
+  background: var(--bg);
   font-size: clamp(1.75rem, 4vw, 2.75rem);
 }
 
@@ -917,50 +942,33 @@ dt {
   letter-spacing: -0.02em;
 }
 
-.horizontal {
+.horizontal-label {
   margin-top: 120px;
-  border-top: var(--rule);
-  border-bottom: var(--rule);
+  padding-top: 20px;
+  border-top: var(--hairline);
 }
 
-.horizontal-row {
+/* One line of giant type; vertical scrolling moves it sideways. */
+.marquee {
+  margin: 0;
   padding: 0 max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
-}
-
-.slide {
-  display: grid;
-  align-content: space-between;
-  flex-shrink: 0;
-  width: min(380px, 80vw);
-  height: min(460px, 64vh);
-  margin-right: -1px;
-  padding: 28px;
-  border: var(--rule);
-  background: var(--white);
-}
-
-.slide-solid {
-  background: var(--black);
-  color: var(--white);
-}
-
-.slide-solid .cell-label {
-  color: var(--gray-3);
-}
-
-.slide h3 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
   line-height: 1;
+  white-space: nowrap;
 }
 
-.slide p:last-child {
-  margin-top: 8px;
-  font: 13px var(--mono);
-  text-transform: uppercase;
+.marquee span {
+  margin-right: 0.35em;
 }
 
-.slide h3 {
-  align-self: end;
+.marquee .dim {
+  color: var(--gray-3);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
 }
 
 /* Tables */
@@ -1047,6 +1055,16 @@ tbody th {
 .site-footer {
   margin-top: 160px;
   border-top: var(--rule);
+  overflow-x: clip;
+}
+
+/* The wordmark again, as large as the page allows: the site's sign-off. */
+.signature {
+  margin: 48px 0 0;
+  font-size: clamp(5rem, 22vw, 20rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.85;
 }
 
 .footer-row {
@@ -1103,6 +1121,15 @@ tbody th {
     margin-top: 40px;
   }
 
+  .hero-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-actions .button + .button {
+    border-top: 0;
+    border-left: var(--rule);
+  }
+
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 64px;
@@ -1152,24 +1179,8 @@ tbody th {
     grid-column: 1 / -1;
   }
 
-  .parallax-scene {
-    height: 320px;
-  }
-
-  .shape-a {
-    width: 110px;
-    height: 110px;
-  }
-
-  .shape-b {
-    top: 150px;
-    width: 70px;
-    height: 70px;
-  }
-
-  .shape-c {
-    width: 120px;
-    height: 90px;
+  .depth-mid {
+    left: 12%;
   }
 
   .footer-row {

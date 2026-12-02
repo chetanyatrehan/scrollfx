@@ -13,5 +13,5 @@ highlightStaticBlocks();
 setUpCopyButtons();
 setUpPlayground();
 
-// On a documentation page, animating once reads better than replaying on every scroll up.
-init({ once: true });
+// Replay: an element animates again each time it is scrolled back into view from below.
+init({ once: false });
