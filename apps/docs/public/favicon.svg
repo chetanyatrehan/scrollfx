@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>scrollfx</title>
-  <rect width="32" height="32" rx="8" fill="#185fa5"/>
-  <rect x="8" y="17" width="16" height="4" rx="2" fill="#fff" opacity="0.45"/>
-  <rect x="8" y="11" width="16" height="4" rx="2" fill="#fff"/>
+  <rect width="32" height="32" fill="#000"/>
+  <rect x="8" y="11" width="16" height="3" fill="#fff"/>
+  <rect x="8" y="18" width="10" height="3" fill="#fff"/>
 </svg>

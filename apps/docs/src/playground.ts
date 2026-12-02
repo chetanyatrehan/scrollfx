@@ -178,7 +178,7 @@ export function setUpPlayground(): void {
         "p",
         { class: "picker-title" },
         category.title,
-        h("span", { class: "picker-note" }, ` · ${category.note} · ${category.names.length}`),
+        h("span", { class: "picker-note" }, `${category.note} · ${category.names.length}`),
       ),
     );
     const list = h("div", { class: "picker-chips" });
