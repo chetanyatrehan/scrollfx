@@ -5,9 +5,9 @@ import type { Effect, StyledElement } from "./types";
  *
  * Browsers with CSS scroll-driven animations (`animation-timeline`) run them
  * entirely in CSS. Elsewhere, and for elements inside a clipping box (see
- * insideScrollBox), the element gets the class .sfx-js and one passive scroll
+ * insideScrollBox), the element gets the attribute data-sfx-js and one passive scroll
  * listener writes its progress (0–1) to `--sfx-progress`; the stylesheet's
- * .sfx-js rules turn that into a transform.
+ * [data-sfx-js] rules turn that into a transform.
  */
 
 export function supportsScrollTimeline(): boolean {
@@ -141,15 +141,15 @@ function isScrollBox(element: Element): boolean {
 }
 
 /**
- * Runs an element on the JavaScript path: marks it with .sfx-js (the stylesheet
+ * Runs an element on the JavaScript path: marks it with [data-sfx-js] (the stylesheet
  * switches it to --sfx-progress rules) and registers it with the scroll listener.
  */
 function runWithScript(element: StyledElement, source: () => Target[]): () => void {
-  element.classList.add("sfx-js");
+  element.setAttribute("data-sfx-js", "");
   const stop = fallback.add(element, source);
   return () => {
     stop();
-    element.classList.remove("sfx-js");
+    element.removeAttribute("data-sfx-js");
   };
 }
 

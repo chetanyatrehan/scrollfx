@@ -32,7 +32,7 @@ describe("style.css", () => {
     );
     expect(hidingRules.length).toBeGreaterThan(0);
     for (const [, selector] of hidingRules) {
-      expect(selector?.trim().startsWith(".sfx-ready")).toBe(true);
+      expect(selector?.trim().startsWith("[data-sfx-ready]")).toBe(true);
     }
   });
 

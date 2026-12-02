@@ -88,7 +88,7 @@ describe("typewriter", () => {
     expect(typed()).toBe("He");
     vi.advanceTimersByTime(100);
     expect(typed()).toBe("Hey");
-    expect(line.classList.contains("sfx-typed")).toBe(true);
+    expect(line.hasAttribute("data-sfx-typed")).toBe(true);
   });
 
   it("shows the full text at once with reduced motion", () => {

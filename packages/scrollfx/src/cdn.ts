@@ -18,7 +18,7 @@ if (typeof window !== "undefined") {
 
   // Start with defaults unless the page already called init() (or AOS.init()) itself.
   const start = () => {
-    if (!document.documentElement.classList.contains("sfx-ready")) init();
+    if (!document.documentElement.hasAttribute("data-sfx-ready")) init();
   };
 
   if (document.readyState === "loading") {

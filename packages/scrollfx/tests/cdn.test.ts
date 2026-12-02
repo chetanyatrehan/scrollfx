@@ -21,7 +21,7 @@ afterEach(async () => {
 describe("CDN build", () => {
   it("starts automatically once the document is ready", async () => {
     await import("../src/cdn");
-    expect(document.documentElement.classList.contains("sfx-ready")).toBe(true);
+    expect(document.documentElement.hasAttribute("data-sfx-ready")).toBe(true);
   });
 
   it("answers AOS.init() so existing AOS setup code keeps working", async () => {

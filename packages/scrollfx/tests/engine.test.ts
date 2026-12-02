@@ -79,7 +79,7 @@ describe("init", () => {
     const element = addElement({ "data-scrollfx": "fade-up", "data-scrollfx-speed": "fast" });
     init({ delay: 100 });
 
-    expect(html().classList.contains("sfx-ready")).toBe(true);
+    expect(html().hasAttribute("data-sfx-ready")).toBe(true);
     expect(element.style.getPropertyValue("--sfx-duration")).toBe("500ms");
     expect(element.style.getPropertyValue("--sfx-delay")).toBe("100ms");
     expect(element.style.getPropertyValue("--sfx-easing")).toContain("cubic-bezier");
@@ -89,7 +89,7 @@ describe("init", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     addElement({ "data-scrollfx": "fade" });
     init();
-    expect(html().classList.contains("sfx-ready")).toBe(false);
+    expect(html().hasAttribute("data-sfx-ready")).toBe(false);
   });
 
   it("restarts cleanly when called twice", () => {
@@ -97,7 +97,7 @@ describe("init", () => {
     init({ duration: 300 });
     init({ duration: 2000 });
     expect(element.style.getPropertyValue("--sfx-duration")).toBe("2000ms");
-    expect(html().classList.contains("sfx-ready")).toBe(true);
+    expect(html().hasAttribute("data-sfx-ready")).toBe(true);
   });
 
   it("groups elements by offset", () => {
@@ -114,14 +114,14 @@ describe("revealing", () => {
     const element = addElement({ "data-scrollfx": "fade-up" });
     init();
     offsetObserver()?.report(element, { isIntersecting: true });
-    expect(element.classList.contains("sfx-in")).toBe(true);
+    expect(element.hasAttribute("data-sfx-in")).toBe(true);
   });
 
   it("shows a fully visible element even if it never crosses the offset line", () => {
     const element = addElement({ "data-scrollfx": "fade-up" });
     init();
     viewportObserver()?.report(element, { isIntersecting: true, ratio: 1 });
-    expect(element.classList.contains("sfx-in")).toBe(true);
+    expect(element.hasAttribute("data-sfx-in")).toBe(true);
   });
 
   it("resets an element that leaves through the bottom, so it animates again", () => {
@@ -129,7 +129,7 @@ describe("revealing", () => {
     init();
     offsetObserver()?.report(element, { isIntersecting: true });
     viewportObserver()?.report(element, { isIntersecting: false, top: 900 });
-    expect(element.classList.contains("sfx-in")).toBe(false);
+    expect(element.hasAttribute("data-sfx-in")).toBe(false);
   });
 
   it("does not reset an element that is still partly on screen, such as mid-slide", () => {
@@ -137,7 +137,7 @@ describe("revealing", () => {
     init();
     offsetObserver()?.report(element, { isIntersecting: true });
     viewportObserver()?.report(element, { isIntersecting: false, top: 700 });
-    expect(element.classList.contains("sfx-in")).toBe(true);
+    expect(element.hasAttribute("data-sfx-in")).toBe(true);
   });
 
   it("keeps an element visible when it leaves through the top", () => {
@@ -145,7 +145,7 @@ describe("revealing", () => {
     init();
     offsetObserver()?.report(element, { isIntersecting: true });
     viewportObserver()?.report(element, { isIntersecting: false, top: -300 });
-    expect(element.classList.contains("sfx-in")).toBe(true);
+    expect(element.hasAttribute("data-sfx-in")).toBe(true);
   });
 
   it("stops watching a once element after it is shown", () => {
@@ -154,7 +154,7 @@ describe("revealing", () => {
     offsetObserver()?.report(element, { isIntersecting: true });
     expect(offsetObserver()?.observed.has(element)).toBe(false);
     expect(viewportObserver()?.observed.has(element)).toBe(false);
-    expect(element.classList.contains("sfx-in")).toBe(true);
+    expect(element.hasAttribute("data-sfx-in")).toBe(true);
   });
 });
 
@@ -164,7 +164,7 @@ describe("scroll-linked effects", () => {
     init();
     expect(offsetObserver()?.observed.has(bar) ?? false).toBe(false);
     expect(viewportObserver()?.observed.has(bar)).toBe(false);
-    expect(bar.classList.contains("sfx-in")).toBe(false);
+    expect(bar.hasAttribute("data-sfx-in")).toBe(false);
   });
 });
 
@@ -218,9 +218,9 @@ describe("destroy", () => {
 
     destroy();
 
-    expect(html().classList.contains("sfx-ready")).toBe(false);
+    expect(html().hasAttribute("data-sfx-ready")).toBe(false);
     for (const element of [shown, waiting]) {
-      expect(element.classList.contains("sfx-in")).toBe(false);
+      expect(element.hasAttribute("data-sfx-in")).toBe(false);
       expect(element.style.getPropertyValue("--sfx-duration")).toBe("");
     }
     expect(shown.hasAttribute("data-scrollfx")).toBe(false);

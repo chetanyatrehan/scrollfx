@@ -163,9 +163,9 @@ describe("clipping ancestors", () => {
     document.body.append(wrapper);
 
     const undo = parallax.setup(dot);
-    expect(dot.classList.contains("sfx-js")).toBe(true);
+    expect(dot.hasAttribute("data-sfx-js")).toBe(true);
     undo?.();
-    expect(dot.classList.contains("sfx-js")).toBe(false);
+    expect(dot.hasAttribute("data-sfx-js")).toBe(false);
   });
 
   it("stays on the native path otherwise", () => {
@@ -173,7 +173,7 @@ describe("clipping ancestors", () => {
     const dot = document.createElement("div");
     document.body.append(dot);
     parallax.setup(dot);
-    expect(dot.classList.contains("sfx-js")).toBe(false);
+    expect(dot.hasAttribute("data-sfx-js")).toBe(false);
   });
 });
 

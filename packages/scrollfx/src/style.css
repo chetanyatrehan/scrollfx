@@ -1,22 +1,25 @@
 /*
  * scrollfx styles.
  *
- * Elements are only hidden once init() adds .sfx-ready to <html>, so content
- * stays visible if JavaScript fails or is disabled. The engine sets
- * --sfx-duration, --sfx-delay and --sfx-easing on every tracked element, and
- * adds .sfx-in when the element should be shown.
+ * Elements are only hidden once init() adds the data-sfx-ready attribute to
+ * <html>, so content stays visible if JavaScript fails or is disabled. The
+ * engine sets --sfx-duration, --sfx-delay and --sfx-easing on every tracked
+ * element, and adds data-sfx-in when the element should be shown.
+ *
+ * State lives in data attributes rather than classes because frameworks such
+ * as React own the class attribute and would remove classes on re-render.
  *
  * The hidden state is only `opacity: 0`, never a transform. IntersectionObserver
  * measures the transformed box, so a hidden element shifted by 100% (or clipped
  * by an overflow: hidden parent) would trigger late or never. Movement happens
  * only inside the reveal animation.
  *
- * Only opacity and transform are animated: browsers run both on the compositor
- * without layout or paint work, which keeps scrolling smooth.
+ * Most animations change only opacity and transform: browsers run both on the
+ * compositor without layout or paint work, which keeps scrolling smooth.
  */
 
 /* Scroll-linked effects (see the end of this file) are never hidden. :where keeps the specificity low. */
-.sfx-ready
+[data-sfx-ready]
   [data-scrollfx]:not(
     :where(
       [data-scrollfx="parallax"],
@@ -34,7 +37,7 @@
  * animation ends the element falls back to its own styles, so a transform the
  * page sets on the element itself is not overwritten.
  */
-.sfx-ready [data-scrollfx].sfx-in {
+[data-sfx-ready] [data-scrollfx][data-sfx-in] {
   opacity: 1;
   animation: var(--sfx-keyframes, sfx-reveal) var(--sfx-duration, 900ms) var(--sfx-easing, ease)
     var(--sfx-delay, 0ms) backwards;
@@ -53,116 +56,116 @@
 }
 
 /* Fade */
-.sfx-ready [data-scrollfx="fade-up"] {
+[data-sfx-ready] [data-scrollfx="fade-up"] {
   --sfx-from: translate3d(0, 50px, 0);
 }
-.sfx-ready [data-scrollfx="fade-down"] {
+[data-sfx-ready] [data-scrollfx="fade-down"] {
   --sfx-from: translate3d(0, -50px, 0);
 }
-.sfx-ready [data-scrollfx="fade-left"] {
+[data-sfx-ready] [data-scrollfx="fade-left"] {
   --sfx-from: translate3d(60px, 0, 0);
 }
-.sfx-ready [data-scrollfx="fade-right"] {
+[data-sfx-ready] [data-scrollfx="fade-right"] {
   --sfx-from: translate3d(-60px, 0, 0);
 }
-.sfx-ready [data-scrollfx="fade-up-right"] {
+[data-sfx-ready] [data-scrollfx="fade-up-right"] {
   --sfx-from: translate3d(-50px, 50px, 0);
 }
-.sfx-ready [data-scrollfx="fade-up-left"] {
+[data-sfx-ready] [data-scrollfx="fade-up-left"] {
   --sfx-from: translate3d(50px, 50px, 0);
 }
-.sfx-ready [data-scrollfx="fade-down-right"] {
+[data-sfx-ready] [data-scrollfx="fade-down-right"] {
   --sfx-from: translate3d(-50px, -50px, 0);
 }
-.sfx-ready [data-scrollfx="fade-down-left"] {
+[data-sfx-ready] [data-scrollfx="fade-down-left"] {
   --sfx-from: translate3d(50px, -50px, 0);
 }
 
 /* Zoom */
-.sfx-ready [data-scrollfx="zoom-in"] {
+[data-sfx-ready] [data-scrollfx="zoom-in"] {
   --sfx-from: scale(0.6);
 }
-.sfx-ready [data-scrollfx="zoom-in-up"] {
+[data-sfx-ready] [data-scrollfx="zoom-in-up"] {
   --sfx-from: translate3d(0, 60px, 0) scale(0.6);
 }
-.sfx-ready [data-scrollfx="zoom-in-down"] {
+[data-sfx-ready] [data-scrollfx="zoom-in-down"] {
   --sfx-from: translate3d(0, -60px, 0) scale(0.6);
 }
-.sfx-ready [data-scrollfx="zoom-in-left"] {
+[data-sfx-ready] [data-scrollfx="zoom-in-left"] {
   --sfx-from: translate3d(60px, 0, 0) scale(0.6);
 }
-.sfx-ready [data-scrollfx="zoom-in-right"] {
+[data-sfx-ready] [data-scrollfx="zoom-in-right"] {
   --sfx-from: translate3d(-60px, 0, 0) scale(0.6);
 }
-.sfx-ready [data-scrollfx="zoom-out"] {
+[data-sfx-ready] [data-scrollfx="zoom-out"] {
   --sfx-from: scale(1.4);
 }
-.sfx-ready [data-scrollfx="zoom-out-up"] {
+[data-sfx-ready] [data-scrollfx="zoom-out-up"] {
   --sfx-from: translate3d(0, 60px, 0) scale(1.4);
 }
-.sfx-ready [data-scrollfx="zoom-out-down"] {
+[data-sfx-ready] [data-scrollfx="zoom-out-down"] {
   --sfx-from: translate3d(0, -60px, 0) scale(1.4);
 }
-.sfx-ready [data-scrollfx="zoom-out-left"] {
+[data-sfx-ready] [data-scrollfx="zoom-out-left"] {
   --sfx-from: translate3d(60px, 0, 0) scale(1.4);
 }
-.sfx-ready [data-scrollfx="zoom-out-right"] {
+[data-sfx-ready] [data-scrollfx="zoom-out-right"] {
   --sfx-from: translate3d(-60px, 0, 0) scale(1.4);
 }
 
 /* Slide: moves by the element's own size without fading, like AOS. */
-.sfx-ready [data-scrollfx^="slide"] {
+[data-sfx-ready] [data-scrollfx^="slide"] {
   --sfx-from-opacity: 1;
 }
-.sfx-ready [data-scrollfx="slide-up"] {
+[data-sfx-ready] [data-scrollfx="slide-up"] {
   --sfx-from: translate3d(0, 100%, 0);
 }
-.sfx-ready [data-scrollfx="slide-down"] {
+[data-sfx-ready] [data-scrollfx="slide-down"] {
   --sfx-from: translate3d(0, -100%, 0);
 }
-.sfx-ready [data-scrollfx="slide-left"] {
+[data-sfx-ready] [data-scrollfx="slide-left"] {
   --sfx-from: translate3d(100%, 0, 0);
 }
-.sfx-ready [data-scrollfx="slide-right"] {
+[data-sfx-ready] [data-scrollfx="slide-right"] {
   --sfx-from: translate3d(-100%, 0, 0);
 }
 
 /* Flip: start and end share the same perspective so the rotation interpolates cleanly. */
-.sfx-ready [data-scrollfx^="flip"] {
+[data-sfx-ready] [data-scrollfx^="flip"] {
   --sfx-from-opacity: 1;
   backface-visibility: hidden;
 }
-.sfx-ready [data-scrollfx="flip-up"] {
+[data-sfx-ready] [data-scrollfx="flip-up"] {
   --sfx-from: perspective(600px) rotateX(-90deg);
   --sfx-to: perspective(600px) rotateX(0deg);
 }
-.sfx-ready [data-scrollfx="flip-down"] {
+[data-sfx-ready] [data-scrollfx="flip-down"] {
   --sfx-from: perspective(600px) rotateX(90deg);
   --sfx-to: perspective(600px) rotateX(0deg);
 }
-.sfx-ready [data-scrollfx="flip-left"] {
+[data-sfx-ready] [data-scrollfx="flip-left"] {
   --sfx-from: perspective(600px) rotateY(-90deg);
   --sfx-to: perspective(600px) rotateY(0deg);
 }
-.sfx-ready [data-scrollfx="flip-right"] {
+[data-sfx-ready] [data-scrollfx="flip-right"] {
   --sfx-from: perspective(600px) rotateY(90deg);
   --sfx-to: perspective(600px) rotateY(0deg);
 }
 
 /* Rotate, skew, tilt */
-.sfx-ready [data-scrollfx="rotate-in"] {
+[data-sfx-ready] [data-scrollfx="rotate-in"] {
   --sfx-from: rotate(-25deg) scale(0.7);
 }
-.sfx-ready [data-scrollfx="skew-in"] {
+[data-sfx-ready] [data-scrollfx="skew-in"] {
   --sfx-from: translate3d(0, 50px, 0) skewY(10deg);
 }
-.sfx-ready [data-scrollfx="tilt-3d"] {
+[data-sfx-ready] [data-scrollfx="tilt-3d"] {
   --sfx-from: perspective(600px) rotateX(45deg) translate3d(0, 40px, 0);
   --sfx-to: perspective(600px) rotateX(0deg) translate3d(0, 0, 0);
 }
 
 /* Bounce: overshoots, then settles. */
-.sfx-ready [data-scrollfx="bounce-in"] {
+[data-sfx-ready] [data-scrollfx="bounce-in"] {
   --sfx-keyframes: sfx-bounce;
 }
 @keyframes sfx-bounce {
@@ -184,7 +187,7 @@
 }
 
 /* Blur. Unlike opacity and transform, filter can make the browser repaint. */
-.sfx-ready [data-scrollfx="blur-in"] {
+[data-sfx-ready] [data-scrollfx="blur-in"] {
   --sfx-keyframes: sfx-blur;
 }
 @keyframes sfx-blur {
@@ -201,23 +204,23 @@
 }
 
 /* Reveal: a clip-path curtain. Also a paint-level property, like filter. */
-.sfx-ready [data-scrollfx^="reveal"],
-.sfx-ready [data-scrollfx="circle-reveal"] {
+[data-sfx-ready] [data-scrollfx^="reveal"],
+[data-sfx-ready] [data-scrollfx="circle-reveal"] {
   --sfx-keyframes: sfx-clip;
 }
-.sfx-ready [data-scrollfx="reveal-up"] {
+[data-sfx-ready] [data-scrollfx="reveal-up"] {
   --sfx-from-clip: inset(100% 0 0 0);
 }
-.sfx-ready [data-scrollfx="reveal-down"] {
+[data-sfx-ready] [data-scrollfx="reveal-down"] {
   --sfx-from-clip: inset(0 0 100% 0);
 }
-.sfx-ready [data-scrollfx="reveal-left"] {
+[data-sfx-ready] [data-scrollfx="reveal-left"] {
   --sfx-from-clip: inset(0 0 0 100%);
 }
-.sfx-ready [data-scrollfx="reveal-right"] {
+[data-sfx-ready] [data-scrollfx="reveal-right"] {
   --sfx-from-clip: inset(0 100% 0 0);
 }
-.sfx-ready [data-scrollfx="circle-reveal"] {
+[data-sfx-ready] [data-scrollfx="circle-reveal"] {
   /* 75% of the box's diagonal radius covers the corners. */
   --sfx-from-clip: circle(0% at 50% 50%);
   --sfx-to-clip: circle(75% at 50% 50%);
@@ -237,9 +240,9 @@
  * Text, typewriter and line-draw: the element itself appears at once and its
  * parts (letters, words, characters, strokes) carry the motion.
  */
-.sfx-ready [data-scrollfx^="text-"],
-.sfx-ready [data-scrollfx="typewriter"],
-.sfx-ready [data-scrollfx="line-draw"] {
+[data-sfx-ready] [data-scrollfx^="text-"],
+[data-sfx-ready] [data-scrollfx="typewriter"],
+[data-sfx-ready] [data-scrollfx="line-draw"] {
   --sfx-keyframes: none;
 }
 
@@ -251,16 +254,16 @@
 .sfx-word {
   white-space: nowrap;
 }
-.sfx-ready [data-scrollfx="text-letters"] {
+[data-sfx-ready] [data-scrollfx="text-letters"] {
   --sfx-step: calc(var(--sfx-duration, 900ms) * 0.05);
 }
-.sfx-ready [data-scrollfx="text-words"] {
+[data-sfx-ready] [data-scrollfx="text-words"] {
   --sfx-step: calc(var(--sfx-duration, 900ms) * 0.155);
 }
-.sfx-ready [data-scrollfx^="text-"] .sfx-piece {
+[data-sfx-ready] [data-scrollfx^="text-"] .sfx-piece {
   opacity: 0;
 }
-.sfx-ready [data-scrollfx^="text-"].sfx-in .sfx-piece {
+[data-sfx-ready] [data-scrollfx^="text-"][data-sfx-in] .sfx-piece {
   opacity: 1;
   animation: sfx-rise calc(var(--sfx-duration, 900ms) * 0.6) var(--sfx-easing, ease)
     calc(var(--sfx-delay, 0ms) + var(--sfx-i, 0) * var(--sfx-step)) backwards;
@@ -276,7 +279,7 @@
 .sfx-caret::after {
   content: "|";
 }
-.sfx-typed .sfx-caret {
+[data-sfx-typed] .sfx-caret {
   animation: sfx-blink 0.8s step-end 3 forwards;
 }
 @keyframes sfx-blink {
@@ -287,20 +290,23 @@
 }
 
 /* Counter: equal-width digits so the text does not jitter while counting. */
-.sfx-ready [data-scrollfx="counter"] {
+[data-sfx-ready] [data-scrollfx="counter"] {
   font-variant-numeric: tabular-nums;
 }
 
 /* Line draw: shapes get pathLength="1", so a dash of length 1 covers the whole stroke. */
-.sfx-ready [data-scrollfx="line-draw"]:is(path, line, polyline, polygon, circle, ellipse, rect),
-.sfx-ready [data-scrollfx="line-draw"] :is(path, line, polyline, polygon, circle, ellipse, rect) {
+[data-sfx-ready]
+  [data-scrollfx="line-draw"]:is(path, line, polyline, polygon, circle, ellipse, rect),
+[data-sfx-ready]
+  [data-scrollfx="line-draw"]
+  :is(path, line, polyline, polygon, circle, ellipse, rect) {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.sfx-ready
-  [data-scrollfx="line-draw"].sfx-in:is(path, line, polyline, polygon, circle, ellipse, rect),
-.sfx-ready
-  [data-scrollfx="line-draw"].sfx-in
+[data-sfx-ready]
+  [data-scrollfx="line-draw"][data-sfx-in]:is(path, line, polyline, polygon, circle, ellipse, rect),
+[data-sfx-ready]
+  [data-scrollfx="line-draw"][data-sfx-in]
   :is(path, line, polyline, polygon, circle, ellipse, rect) {
   stroke-dashoffset: 0;
   animation: sfx-draw var(--sfx-duration, 900ms) var(--sfx-easing, ease) var(--sfx-delay, 0ms)
@@ -317,31 +323,31 @@
  * child animates after the previous one. The engine sets --sfx-gap on the
  * container and --sfx-i (the child's position) on each child.
  */
-.sfx-ready [data-scrollfx="stagger"],
-.sfx-ready [data-scrollfx="cascade"],
-.sfx-ready [data-scrollfx="grid-wave"] {
+[data-sfx-ready] [data-scrollfx="stagger"],
+[data-sfx-ready] [data-scrollfx="cascade"],
+[data-sfx-ready] [data-scrollfx="grid-wave"] {
   --sfx-keyframes: none;
 }
-.sfx-ready [data-scrollfx="stagger"] > *,
-.sfx-ready [data-scrollfx="cascade"] > *,
-.sfx-ready [data-scrollfx="grid-wave"] > * {
+[data-sfx-ready] [data-scrollfx="stagger"] > *,
+[data-sfx-ready] [data-scrollfx="cascade"] > *,
+[data-sfx-ready] [data-scrollfx="grid-wave"] > * {
   opacity: 0;
 }
-.sfx-ready [data-scrollfx="stagger"].sfx-in > *,
-.sfx-ready [data-scrollfx="cascade"].sfx-in > *,
-.sfx-ready [data-scrollfx="grid-wave"].sfx-in > * {
+[data-sfx-ready] [data-scrollfx="stagger"][data-sfx-in] > *,
+[data-sfx-ready] [data-scrollfx="cascade"][data-sfx-in] > *,
+[data-sfx-ready] [data-scrollfx="grid-wave"][data-sfx-in] > * {
   opacity: 1;
   animation: var(--sfx-item-keyframes) calc(var(--sfx-duration, 900ms) * 0.7)
     var(--sfx-easing, ease) calc(var(--sfx-delay, 0ms) + var(--sfx-i, 0) * var(--sfx-gap, 100ms))
     backwards;
 }
-.sfx-ready [data-scrollfx="stagger"] {
+[data-sfx-ready] [data-scrollfx="stagger"] {
   --sfx-item-keyframes: sfx-item-rise;
 }
-.sfx-ready [data-scrollfx="cascade"] {
+[data-sfx-ready] [data-scrollfx="cascade"] {
   --sfx-item-keyframes: sfx-item-cascade;
 }
-.sfx-ready [data-scrollfx="grid-wave"] {
+[data-sfx-ready] [data-scrollfx="grid-wave"] {
   --sfx-item-keyframes: sfx-item-pop;
 }
 @keyframes sfx-item-rise {
@@ -373,7 +379,7 @@
  * Layout defaults are wrapped in :where() (zero specificity) so any class on
  * the page overrides them, e.g. a different progress-bar height or colour.
  */
-:where(.sfx-ready [data-scrollfx="progress-bar"]) {
+:where([data-sfx-ready] [data-scrollfx="progress-bar"]) {
   position: fixed;
   inset: 0 0 auto;
   z-index: 1000;
@@ -381,17 +387,17 @@
   background: currentColor;
   transform-origin: 0 50%;
 }
-:where(.sfx-ready [data-scrollfx="sticky-reveal"] > :first-child) {
+:where([data-sfx-ready] [data-scrollfx="sticky-reveal"] > :first-child) {
   position: sticky;
   top: 0;
   z-index: 1;
 }
 /* The section is as tall as the sideways distance plus one screen, so scrolling it moves the row end to end. */
-:where(.sfx-ready [data-scrollfx="horizontal-scroll"]) {
+:where([data-sfx-ready] [data-scrollfx="horizontal-scroll"]) {
   height: calc(100vh + var(--sfx-distance, 0px));
   overflow-x: clip;
 }
-:where(.sfx-ready [data-scrollfx="horizontal-scroll"] > :first-child) {
+:where([data-sfx-ready] [data-scrollfx="horizontal-scroll"] > :first-child) {
   position: sticky;
   top: 0;
   display: flex;
@@ -402,32 +408,32 @@
 
 /*
  * Native path: CSS scroll-driven animations, no JavaScript per frame.
- * Elements the engine marked .sfx-js (no browser support, or inside a clipping
+ * Elements the engine marked [data-sfx-js] (no browser support, or inside a clipping
  * box that would capture the view() timeline) use the script path below instead.
  */
 @supports (animation-timeline: view()) {
-  .sfx-ready [data-scrollfx="progress-bar"]:not(.sfx-js) {
+  [data-sfx-ready] [data-scrollfx="progress-bar"]:not([data-sfx-js]) {
     animation: sfx-progress linear both;
     animation-timeline: scroll(root block);
   }
-  .sfx-ready [data-scrollfx="parallax"]:not(.sfx-js) {
+  [data-sfx-ready] [data-scrollfx="parallax"]:not([data-sfx-js]) {
     animation: sfx-parallax linear both;
     animation-timeline: view();
   }
-  .sfx-ready [data-scrollfx="scale-on-scroll"]:not(.sfx-js) {
+  [data-sfx-ready] [data-scrollfx="scale-on-scroll"]:not([data-sfx-js]) {
     animation: sfx-grow linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 50%;
   }
-  .sfx-ready [data-scrollfx="sticky-reveal"]:not(.sfx-js) > :not(:first-child) {
+  [data-sfx-ready] [data-scrollfx="sticky-reveal"]:not([data-sfx-js]) > :not(:first-child) {
     animation: sfx-item-rise linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 100%;
   }
-  .sfx-ready [data-scrollfx="horizontal-scroll"]:not(.sfx-js) {
+  [data-sfx-ready] [data-scrollfx="horizontal-scroll"]:not([data-sfx-js]) {
     view-timeline: --sfx-section block;
   }
-  .sfx-ready [data-scrollfx="horizontal-scroll"]:not(.sfx-js) > :first-child {
+  [data-sfx-ready] [data-scrollfx="horizontal-scroll"]:not([data-sfx-js]) > :first-child {
     animation: sfx-slide-row linear both;
     animation-timeline: --sfx-section;
     animation-range: contain 0% contain 100%;
@@ -435,24 +441,24 @@
 }
 
 /* Script path: the engine writes --sfx-progress (0 to 1) once per scroll frame. */
-.sfx-ready .sfx-js[data-scrollfx="progress-bar"] {
+[data-sfx-ready] [data-sfx-js][data-scrollfx="progress-bar"] {
   transform: scaleX(var(--sfx-progress, 0));
 }
-.sfx-ready .sfx-js[data-scrollfx="parallax"] {
+[data-sfx-ready] [data-sfx-js][data-scrollfx="parallax"] {
   transform: translate3d(
     0,
     calc(var(--sfx-parallax, 80px) * (1 - 2 * var(--sfx-progress, 0.5))),
     0
   );
 }
-.sfx-ready .sfx-js[data-scrollfx="scale-on-scroll"] {
+[data-sfx-ready] [data-sfx-js][data-scrollfx="scale-on-scroll"] {
   transform: scale(calc(0.7 + 0.3 * var(--sfx-progress, 1)));
 }
-.sfx-ready .sfx-js[data-scrollfx="sticky-reveal"] > :not(:first-child) {
+[data-sfx-ready] [data-sfx-js][data-scrollfx="sticky-reveal"] > :not(:first-child) {
   opacity: var(--sfx-progress, 1);
   transform: translate3d(0, calc(30px * (1 - var(--sfx-progress, 1))), 0);
 }
-.sfx-ready .sfx-js[data-scrollfx="horizontal-scroll"] > :first-child {
+[data-sfx-ready] [data-sfx-js][data-scrollfx="horizontal-scroll"] > :first-child {
   transform: translate3d(calc(-1 * var(--sfx-distance, 0px) * var(--sfx-progress, 0)), 0, 0);
 }
 
@@ -499,29 +505,29 @@
 
 /* Reduced motion: no movement, only a short fade. Text and strokes appear at once. */
 @media (prefers-reduced-motion: reduce) {
-  .sfx-ready [data-scrollfx].sfx-in {
+  [data-sfx-ready] [data-scrollfx][data-sfx-in] {
     animation: sfx-fade 200ms ease backwards;
   }
-  .sfx-ready [data-scrollfx="stagger"].sfx-in > *,
-  .sfx-ready [data-scrollfx="cascade"].sfx-in > *,
-  .sfx-ready [data-scrollfx="grid-wave"].sfx-in > * {
+  [data-sfx-ready] [data-scrollfx="stagger"][data-sfx-in] > *,
+  [data-sfx-ready] [data-scrollfx="cascade"][data-sfx-in] > *,
+  [data-sfx-ready] [data-scrollfx="grid-wave"][data-sfx-in] > * {
     animation: sfx-fade 200ms ease backwards;
   }
   /* Decorative scroll motion stops; the progress bar and the sideways row still work. */
-  /* Both forms (with and without .sfx-js) so these beat the path rules above at equal specificity. */
-  .sfx-ready [data-scrollfx="parallax"]:not(.sfx-js),
-  .sfx-ready .sfx-js[data-scrollfx="parallax"],
-  .sfx-ready [data-scrollfx="scale-on-scroll"]:not(.sfx-js),
-  .sfx-ready .sfx-js[data-scrollfx="scale-on-scroll"],
-  .sfx-ready [data-scrollfx="sticky-reveal"]:not(.sfx-js) > :not(:first-child),
-  .sfx-ready .sfx-js[data-scrollfx="sticky-reveal"] > :not(:first-child) {
+  /* Both forms (with and without [data-sfx-js]) so these beat the path rules above at equal specificity. */
+  [data-sfx-ready] [data-scrollfx="parallax"]:not([data-sfx-js]),
+  [data-sfx-ready] [data-sfx-js][data-scrollfx="parallax"],
+  [data-sfx-ready] [data-scrollfx="scale-on-scroll"]:not([data-sfx-js]),
+  [data-sfx-ready] [data-sfx-js][data-scrollfx="scale-on-scroll"],
+  [data-sfx-ready] [data-scrollfx="sticky-reveal"]:not([data-sfx-js]) > :not(:first-child),
+  [data-sfx-ready] [data-sfx-js][data-scrollfx="sticky-reveal"] > :not(:first-child) {
     animation: none;
     opacity: 1;
     transform: none;
   }
-  .sfx-ready [data-scrollfx^="text-"].sfx-in .sfx-piece,
-  .sfx-ready [data-scrollfx="line-draw"].sfx-in,
-  .sfx-ready [data-scrollfx="line-draw"].sfx-in * {
+  [data-sfx-ready] [data-scrollfx^="text-"][data-sfx-in] .sfx-piece,
+  [data-sfx-ready] [data-scrollfx="line-draw"][data-sfx-in],
+  [data-sfx-ready] [data-scrollfx="line-draw"][data-sfx-in] * {
     animation: none;
   }
 }

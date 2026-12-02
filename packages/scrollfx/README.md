@@ -187,8 +187,9 @@ How they run:
 
 ## How it works
 
-- `init()` adds the class `sfx-ready` to `<html>`. Only then does the stylesheet hide elements, so the content stays visible if JavaScript fails.
-- An IntersectionObserver per offset value reports when an element crosses the trigger line. The engine adds `sfx-in`, and a CSS keyframe animation moves it into place.
+- `init()` adds the attribute `data-sfx-ready` to `<html>`. Only then does the stylesheet hide elements, so the content stays visible if JavaScript fails.
+- An IntersectionObserver per offset value reports when an element crosses the trigger line. The engine adds `data-sfx-in`, and a CSS keyframe animation moves it into place.
+- State is kept in data attributes, not classes, so frameworks that manage `class` (React, Vue) do not erase it on re-render.
 - Most animations change only `opacity` and `transform`, which browsers run on the compositor without layout or paint work. Text, typewriter, counter and line-draw prepare the element once (splitting text, marking SVG paths), and the motion is still CSS where possible.
 - Hidden elements use `opacity: 0` only, never a transform, so the observer sees their real position.
 
@@ -210,7 +211,7 @@ For comparison, AOS 2.3.4 measured the same way is 4.1 kB of JavaScript and 1.4 
 
 ## Browser support
 
-The build targets ES2022: Chrome and Edge 93+, Firefox 92+, Safari 15.4+ (all released in 2021–2022). In older browsers the script does not run, `sfx-ready` is never added, and the content is simply shown without animation.
+The build targets ES2022: Chrome and Edge 93+, Firefox 92+, Safari 15.4+ (all released in 2021–2022). In older browsers the script does not run, `data-sfx-ready` is never added, and the content is simply shown without animation.
 
 ## License
 

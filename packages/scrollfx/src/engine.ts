@@ -6,8 +6,8 @@ import {
   type ScrollfxOptions,
 } from "./options";
 
-const READY_CLASS = "sfx-ready";
-const IN_CLASS = "sfx-in";
+const READY_ATTRIBUTE = "data-sfx-ready";
+const IN_ATTRIBUTE = "data-sfx-in";
 const SELECTOR = "[data-scrollfx],[data-aos]";
 
 interface TrackedElement {
@@ -54,8 +54,8 @@ function prefersReducedMotion(): boolean {
 
 function reveal(element: Element): void {
   // Both observers can report the same element; play it only once per entry.
-  if (!isStyled(element) || element.classList.contains(IN_CLASS)) return;
-  element.classList.add(IN_CLASS);
+  if (!isStyled(element) || element.hasAttribute(IN_ATTRIBUTE)) return;
+  element.setAttribute(IN_ATTRIBUTE, "");
   const entry = state?.tracked.get(element);
   if (!entry) return;
   entry.effect?.play?.(element, entry.options, prefersReducedMotion());
@@ -63,8 +63,8 @@ function reveal(element: Element): void {
 }
 
 function reset(element: Element): void {
-  if (!isStyled(element) || !element.classList.contains(IN_CLASS)) return;
-  element.classList.remove(IN_CLASS);
+  if (!isStyled(element) || !element.hasAttribute(IN_ATTRIBUTE)) return;
+  element.removeAttribute(IN_ATTRIBUTE);
   state?.tracked.get(element)?.effect?.rewind?.(element);
 }
 
@@ -151,7 +151,7 @@ function untrack(element: Element, restore: boolean): void {
   entry.undoEffect?.();
 
   if (restore) {
-    element.classList.remove(IN_CLASS);
+    element.removeAttribute(IN_ATTRIBUTE);
     element.style.removeProperty("--sfx-duration");
     element.style.removeProperty("--sfx-delay");
     element.style.removeProperty("--sfx-easing");
@@ -200,7 +200,7 @@ export function init(options: ScrollfxOptions = {}): void {
       typeof MutationObserver === "undefined" ? undefined : new MutationObserver(onMutations),
   };
 
-  document.documentElement.classList.add(READY_CLASS);
+  document.documentElement.setAttribute(READY_ATTRIBUTE, "");
   refresh();
   state.mutationObserver?.observe(document.documentElement, { childList: true, subtree: true });
 }
@@ -221,6 +221,6 @@ export function destroy(): void {
   for (const observer of state.offsetObservers.values()) observer.disconnect();
   state.viewportObserver.disconnect();
   state.mutationObserver?.disconnect();
-  document.documentElement.classList.remove(READY_CLASS);
+  document.documentElement.removeAttribute(READY_ATTRIBUTE);
   state = null;
 }

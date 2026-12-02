@@ -42,7 +42,7 @@ export const typewriter: Effect = {
     return () => {
       stop(state);
       states.delete(element);
-      element.classList.remove("sfx-typed");
+      element.removeAttribute("data-sfx-typed");
       wrapped.restore();
     };
   },
@@ -55,7 +55,7 @@ export const typewriter: Effect = {
     const { typed, characters } = state;
     if (reducedMotion) {
       typed.textContent = characters.join("");
-      element.classList.add("sfx-typed");
+      element.setAttribute("data-sfx-typed", "");
       return;
     }
 
@@ -68,7 +68,7 @@ export const typewriter: Effect = {
         state.timer = setTimeout(tick, step);
       } else {
         state.timer = undefined;
-        element.classList.add("sfx-typed");
+        element.setAttribute("data-sfx-typed", "");
       }
     };
     typed.textContent = "";
@@ -80,6 +80,6 @@ export const typewriter: Effect = {
     if (!state) return;
     stop(state);
     state.typed.textContent = "";
-    element.classList.remove("sfx-typed");
+    element.removeAttribute("data-sfx-typed");
   },
 };
