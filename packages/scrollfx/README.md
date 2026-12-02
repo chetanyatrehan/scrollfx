@@ -223,11 +223,11 @@ Measured with [size-limit](https://github.com/ai/size-limit) (minified and brotl
 
 | File            | Size    | Budget |
 | --------------- | ------- | ------ |
-| npm build (ESM) | 4.16 kB | 4.5 kB |
-| CDN build       | 4.49 kB | 5 kB   |
-| Styles          | 1.75 kB | 2 kB   |
+| npm build (ESM) | 4.21 kB | 4.5 kB |
+| CDN build       | 4.53 kB | 5 kB   |
+| Styles          | 1.78 kB | 2 kB   |
 
-For comparison, AOS 2.3.4 measured the same way is 4.1 kB of JavaScript and 1.4 kB of CSS (5.5 kB) for 27 animations. The scrollfx CDN build with styles is 6.2 kB for 50 animations. Zero runtime dependencies.
+For comparison, AOS 2.3.4 measured the same way is 4.1 kB of JavaScript and 1.4 kB of CSS (5.5 kB) for 27 animations. The scrollfx CDN build with styles is 6.3 kB for 50 animations. Zero runtime dependencies.
 
 ## Browser support
 

@@ -61,7 +61,7 @@ function prefersReducedMotion(): boolean {
 }
 
 function reveal(element: Element): void {
-  // Both observers can report the same element; play it only once per entry.
+  // Several observers can report the same element; play it only once per entry.
   if (!isStyled(element) || element.hasAttribute(IN_ATTRIBUTE)) return;
   element.setAttribute(IN_ATTRIBUTE, "");
   const entry = state?.tracked.get(element);
@@ -97,8 +97,9 @@ function onViewportChange(entries: IntersectionObserverEntry[]): void {
     if (entry.intersectionRatio >= 1) {
       reveal(entry.target);
     } else if (!entry.isIntersecting && isBelowViewport(entry)) {
-      // Reset so it animates again when scrolled back into view.
-      // Elements that left through the top stay visible, like in AOS.
+      // Reset so it animates again when scrolled back into view. Elements that
+      // left through the top stay visible, like in AOS, unless `mirror` is on
+      // (see mirrorObserver).
       reset(entry.target);
     }
   }

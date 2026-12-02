@@ -1,7 +1,7 @@
 {
   "name": "@chetanyatrehan/scrollfx",
   "version": "0.1.0",
-  "description": "Scroll animations driven by CSS, with an IntersectionObserver fallback and AOS-compatible attributes.",
+  "description": "Animate elements on scroll with one HTML attribute. 50 CSS-driven animations, AOS-compatible, zero dependencies.",
   "license": "MIT",
   "author": "Chetanya Trehan (https://github.com/chetanyatrehan)",
   "homepage": "https://github.com/chetanyatrehan/scrollfx#readme",
