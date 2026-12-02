@@ -15,7 +15,8 @@ interface TrackedElement {
   effect: Effect | undefined;
   /** Undoes the effect's DOM changes and stops its timers. */
   undoEffect: (() => void) | undefined;
-  offsetObserver: IntersectionObserver;
+  /** Missing for scroll-linked effects, which are never hidden or revealed. */
+  offsetObserver: IntersectionObserver | undefined;
   /** True when the engine copied `data-aos` into `data-scrollfx`, so destroy() can undo it. */
   copiedAosName: boolean;
 }
@@ -42,6 +43,7 @@ function isStyled(element: Element): element is StyledElement {
 }
 
 function stopObserving(element: StyledElement, entry: TrackedElement): void {
+  if (!entry.offsetObserver) return;
   entry.offsetObserver.unobserve(element);
   state?.viewportObserver.unobserve(element);
 }
@@ -119,8 +121,11 @@ function track(element: Element): void {
 
   const effect = EFFECTS[element.getAttribute("data-scrollfx") ?? ""];
   const undoEffect = effect?.setup(element);
+  // Scroll-linked effects run continuously, so they are never hidden or revealed.
+  const offsetObserver = effect?.scrollLinked
+    ? undefined
+    : getOffsetObserver(state, options.offset);
 
-  const offsetObserver = getOffsetObserver(state, options.offset);
   state.tracked.set(element, {
     options,
     // An effect that declined the element (no text, no number) adds nothing; the CSS fade still runs.
@@ -129,8 +134,10 @@ function track(element: Element): void {
     offsetObserver,
     copiedAosName,
   });
-  offsetObserver.observe(element);
-  state.viewportObserver.observe(element);
+  if (offsetObserver) {
+    offsetObserver.observe(element);
+    state.viewportObserver.observe(element);
+  }
 }
 
 /** Forgets an element. With `restore`, also removes everything the engine added to it. */

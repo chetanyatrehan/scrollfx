@@ -158,6 +158,16 @@ describe("revealing", () => {
   });
 });
 
+describe("scroll-linked effects", () => {
+  it("are never observed for reveal, so they stay visible and are not hidden", () => {
+    const bar = addElement({ "data-scrollfx": "progress-bar" });
+    init();
+    expect(offsetObserver()?.observed.has(bar) ?? false).toBe(false);
+    expect(viewportObserver()?.observed.has(bar)).toBe(false);
+    expect(bar.classList.contains("sfx-in")).toBe(false);
+  });
+});
+
 describe("AOS compatibility", () => {
   it("animates data-aos elements with their AOS options", () => {
     const element = addElement({ "data-aos": "zoom-in", "data-aos-duration": "400" });

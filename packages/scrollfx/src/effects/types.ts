@@ -9,6 +9,11 @@ export type StyledElement = HTMLElement | SVGElement;
  */
 export interface Effect {
   /**
+   * True for effects that follow the scroll position (parallax, progress bar).
+   * The engine does not hide or reveal these elements; the effect runs the whole time.
+   */
+  scrollLinked?: boolean;
+  /**
    * Prepares the element when the engine starts tracking it. Returns a function
    * that stops any running work and restores the original DOM, or nothing if the
    * element is not suitable (the animation then falls back to a plain fade).
