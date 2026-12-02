@@ -30,7 +30,7 @@ Each milestone ends with passing CI and a tagged release where it changes the pu
 
 ## M3: Group effects (3)
 
-- [ ] stagger, cascade, grid-wave with a `stagger` option
+- [x] stagger, cascade, grid-wave with a `stagger` option
 
 ## M4: Scroll-linked effects (5)
 
