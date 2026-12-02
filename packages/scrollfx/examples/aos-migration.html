@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scrollfx: AOS markup check</title>
+    <!-- Run `npm run build` first. This page loads the local build, not a CDN. -->
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #f6f6f4;
+        color: #1d1d1b;
+      }
+      .spacer {
+        height: 110vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b6b66;
+        text-align: center;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 24px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .clip {
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 28px 16px;
+        text-align: center;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="spacer">
+      Every card below uses unchanged AOS markup (data-aos) and an AOS.init() call.<br />
+      Only the script and stylesheet tags point to scrollfx. Scroll down.
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="spacer">End of page</div>
+
+    <script>
+      const names = [
+        "fade", "fade-up", "fade-down", "fade-left", "fade-right",
+        "fade-up-right", "fade-up-left", "fade-down-right", "fade-down-left",
+        "zoom-in", "zoom-in-up", "zoom-in-down", "zoom-in-left", "zoom-in-right",
+        "zoom-out", "zoom-out-up", "zoom-out-down", "zoom-out-left", "zoom-out-right",
+        "slide-up", "slide-down", "slide-left", "slide-right",
+        "flip-up", "flip-down", "flip-left", "flip-right",
+      ];
+      const grid = document.getElementById("grid");
+      for (const name of names) {
+        const clip = document.createElement("div");
+        clip.className = "clip";
+        const card = document.createElement("div");
+        card.className = "card";
+        card.setAttribute("data-aos", name);
+        card.textContent = name;
+        clip.append(card);
+        grid.append(clip);
+      }
+    </script>
+    <script src="../dist/scrollfx.global.js"></script>
+    <script>
+      AOS.init({ duration: 700, once: false });
+    </script>
+  </body>
+</html>
