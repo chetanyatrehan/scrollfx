@@ -1,3 +1,7 @@
+// Lets Next.js (App Router) and other React Server Components setups import
+// <Reveal> from a server component; it renders on the client.
+"use client";
+
 import {
   type ComponentPropsWithoutRef,
   createElement,
