@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scrollfx: group effects</title>
+    <!-- Run `npm run build` first. This page loads the local build, not a CDN. -->
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #f6f6f4;
+        color: #1d1d1b;
+      }
+      .spacer {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b6b66;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        display: grid;
+        gap: 64px;
+      }
+      .label {
+        font: 13px ui-monospace, Consolas, monospace;
+        color: #6b6b66;
+        margin-bottom: 12px;
+      }
+      .list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .list li {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        padding: 12px 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+      .grid div {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        background: #e6f1fb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="spacer">Scroll down to see the 3 group effects.</div>
+    <main>
+      <section>
+        <div class="label">stagger</div>
+        <ul class="list" data-scrollfx="stagger">
+          <li>Design</li>
+          <li>Build</li>
+          <li>Test</li>
+          <li>Ship</li>
+        </ul>
+      </section>
+      <section>
+        <div class="label">cascade</div>
+        <ul class="list" data-scrollfx="cascade" data-scrollfx-stagger="150">
+          <li>Step one</li>
+          <li>Step two</li>
+          <li>Step three</li>
+          <li>Step four</li>
+        </ul>
+      </section>
+      <section>
+        <div class="label">grid-wave</div>
+        <div class="grid" data-scrollfx="grid-wave">
+          <div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div><div></div>
+        </div>
+      </section>
+    </main>
+    <div class="spacer">End of page</div>
+    <script src="../dist/scrollfx.global.js"></script>
+  </body>
+</html>
