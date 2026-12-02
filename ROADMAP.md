@@ -40,8 +40,9 @@ Each milestone ends with passing CI and a tagged release where it changes the pu
 
 ## M5: React component and docs site
 
-- [ ] `@chetanyatrehan/scrollfx/react` export with `<Reveal>`, React as an optional peer dependency
-- [ ] Docs site in `apps/docs`: gallery of all 50 animations, speed controls, copyable code
+- [x] `@chetanyatrehan/scrollfx/react` export with `<Reveal>`, React as an optional peer dependency
+- [x] Docs site in `apps/docs`: playground for all 50 animations, speed controls, copyable code, live demos, AOS comparison
+- [ ] Deploy the docs site (Vercel)
 
 ## M6: 1.0.0
 
