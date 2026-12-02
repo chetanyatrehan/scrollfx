@@ -54,7 +54,17 @@ export const MODERN_ANIMATIONS = [
 /** Put on a container; its children animate one after another. */
 export const GROUP_ANIMATIONS = ["stagger", "cascade", "grid-wave"] as const;
 
+/** Follow the scroll position continuously instead of playing once. */
+export const SCROLL_ANIMATIONS = [
+  "parallax",
+  "progress-bar",
+  "scale-on-scroll",
+  "sticky-reveal",
+  "horizontal-scroll",
+] as const;
+
 export type AnimationName =
   | (typeof AOS_ANIMATIONS)[number]
   | (typeof MODERN_ANIMATIONS)[number]
-  | (typeof GROUP_ANIMATIONS)[number];
+  | (typeof GROUP_ANIMATIONS)[number]
+  | (typeof SCROLL_ANIMATIONS)[number];

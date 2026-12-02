@@ -3,6 +3,7 @@ export {
   AOS_ANIMATIONS,
   GROUP_ANIMATIONS,
   MODERN_ANIMATIONS,
+  SCROLL_ANIMATIONS,
 } from "./animations";
 export { EASINGS, type EasingName } from "./easing";
 export { destroy, init, refresh } from "./engine";
