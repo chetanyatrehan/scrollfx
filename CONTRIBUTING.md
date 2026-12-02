@@ -38,6 +38,8 @@ npm run docs:dev     # local server with hot reload
 npm run docs:build   # production build into apps/docs/dist
 ```
 
+The site is deployed on Vercel. `vercel.json` holds the install and build commands, the output folder and the response headers, so the Vercel project needs no settings of its own. Every push to `main` deploys, and pull requests get a preview link.
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `build:`, `ci:`, `chore:`, `refactor:`, `perf:`. Keep each commit to one logical change.
