@@ -17,7 +17,8 @@
     "size": "npm run size -w packages/scrollfx",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "readme:npm": "node scripts/build-npm-readme.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
