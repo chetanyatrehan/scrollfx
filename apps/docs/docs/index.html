@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docs · scrollfx</title>
+    <meta name="description" content="Install scrollfx with npm, a CDN script or React, and configure duration, delay, easing, once, offset and stagger." />
+    <meta name="theme-color" content="#262624" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/docs.ts"></script>
+  </head>
+  <body data-page="docs">
+    <!-- partial:header -->
+
+    <main id="main" class="container docs-layout">
+      <article class="doc">
+        <header class="doc-head">
+          <p class="label">Docs</p>
+          <h1>Getting started</h1>
+          <p class="muted">Install scrollfx, add an attribute, and set options when the defaults are not enough.</p>
+        </header>
+
+        <section id="install" aria-labelledby="install-title">
+          <h2 id="install-title">Install</h2>
+          <p>Pick one. The CDN script starts by itself; with npm, call <code>init()</code> once.</p>
+          <div class="code-block">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist" aria-label="Install with" data-tabs>
+                <button type="button" role="tab" aria-selected="true" aria-controls="setup-npm">npm</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="setup-cdn">CDN</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="setup-react">React</button>
+              </div>
+              <button class="copy-button" type="button" data-copy-active="setup">Copy</button>
+            </div>
+            <pre class="code" id="setup-npm" role="tabpanel" data-panel="setup"><code>npm install @chetanyatrehan/scrollfx
+
+import { init } from "@chetanyatrehan/scrollfx";
+import "@chetanyatrehan/scrollfx/style.css";
+
+init();</code></pre>
+            <pre class="code" id="setup-cdn" role="tabpanel" data-panel="setup" hidden><code>&lt;link rel="stylesheet" href="https://unpkg.com/@chetanyatrehan/scrollfx/dist/style.css" /&gt;
+&lt;script src="https://unpkg.com/@chetanyatrehan/scrollfx"&gt;&lt;/script&gt;</code></pre>
+            <pre class="code" id="setup-react" role="tabpanel" data-panel="setup" hidden><code>npm install @chetanyatrehan/scrollfx
+
+import { Reveal } from "@chetanyatrehan/scrollfx/react";
+import "@chetanyatrehan/scrollfx/style.css";</code></pre>
+          </div>
+        </section>
+
+        <section id="usage" aria-labelledby="usage-title">
+          <h2 id="usage-title">Usage</h2>
+          <p>Give any element <code>data-scrollfx</code> with an animation name. It animates when it scrolls into view.</p>
+          <div class="code-block">
+            <button class="copy-button" type="button" data-copy="usage-code">Copy</button>
+            <pre class="code"><code id="usage-code">&lt;h1 data-scrollfx="fade-up"&gt;Hello&lt;/h1&gt;
+&lt;p data-scrollfx="zoom-in" data-scrollfx-delay="200"&gt;Arrives 200 ms later&lt;/p&gt;
+&lt;img data-scrollfx="flip-left" data-scrollfx-speed="slow" src="photo.jpg" alt="" /&gt;</code></pre>
+          </div>
+          <p>Elements added later, for example by a framework, are picked up automatically. See every name on the <a href="/animations/">animations page</a>.</p>
+        </section>
+
+        <section id="options" aria-labelledby="options-title">
+          <h2 id="options-title">Options</h2>
+          <p>Set them for the whole page with <code>init()</code>, or per element with an attribute. Attributes win. Invalid values fall back to the default.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Values</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>duration</code></td><td><code>data-scrollfx-duration</code></td><td>900</td><td>100–3000 ms, or a named speed</td></tr>
+                <tr><td>–</td><td><code>data-scrollfx-speed</code></td><td>–</td><td>very-fast, fast, normal, slow, very-slow</td></tr>
+                <tr><td><code>delay</code></td><td><code>data-scrollfx-delay</code></td><td>0</td><td>0–3000 ms</td></tr>
+                <tr><td><code>easing</code></td><td><code>data-scrollfx-easing</code></td><td>smooth</td><td>A named easing or a CSS cubic-bezier()</td></tr>
+                <tr><td><code>once</code></td><td><code>data-scrollfx-once</code></td><td>false</td><td>true: only the first time. false: replay when scrolled back</td></tr>
+                <tr><td><code>offset</code></td><td><code>data-scrollfx-offset</code></td><td>120</td><td>Pixels above the bottom of the screen where it starts</td></tr>
+                <tr><td><code>stagger</code></td><td><code>data-scrollfx-stagger</code></td><td>auto</td><td>0–1000 ms between items of a group effect</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-block">
+            <button class="copy-button" type="button" data-copy="options-code">Copy</button>
+            <pre class="code"><code id="options-code">init({ duration: 600, easing: "ease-out-back", once: true, offset: 80 });</code></pre>
+          </div>
+        </section>
+
+        <section id="speeds" aria-labelledby="speeds-title">
+          <h2 id="speeds-title">Named speeds</h2>
+          <p><code>data-scrollfx-duration</code> wins over <code>data-scrollfx-speed</code> when both are set.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Duration</th></tr></thead>
+              <tbody>
+                <tr><td><code>very-fast</code></td><td>300 ms</td></tr>
+                <tr><td><code>fast</code></td><td>500 ms</td></tr>
+                <tr><td><code>normal</code></td><td>900 ms</td></tr>
+                <tr><td><code>slow</code></td><td>1500 ms</td></tr>
+                <tr><td><code>very-slow</code></td><td>2500 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="easings" aria-labelledby="easings-title">
+          <h2 id="easings-title">Easings</h2>
+          <p><code>smooth</code> (the default), <code>bounce</code>, and every AOS easing: <code>linear</code>, <code>ease</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code>, and <code>ease-in-</code>, <code>ease-out-</code> or <code>ease-in-out-</code> followed by <code>back</code>, <code>sine</code>, <code>quad</code>, <code>cubic</code> or <code>quart</code>.</p>
+        </section>
+
+        <section id="groups" aria-labelledby="groups-title">
+          <h2 id="groups-title">Group effects</h2>
+          <p><code>stagger</code>, <code>cascade</code> and <code>grid-wave</code> go on a container. Its direct children animate one after another. Do not give the children their own <code>data-scrollfx</code>.</p>
+          <div class="code-block">
+            <button class="copy-button" type="button" data-copy="group-code">Copy</button>
+            <pre class="code"><code id="group-code">&lt;ul data-scrollfx="stagger" data-scrollfx-stagger="120"&gt;
+  &lt;li&gt;Design&lt;/li&gt;
+  &lt;li&gt;Build&lt;/li&gt;
+  &lt;li&gt;Ship&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="scroll-linked" aria-labelledby="scroll-linked-title">
+          <h2 id="scroll-linked-title">Scroll-linked effects</h2>
+          <p><code>parallax</code>, <code>progress-bar</code>, <code>scale-on-scroll</code>, <code>sticky-reveal</code> and <code>horizontal-scroll</code> follow the scroll position and are never hidden. Set the parallax distance with <code>--sfx-parallax</code> (default <code>80px</code>; negative drifts the other way). They are all on the <a href="/demo/">demo page</a>.</p>
+          <p>Keep them out of parents with <code>overflow: hidden</code>, <code>auto</code> or <code>scroll</code>: such a parent captures the CSS timeline, so scrollfx falls back to JavaScript for that element. <code>overflow: clip</code> is fine.</p>
+        </section>
+
+        <section id="react" aria-labelledby="react-title">
+          <h2 id="react-title">React</h2>
+          <p><code>&lt;Reveal&gt;</code> takes every option as a prop, an <code>as</code> prop for the element to render, and any other HTML attribute. It is marked <code>"use client"</code>, so it works in the Next.js App Router.</p>
+          <div class="code-block">
+            <button class="copy-button" type="button" data-copy="react-code">Copy</button>
+            <pre class="code"><code id="react-code">import { Reveal } from "@chetanyatrehan/scrollfx/react";
+
+&lt;Reveal effect="fade-up" delay={200}&gt;Hello&lt;/Reveal&gt;
+&lt;Reveal as="ul" effect="stagger" stagger={120}&gt;...&lt;/Reveal&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="api" aria-labelledby="api-title">
+          <h2 id="api-title">API</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>init(options?)</code></td><td>Starts watching the page. Calling it again restarts with new options.</td></tr>
+                <tr><td><code>refresh()</code></td><td>Finds new elements. Only needed where MutationObserver is missing.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Stops watching and restores every element.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="accessibility" aria-labelledby="accessibility-title">
+          <h2 id="accessibility-title">Accessibility</h2>
+          <p>With the operating system's reduce motion setting on, reveals become a 200 ms fade with no movement, text and counters show their final state at once, and decorative scroll motion stops. Split and typed text keeps a full copy for screen readers.</p>
+        </section>
+
+        <section id="browsers" aria-labelledby="browsers-title">
+          <h2 id="browsers-title">Browser support</h2>
+          <p>Chrome and Edge 93+, Firefox 92+, Safari 15.4+. In older browsers the script does not run and the content is shown without animation.</p>
+          <p>Animations that come in from the side can briefly widen the page on phones. Add <code>overflow-x: clip</code> to your page wrapper to prevent it.</p>
+        </section>
+      </article>
+
+      <nav class="toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <a href="#install">Install</a>
+        <a href="#usage">Usage</a>
+        <a href="#options">Options</a>
+        <a href="#speeds">Named speeds</a>
+        <a href="#easings">Easings</a>
+        <a href="#groups">Group effects</a>
+        <a href="#scroll-linked">Scroll-linked</a>
+        <a href="#react">React</a>
+        <a href="#api">API</a>
+        <a href="#accessibility">Accessibility</a>
+        <a href="#browsers">Browser support</a>
+      </nav>
+    </main>
+
+    <!-- partial:footer -->
+  </body>
+</html>

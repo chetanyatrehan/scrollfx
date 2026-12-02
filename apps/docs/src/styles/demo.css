@@ -1,0 +1,262 @@
+/* Demo page */
+
+.page-progress {
+  height: 2px;
+  color: var(--accent);
+}
+
+.demo-section {
+  padding-top: 96px;
+}
+
+.demo-heading {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+
+.demo-heading h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+}
+
+.cell-tag {
+  justify-self: start;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.cells {
+  display: grid;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.cells-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cells-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  padding: 26px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cell-wide {
+  grid-column: 1 / -1;
+}
+
+.cell h3 {
+  font-size: 18px;
+}
+
+.cell > p:not([class]) {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.steps li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.step-number {
+  grid-row: span 2;
+  color: var(--accent);
+}
+
+.steps li > span:last-child {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.wave {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wave span {
+  aspect-ratio: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+}
+
+.typed {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.big-number {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  color: var(--accent);
+}
+
+/* Parallax as depth: the nearer the word, the larger, brighter and faster. */
+.depth {
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.depth-stage {
+  position: relative;
+  height: clamp(300px, 40vw, 500px);
+  /* clip, not hidden: hidden would capture the CSS scroll timeline. */
+  overflow: clip;
+}
+
+.depth-stage span {
+  position: absolute;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+
+.depth-far {
+  left: 0;
+  top: 8%;
+  color: var(--border-strong);
+  font-size: clamp(3rem, 8vw, 7rem);
+}
+
+.depth-mid {
+  left: 20%;
+  top: 34%;
+  color: var(--muted);
+  font-size: clamp(4.5rem, 13vw, 11.5rem);
+}
+
+.depth-near {
+  right: 0;
+  top: 54%;
+  color: var(--text);
+  font-size: clamp(6rem, 18vw, 16rem);
+}
+
+.scale-block {
+  display: grid;
+  align-content: space-between;
+  min-height: 360px;
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.scale-block p {
+  max-width: 16ch;
+  font-size: clamp(1.8rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.sticky-list {
+  margin-top: 96px;
+}
+
+.sticky-list h3 {
+  /* Sticks just under the site header. */
+  top: var(--header);
+  display: grid;
+  gap: 8px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.sticky-list p {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.horizontal-tag {
+  display: block;
+  margin-top: 96px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* One line of giant type; vertical scrolling moves it sideways. */
+.marquee {
+  margin: 0;
+  padding: 0 max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marquee span {
+  margin-right: 0.35em;
+}
+
+.marquee .dim {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.demo-end {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .cells-2,
+  .cells-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell {
+    padding: 22px 18px;
+  }
+
+  .depth-mid {
+    left: 10%;
+  }
+
+  .sticky-list h3 {
+    top: 92px;
+  }
+}

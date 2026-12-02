@@ -2,7 +2,7 @@ import { h } from "./dom";
 
 /**
  * Minimal syntax colouring for the short HTML, JS and JSX snippets on this
- * page: strings, tags, keywords and comments. Each token becomes a span with
+ * site: strings, tags, keywords and comments. Each token becomes a span with
  * textContent, so the code is never parsed as HTML.
  */
 const TOKEN =
@@ -29,31 +29,34 @@ export function highlight(code: string): DocumentFragment {
   return fragment;
 }
 
-/** Fills every <pre data-code> on the page with its highlighted text content. */
+/** Colours every <pre class="code"> on the page that has static content. */
 export function highlightStaticBlocks(): void {
-  for (const block of document.querySelectorAll<HTMLElement>("pre[data-code] code")) {
-    block.replaceChildren(highlight(block.textContent ?? ""));
+  for (const block of document.querySelectorAll<HTMLElement>("pre.code code")) {
+    if (block.textContent) block.replaceChildren(highlight(block.textContent));
   }
 }
 
-async function copyText(text: string): Promise<void> {
-  await navigator.clipboard.writeText(text);
+/** The text a copy button copies: a named element, or the visible panel of a tab group. */
+function copySource(button: HTMLButtonElement): string {
+  if (button.dataset.copyActive) {
+    const panels = document.querySelectorAll<HTMLElement>(
+      `[data-panel="${button.dataset.copyActive}"]`,
+    );
+    return [...panels].find((panel) => !panel.hidden)?.textContent ?? "";
+  }
+  const id = button.dataset.copy;
+  return (id && document.getElementById(id)?.textContent) || "";
 }
 
-/**
- * Wires every [data-copy] button. The button copies the text of the element
- * named by its data-copy attribute (an id), or its own data-copy-text.
- */
-export function setUpCopyButtons(root: ParentNode = document): void {
-  for (const button of root.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
-    if (button.dataset.copyReady) continue;
-    button.dataset.copyReady = "true";
+/** Wires every copy button: [data-copy="id"] or [data-copy-active="panel group"]. */
+export function setUpCopyButtons(): void {
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "button[data-copy], button[data-copy-active]",
+  )) {
     button.addEventListener("click", async () => {
-      const source = button.dataset.copy ? document.getElementById(button.dataset.copy) : null;
-      const text = button.dataset.copyText ?? source?.textContent ?? "";
       const label = button.textContent;
       try {
-        await copyText(text.trim());
+        await navigator.clipboard.writeText(copySource(button).trim());
         button.textContent = "Copied";
       } catch {
         button.textContent = "Press Ctrl+C";

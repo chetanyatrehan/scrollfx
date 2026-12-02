@@ -1,0 +1,203 @@
+/* Home page */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 96px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.hero-title {
+  margin-top: 20px;
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  line-height: 1;
+}
+
+.hero-title .wordmark {
+  letter-spacing: -0.06em;
+}
+
+.hero-lead {
+  max-width: 640px;
+  margin-top: 28px;
+  color: var(--muted);
+}
+
+.install {
+  width: min(560px, 100%);
+  margin-top: 40px;
+  text-align: left;
+}
+
+.install pre.code {
+  white-space: pre;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.home-section {
+  padding-top: 72px;
+}
+
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.home-section > .label {
+  margin-bottom: 16px;
+}
+
+.more-link {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.more-link:hover {
+  color: var(--accent);
+}
+
+/* Preview tiles: a grid of cells that share 1px borders. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.tile {
+  display: grid;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+}
+
+.tile:hover {
+  background: var(--surface);
+}
+
+.tile-stage {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  overflow: hidden;
+}
+
+.tile-card {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+}
+
+.tile-name {
+  padding: 10px 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Features */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.features article {
+  padding: 28px 26px 32px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.feature-index {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.features h3 {
+  margin-top: 18px;
+  font-size: 17px;
+}
+
+.features article > p:last-child {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Numbers */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--border);
+}
+
+.numbers > div {
+  padding: 22px 24px 26px;
+}
+
+.numbers > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.numbers dd {
+  margin: 10px 0 0;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+@media (max-width: 960px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 56px;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .numbers > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .numbers > div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}

@@ -8,384 +8,136 @@
       name="description"
       content="50 scroll animations for any website. IntersectionObserver decides when, CSS does the motion. Keeps AOS markup working. React component included."
     />
-    <meta property="og:title" content="scrollfx: scroll animations done by CSS" />
-    <meta
-      property="og:description"
-      content="50 scroll animations. Keeps your AOS markup working. Zero dependencies."
-    />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#262624" />
     <!-- An empty icon: no logo in the browser tab, and no request for /favicon.ico. -->
     <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/home.ts"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page-progress" data-scrollfx="progress-bar" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <div class="container header-row">
-        <a class="logo" href="#top" aria-label="scrollfx, back to top">
-          <span class="wordmark">scroll<em>fx</em></span>
-          <span class="version" data-version></span>
-        </a>
-        <nav class="site-nav" aria-label="Main">
-          <a href="#playground">Playground</a>
-          <a href="#demo">Demo</a>
-          <a href="#scroll-linked">Scroll-linked</a>
-          <a href="#aos">From AOS</a>
-          <a href="#docs">Docs</a>
-        </nav>
-        <a class="header-link" href="https://www.npmjs.com/package/@chetanyatrehan/scrollfx">npm ↗</a>
-      </div>
-    </header>
+  <body data-page="index">
+    <!-- partial:header -->
 
     <main id="main">
-      <section class="hero" id="top">
-        <div class="container">
-          <p class="kicker" data-scrollfx="fade">Animate on scroll · Open source · MIT</p>
-          <h1 data-scrollfx="text-words" data-scrollfx-speed="slow">
-            Scroll animations, done by CSS.
-          </h1>
-          <div class="hero-grid">
-            <p class="lead" data-scrollfx="fade-up" data-scrollfx-delay="300">
-              50 animations for any website. The browser decides when an element is in view, CSS
-              does the motion, and nothing runs on every scroll event. Existing AOS markup keeps
-              working.
-            </p>
-            <div class="hero-side" data-scrollfx="fade-up" data-scrollfx-delay="450">
-              <div class="install">
-                <code id="install-command">npm i @chetanyatrehan/scrollfx</code>
-                <button class="text-button" type="button" data-copy="install-command">Copy</button>
-              </div>
-              <div class="hero-actions">
-                <a class="button button-solid" href="#playground">Open the playground</a>
-                <a class="button" href="#aos">Switch from AOS</a>
-              </div>
+      <section class="hero container">
+        <p class="label" data-scrollfx="fade">Open source · MIT · Zero dependencies</p>
+        <h1 class="hero-title" data-scrollfx="fade-up"><span class="wordmark">scroll<em>fx</em></span></h1>
+        <p class="hero-lead" data-scrollfx="fade-up" data-scrollfx-delay="120">
+          Scroll animations, done by CSS. 50 animations for any website: the browser decides when an
+          element is in view, CSS does the motion, and nothing runs on every scroll event. Your AOS
+          markup keeps working.
+        </p>
+
+        <div class="install code-block" data-scrollfx="fade-up" data-scrollfx-delay="220">
+          <div class="code-head">
+            <div class="code-tabs" role="tablist" aria-label="Install with" data-tabs>
+              <button type="button" role="tab" aria-selected="true" aria-controls="install-npm">npm</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="install-cdn">CDN</button>
             </div>
+            <button class="copy-button" type="button" data-copy-active="install">Copy</button>
           </div>
+          <pre class="code" id="install-npm" role="tabpanel" data-panel="install"><code>npm install @chetanyatrehan/scrollfx</code></pre>
+          <pre class="code" id="install-cdn" role="tabpanel" data-panel="install" hidden><code>&lt;script src="https://unpkg.com/@chetanyatrehan/scrollfx"&gt;&lt;/script&gt;</code></pre>
         </div>
 
-        <div class="container">
-          <dl class="facts" data-scrollfx="stagger" data-scrollfx-delay="550">
-            <div><dt>Animations</dt><dd data-scrollfx="counter">50</dd></div>
-            <div><dt>JS + CSS, brotli</dt><dd>6.3 kB</dd></div>
-            <div><dt>Dependencies</dt><dd>0</dd></div>
-            <div><dt>Reduced motion</dt><dd>Respected</dd></div>
-          </dl>
+        <div class="hero-actions" data-scrollfx="fade-up" data-scrollfx-delay="300">
+          <a class="button button-primary" href="/animations/">Browse 50 animations</a>
+          <a class="button" href="/docs/">Get started</a>
+          <a class="button" href="/demo/">Live demo</a>
         </div>
       </section>
 
-      <section class="section" id="playground" aria-labelledby="playground-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">01</p>
-            <h2 id="playground-title">Playground</h2>
-            <p class="section-lead">Pick an animation, set the speed, copy the code.</p>
-          </header>
-
-          <div class="playground">
-            <div class="preview">
-              <div class="preview-bar">
-                <span id="animation-name" class="preview-name" aria-live="polite">fade</span>
-                <span id="animation-count" class="preview-count">1 / 50</span>
-              </div>
-              <div id="stage" class="stage"></div>
-
-              <div class="controls">
-                <div class="speed">
-                  <label for="speed">Speed</label>
-                  <input id="speed" type="range" min="100" max="3000" step="50" value="900" />
-                  <output id="speed-value" for="speed">900 ms</output>
-                </div>
-                <fieldset class="presets">
-                  <legend>Named</legend>
-                  <div id="speed-presets" class="chips"></div>
-                </fieldset>
-                <div class="transport">
-                  <button id="previous" class="button button-small" type="button" aria-label="Previous animation">←</button>
-                  <button id="replay" class="button button-small" type="button">Replay</button>
-                  <button id="play-all" class="button button-small" type="button" aria-pressed="false">Play all</button>
-                  <button id="next" class="button button-small" type="button" aria-label="Next animation">→</button>
-                </div>
-              </div>
-
-              <div class="code-card">
-                <div class="code-head">
-                  <div id="snippet-tabs" class="tabs" role="tablist" aria-label="Code style">
-                    <button type="button" role="tab" data-tab="html" aria-selected="true">HTML</button>
-                    <button type="button" role="tab" data-tab="npm" aria-selected="false">npm</button>
-                    <button type="button" role="tab" data-tab="react" aria-selected="false">React</button>
-                  </div>
-                  <button class="text-button" type="button" data-copy="snippet">Copy</button>
-                </div>
-                <pre class="code"><code id="snippet"></code></pre>
-              </div>
-            </div>
-
-            <section id="picker" class="picker" aria-label="All 50 animations"></section>
-          </div>
+      <section class="container home-section" aria-labelledby="preview-title">
+        <div class="section-row">
+          <h2 id="preview-title" class="label">A few of the 50</h2>
+          <a class="more-link" href="/animations/">See all →</a>
+        </div>
+        <div class="tiles">
+          <a class="tile" href="/animations/">
+            <span class="tile-stage"><span class="tile-card" data-scrollfx="fade-up"></span></span>
+            <span class="tile-name">fade-up</span>
+          </a>
+          <a class="tile" href="/animations/">
+            <span class="tile-stage"><span class="tile-card" data-scrollfx="zoom-in" data-scrollfx-delay="80"></span></span>
+            <span class="tile-name">zoom-in</span>
+          </a>
+          <a class="tile" href="/animations/">
+            <span class="tile-stage"><span class="tile-card" data-scrollfx="flip-left" data-scrollfx-delay="160"></span></span>
+            <span class="tile-name">flip-left</span>
+          </a>
+          <a class="tile" href="/animations/">
+            <span class="tile-stage"><span class="tile-card" data-scrollfx="blur-in" data-scrollfx-delay="240"></span></span>
+            <span class="tile-name">blur-in</span>
+          </a>
+          <a class="tile" href="/animations/">
+            <span class="tile-stage"><span class="tile-card" data-scrollfx="circle-reveal" data-scrollfx-delay="320"></span></span>
+            <span class="tile-name">circle-reveal</span>
+          </a>
+          <a class="tile" href="/animations/">
+            <span class="tile-stage"><span class="tile-card" data-scrollfx="bounce-in" data-scrollfx-delay="400"></span></span>
+            <span class="tile-name">bounce-in</span>
+          </a>
         </div>
       </section>
 
-      <section class="section" id="demo" aria-labelledby="demo-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">02</p>
-            <h2 id="demo-title" data-scrollfx="text-letters">One attribute per animation.</h2>
-            <p class="section-lead" data-scrollfx="fade">
-              This page is built with scrollfx. Each block below arrives as you scroll.
-            </p>
-          </header>
-
-          <div class="cells cells-3">
-            <article class="cell" data-scrollfx="fade-up">
-              <p class="cell-label">fade-up</p>
-              <h3>CSS does the motion</h3>
-              <p>An IntersectionObserver sets one attribute. A CSS keyframe animation does the rest, on the compositor.</p>
-            </article>
-            <article class="cell" data-scrollfx="zoom-in" data-scrollfx-delay="100">
-              <p class="cell-label">zoom-in</p>
-              <h3>AOS markup works</h3>
-              <p>All 27 AOS names, the data-aos-* options and AOS.init() are understood.</p>
-            </article>
-            <article class="cell" data-scrollfx="flip-left" data-scrollfx-delay="200">
-              <p class="cell-label">flip-left</p>
-              <h3>Accessible</h3>
-              <p>With reduce motion on, everything is a short fade. Split text keeps a copy for screen readers.</p>
-            </article>
-            <article class="cell" data-scrollfx="blur-in">
-              <p class="cell-label">blur-in</p>
-              <h3>Content is never lost</h3>
-              <p>Elements are hidden only once the script runs. If JavaScript fails, the page simply shows.</p>
-            </article>
-            <article class="cell" data-scrollfx="reveal-up" data-scrollfx-delay="100">
-              <p class="cell-label">reveal-up</p>
-              <h3>Typed</h3>
-              <p>TypeScript types for every option and animation name, and a React component.</p>
-            </article>
-            <article class="cell" data-scrollfx="tilt-3d" data-scrollfx-delay="200">
-              <p class="cell-label">tilt-3d</p>
-              <h3>No dependencies</h3>
-              <p>Nothing else is installed with it. Bundle size is checked on every commit.</p>
-            </article>
-          </div>
-
-          <div class="cells cells-2">
-            <div class="cell">
-              <p class="cell-label">stagger</p>
-              <ol class="steps" data-scrollfx="stagger">
-                <li class="step"><span class="step-number">1</span><strong>Install</strong><span>npm, or one script tag</span></li>
-                <li class="step"><span class="step-number">2</span><strong>Add an attribute</strong><span><code>data-scrollfx="fade-up"</code></span></li>
-                <li class="step"><span class="step-number">3</span><strong>Done</strong><span>It animates on scroll</span></li>
-              </ol>
-            </div>
-            <div class="cell">
-              <p class="cell-label">grid-wave</p>
-              <div class="tiles" data-scrollfx="grid-wave">
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-            <div class="cell">
-              <p class="cell-label">typewriter</p>
-              <p class="typed" data-scrollfx="typewriter">npm i @chetanyatrehan/scrollfx</p>
-            </div>
-            <div class="cell">
-              <p class="cell-label">line-draw</p>
-              <svg class="drawing" data-scrollfx="line-draw" data-scrollfx-speed="slow" viewBox="0 0 320 120" role="img">
-                <title>A line drawing itself</title>
-                <path d="M10 90 C 70 10, 120 110, 170 60 S 260 0, 310 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
-              </svg>
-            </div>
-          </div>
+      <section class="container home-section" aria-labelledby="why-title">
+        <h2 id="why-title" class="label">Why scrollfx</h2>
+        <div class="features" data-scrollfx="stagger">
+          <article>
+            <p class="feature-index">01</p>
+            <h3>CSS does the motion</h3>
+            <p>An IntersectionObserver adds one attribute. A CSS keyframe animation does the rest, off the main thread.</p>
+          </article>
+          <article>
+            <p class="feature-index">02</p>
+            <h3>Keeps AOS markup</h3>
+            <p>All 27 AOS names, the <code>data-aos-*</code> options and <code>AOS.init()</code> work. Change two tags.</p>
+          </article>
+          <article>
+            <p class="feature-index">03</p>
+            <h3>Accessible</h3>
+            <p>With reduce motion on, everything becomes a short fade. Split text keeps a copy for screen readers.</p>
+          </article>
+          <article>
+            <p class="feature-index">04</p>
+            <h3>Content never lost</h3>
+            <p>Elements are hidden only once the script runs. If JavaScript fails, the page simply shows.</p>
+          </article>
+          <article>
+            <p class="feature-index">05</p>
+            <h3>Typed, with React</h3>
+            <p>Types for every option and animation name, plus a <code>&lt;Reveal&gt;</code> component.</p>
+          </article>
+          <article>
+            <p class="feature-index">06</p>
+            <h3>Zero dependencies</h3>
+            <p>Nothing else is installed. Bundle size is checked on every commit.</p>
+          </article>
         </div>
       </section>
 
-      <section class="section" id="scroll-linked" aria-labelledby="scroll-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">03</p>
-            <h2 id="scroll-title">Effects that follow the scroll.</h2>
-            <p class="section-lead">
-              Chrome, Edge and Safari run these on CSS scroll timelines, with no JavaScript per
-              frame. Other browsers get one passive scroll listener.
-            </p>
-          </header>
-
-          <div class="depth">
-            <p class="cell-label">parallax · three layers, three distances</p>
-            <div class="depth-stage" aria-hidden="true">
-              <span class="depth-far" data-scrollfx="parallax" style="--sfx-parallax: 30px">far</span>
-              <span class="depth-mid" data-scrollfx="parallax" style="--sfx-parallax: 90px">middle</span>
-              <span class="depth-near" data-scrollfx="parallax" style="--sfx-parallax: 170px">near</span>
-            </div>
-            <p class="depth-code"><code>--sfx-parallax: 30px</code> <code>90px</code> <code>170px</code></p>
-          </div>
-
-          <div class="scale-block" data-scrollfx="scale-on-scroll">
-            <p class="cell-label">scale-on-scroll</p>
-            <p class="scale-text">Grows to full size as it reaches the middle of the screen.</p>
-          </div>
-
-          <section class="sticky-list" data-scrollfx="sticky-reveal" aria-label="sticky-reveal example">
-            <h3><span class="cell-label">sticky-reveal</span>Why switch from AOS</h3>
-            <p>AOS has had no stable release since October 2018.</p>
-            <p>scrollfx never runs code on each scroll event.</p>
-            <p>23 animations that AOS does not have.</p>
-            <p>The reduce motion setting is respected.</p>
-            <p>Types and a React component are included.</p>
-          </section>
+      <section class="container home-section" aria-labelledby="start-title">
+        <div class="section-row">
+          <h2 id="start-title" class="label">Start in three lines</h2>
+          <a class="more-link" href="/docs/">Read the docs →</a>
         </div>
-
-        <div class="container">
-          <p class="cell-label horizontal-label">horizontal-scroll · scroll down, the line moves sideways</p>
-        </div>
-        <div class="horizontal" data-scrollfx="horizontal-scroll">
-          <p class="marquee">
-            <span>fade-up</span> <span class="dim">zoom-in</span> <span>flip-left</span>
-            <span class="dim">blur-in</span> <span>typewriter</span> <span class="dim">counter</span>
-            <span>grid-wave</span> <span class="dim">parallax</span>
-          </p>
-        </div>
-      </section>
-
-      <section class="section" id="aos" aria-labelledby="aos-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">04</p>
-            <h2 id="aos-title">Switching from AOS.</h2>
-            <p class="section-lead">Change two tags. Keep your HTML and your AOS.init() call.</p>
-          </header>
-
-          <div class="cells cells-2 cells-flush">
-            <div class="code-card">
-              <div class="code-head"><span class="code-title">Before</span></div>
-              <pre class="code" data-code><code>&lt;link rel="stylesheet" href="https://unpkg.com/aos/dist/aos.css" /&gt;
-&lt;script src="https://unpkg.com/aos/dist/aos.js"&gt;&lt;/script&gt;
-&lt;script&gt;AOS.init({ duration: 800 });&lt;/script&gt;</code></pre>
-            </div>
-            <div class="code-card">
-              <div class="code-head">
-                <span class="code-title">After</span>
-                <button class="text-button" type="button" data-copy="aos-after">Copy</button>
-              </div>
-              <pre class="code" data-code><code id="aos-after">&lt;link rel="stylesheet" href="https://unpkg.com/@chetanyatrehan/scrollfx/dist/style.css" /&gt;
-&lt;script src="https://unpkg.com/@chetanyatrehan/scrollfx"&gt;&lt;/script&gt;
-&lt;script&gt;AOS.init({ duration: 800 });&lt;/script&gt;</code></pre>
-            </div>
-          </div>
-          <p class="note">
-            Remove the AOS stylesheet completely. It hides <code>[data-aos]</code> elements until AOS
-            itself shows them.
-          </p>
-
-          <div class="table-wrap">
-            <table class="compare">
-              <caption>AOS 2.3.4 and scrollfx, side by side</caption>
-              <thead>
-                <tr><th scope="col"></th><th scope="col">AOS</th><th scope="col">scrollfx</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Last stable release</th><td>October 2018</td><td>Maintained</td></tr>
-                <tr><th scope="row">Decides when to animate with</th><td>A scroll listener</td><td>IntersectionObserver</td></tr>
-                <tr><th scope="row">Animations</th><td>27</td><td>50</td></tr>
-                <tr><th scope="row">Size with styles, brotli</th><td>5.5 kB</td><td>6.3 kB</td></tr>
-                <tr><th scope="row">Reduced motion</th><td>Not handled</td><td>Short fade only</td></tr>
-                <tr><th scope="row">React component</th><td>No</td><td>Yes</td></tr>
-                <tr><th scope="row">TypeScript types</th><td>Separate package</td><td>Included</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="docs" aria-labelledby="docs-title">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-index">05</p>
-            <h2 id="docs-title">Docs.</h2>
-            <p class="section-lead">Everything on one page.</p>
-          </header>
-
-          <div class="cells cells-3">
-            <article class="cell">
-              <p class="cell-label">HTML</p>
-              <p>Two tags. The script starts by itself.</p>
-              <pre class="code" data-code><code>&lt;link rel="stylesheet" href="https://unpkg.com/@chetanyatrehan/scrollfx/dist/style.css" /&gt;
+        <div class="code-block">
+          <button class="copy-button" type="button" data-copy="quick-start">Copy</button>
+          <pre class="code" data-code><code id="quick-start">&lt;link rel="stylesheet" href="https://unpkg.com/@chetanyatrehan/scrollfx/dist/style.css" /&gt;
 &lt;script src="https://unpkg.com/@chetanyatrehan/scrollfx"&gt;&lt;/script&gt;
 
 &lt;h1 data-scrollfx="fade-up"&gt;Hello&lt;/h1&gt;</code></pre>
-            </article>
-            <article class="cell">
-              <p class="cell-label">npm</p>
-              <p>Import the styles and call <code>init()</code> once.</p>
-              <pre class="code" data-code><code>import { init } from "@chetanyatrehan/scrollfx";
-import "@chetanyatrehan/scrollfx/style.css";
-
-init({ duration: 600, once: true });</code></pre>
-            </article>
-            <article class="cell">
-              <p class="cell-label">React</p>
-              <p>React 18 or newer. Works in Next.js.</p>
-              <pre class="code" data-code><code>import { Reveal } from "@chetanyatrehan/scrollfx/react";
-import "@chetanyatrehan/scrollfx/style.css";
-
-&lt;Reveal effect="fade-up" delay={200}&gt;Hello&lt;/Reveal&gt;</code></pre>
-            </article>
-          </div>
-
-          <h3 class="subhead">Options</h3>
-          <p class="subhead-lead">Set them for the page with <code>init()</code>, or per element. Attributes win.</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Values</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>duration</code></td><td><code>data-scrollfx-duration</code></td><td>900</td><td>100–3000 ms, or a named speed</td></tr>
-                <tr><td></td><td><code>data-scrollfx-speed</code></td><td></td><td>very-fast 300 · fast 500 · normal 900 · slow 1500 · very-slow 2500</td></tr>
-                <tr><td><code>delay</code></td><td><code>data-scrollfx-delay</code></td><td>0</td><td>0–3000 ms</td></tr>
-                <tr><td><code>easing</code></td><td><code>data-scrollfx-easing</code></td><td>smooth</td><td>smooth, bounce, every AOS easing, or a CSS cubic-bezier()</td></tr>
-                <tr><td><code>once</code></td><td><code>data-scrollfx-once</code></td><td>false</td><td>Animate only the first time</td></tr>
-                <tr><td><code>offset</code></td><td><code>data-scrollfx-offset</code></td><td>120</td><td>Pixels above the bottom of the screen where it starts</td></tr>
-                <tr><td><code>stagger</code></td><td><code>data-scrollfx-stagger</code></td><td>auto</td><td>0–1000 ms between items of a group effect</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="cells cells-3 cells-gap">
-            <article class="cell">
-              <p class="cell-label">API</p>
-              <ul class="plain-list">
-                <li><code>init(options?)</code> starts, or restarts with new options.</li>
-                <li><code>refresh()</code> finds new elements where MutationObserver is missing.</li>
-                <li><code>destroy()</code> stops and restores every element.</li>
-              </ul>
-            </article>
-            <article class="cell">
-              <p class="cell-label">Accessibility</p>
-              <p>With reduce motion on, reveals become a 200 ms fade, text and counters show at once, and decorative scroll motion stops.</p>
-            </article>
-            <article class="cell">
-              <p class="cell-label">Browser support</p>
-              <p>Chrome and Edge 93+, Firefox 92+, Safari 15.4+. Older browsers show the content without animation.</p>
-            </article>
-          </div>
         </div>
+      </section>
+
+      <section class="container home-section" aria-label="Numbers">
+        <dl class="numbers">
+          <div><dt class="label">Animations</dt><dd data-scrollfx="counter">50</dd></div>
+          <div><dt class="label">JS + CSS, brotli</dt><dd>6.3 kB</dd></div>
+          <div><dt class="label">Dependencies</dt><dd>0</dd></div>
+          <div><dt class="label">Reduced motion</dt><dd>Respected</dd></div>
+        </dl>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p class="signature" aria-hidden="true" data-scrollfx="fade-up">scroll<em>fx</em></p>
-      </div>
-      <div class="container footer-row">
-        <p><span class="wordmark">scroll<em>fx</em></span> <span data-version></span></p>
-        <p>MIT licensed. Built by Chetanya Trehan.</p>
-        <p><a href="https://www.npmjs.com/package/@chetanyatrehan/scrollfx">npm ↗</a></p>
-      </div>
-    </footer>
-
-    <script type="module" src="/src/main.ts"></script>
+    <!-- partial:footer -->
   </body>
 </html>

@@ -1,0 +1,100 @@
+/* Docs page: an article with an "On this page" sidebar. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 64px;
+  align-items: start;
+}
+
+.doc {
+  max-width: 760px;
+}
+
+.doc-head {
+  padding: 64px 0 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-head h1 {
+  margin-top: 12px;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.doc-head p {
+  margin-top: 12px;
+}
+
+.doc section {
+  display: grid;
+  gap: 16px;
+  padding-top: 48px;
+}
+
+.doc h2 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.doc section > p {
+  color: var(--muted);
+}
+
+.toc {
+  position: sticky;
+  top: calc(var(--header) + 64px);
+  display: grid;
+  gap: 2px;
+  margin-top: 64px;
+  border-left: 1px solid var(--border);
+}
+
+.toc .label {
+  margin-bottom: 10px;
+  padding-left: 14px;
+}
+
+.toc a {
+  margin-left: -1px;
+  padding: 3px 0 3px 14px;
+  border-left: 1px solid transparent;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--text);
+}
+
+.toc a[aria-current="location"] {
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+
+.doc section > p > a {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .docs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toc {
+    display: none;
+  }
+}

@@ -1,0 +1,80 @@
+/* From AOS page */
+
+.aos-section {
+  padding-top: 64px;
+}
+
+.aos-section > .label {
+  margin-bottom: 16px;
+}
+
+.aos-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.aos-steps li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.aos-step-number {
+  color: var(--accent);
+}
+
+.aos-steps h3 {
+  font-size: 17px;
+}
+
+.aos-steps p {
+  max-width: 720px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.aos-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.aos-table td,
+.aos-table th[scope="row"] {
+  width: 33%;
+}
+
+.aos-table th[scope="row"] {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.aos-table td:last-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.aos-table td:nth-child(2) {
+  color: var(--muted);
+}
+
+.aos-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 760px) {
+  .aos-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aos-steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}

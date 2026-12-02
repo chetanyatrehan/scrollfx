@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live demo · scrollfx</title>
+    <meta name="description" content="A real page built with scrollfx: reveal animations, group effects, text effects and scroll-linked effects." />
+    <meta name="theme-color" content="#262624" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/pages/demo.ts"></script>
+  </head>
+  <body data-page="demo">
+    <div class="page-progress" data-scrollfx="progress-bar" aria-hidden="true"></div>
+    <!-- partial:header -->
+
+    <main id="main">
+      <header class="page-head container">
+        <p class="label">Live demo</p>
+        <h1 data-scrollfx="text-words">A real page, built with scrollfx.</h1>
+        <p>Scroll down. Every block arrives with one attribute. Scroll back up and down again to replay them. The line at the very top is <code>progress-bar</code>.</p>
+      </header>
+
+      <section class="container demo-section" aria-labelledby="reveal-title">
+        <div class="demo-heading">
+          <p class="label">01 · Reveal</p>
+          <h2 id="reveal-title">One attribute per block.</h2>
+        </div>
+        <div class="cells cells-3">
+          <article class="cell" data-scrollfx="fade-up">
+            <code class="cell-tag">fade-up</code>
+            <h3>Fades up</h3>
+            <p>The most used animation. Moves 50px and fades in.</p>
+          </article>
+          <article class="cell" data-scrollfx="zoom-in" data-scrollfx-delay="100">
+            <code class="cell-tag">zoom-in</code>
+            <h3>Zooms in</h3>
+            <p>Grows from 60% while it fades in.</p>
+          </article>
+          <article class="cell" data-scrollfx="flip-left" data-scrollfx-delay="200">
+            <code class="cell-tag">flip-left</code>
+            <h3>Flips in</h3>
+            <p>Turns on its vertical axis, in 3D.</p>
+          </article>
+          <article class="cell" data-scrollfx="blur-in">
+            <code class="cell-tag">blur-in</code>
+            <h3>Comes into focus</h3>
+            <p>Starts blurred and slightly larger.</p>
+          </article>
+          <article class="cell" data-scrollfx="reveal-up" data-scrollfx-delay="100">
+            <code class="cell-tag">reveal-up</code>
+            <h3>A curtain opens</h3>
+            <p>A clip-path uncovers it from the bottom.</p>
+          </article>
+          <article class="cell" data-scrollfx="tilt-3d" data-scrollfx-delay="200">
+            <code class="cell-tag">tilt-3d</code>
+            <h3>Tilts upright</h3>
+            <p>Leans back in 3D, then stands up.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container demo-section" aria-labelledby="group-title">
+        <div class="demo-heading">
+          <p class="label">02 · Groups and text</p>
+          <h2 id="group-title" data-scrollfx="text-letters">Lists, grids and words.</h2>
+        </div>
+        <div class="cells cells-2">
+          <div class="cell">
+            <code class="cell-tag">stagger</code>
+            <ol class="steps" data-scrollfx="stagger">
+              <li><span class="step-number">1</span><strong>Install</strong><span>npm, or one script tag</span></li>
+              <li><span class="step-number">2</span><strong>Add an attribute</strong><span>data-scrollfx="fade-up"</span></li>
+              <li><span class="step-number">3</span><strong>Done</strong><span>It animates on scroll</span></li>
+            </ol>
+          </div>
+          <div class="cell">
+            <code class="cell-tag">grid-wave</code>
+            <div class="wave" data-scrollfx="grid-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="cell">
+            <code class="cell-tag">typewriter</code>
+            <p class="typed" data-scrollfx="typewriter">npm i @chetanyatrehan/scrollfx</p>
+          </div>
+          <div class="cell">
+            <code class="cell-tag">counter</code>
+            <p class="big-number" data-scrollfx="counter">1,250 users</p>
+          </div>
+          <div class="cell cell-wide">
+            <code class="cell-tag">line-draw</code>
+            <svg class="drawing" data-scrollfx="line-draw" data-scrollfx-speed="slow" viewBox="0 0 640 120" role="img">
+              <title>A line drawing itself</title>
+              <path d="M10 90 C 120 10, 200 110, 320 60 S 520 0, 630 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="container demo-section" aria-labelledby="scroll-title">
+        <div class="demo-heading">
+          <p class="label">03 · Scroll-linked</p>
+          <h2 id="scroll-title">These follow the scroll.</h2>
+          <p class="muted">Chrome, Edge and Safari run them on CSS scroll timelines with no JavaScript per frame. Other browsers get one passive scroll listener.</p>
+        </div>
+
+        <div class="depth">
+          <code class="cell-tag">parallax</code>
+          <div class="depth-stage" aria-hidden="true">
+            <span class="depth-far" data-scrollfx="parallax" style="--sfx-parallax: 30px">far</span>
+            <span class="depth-mid" data-scrollfx="parallax" style="--sfx-parallax: 90px">middle</span>
+            <span class="depth-near" data-scrollfx="parallax" style="--sfx-parallax: 170px">near</span>
+          </div>
+        </div>
+
+        <div class="scale-block" data-scrollfx="scale-on-scroll">
+          <code class="cell-tag">scale-on-scroll</code>
+          <p>Grows to full size as it reaches the middle of the screen.</p>
+        </div>
+
+        <section class="sticky-list" data-scrollfx="sticky-reveal" aria-label="sticky-reveal example">
+          <h3><code class="cell-tag">sticky-reveal</code>Why switch from AOS</h3>
+          <p>AOS has had no stable release since October 2018.</p>
+          <p>scrollfx never runs code on each scroll event.</p>
+          <p>23 animations that AOS does not have.</p>
+          <p>The reduce motion setting is respected.</p>
+          <p>Types and a React component are included.</p>
+        </section>
+      </section>
+
+      <div class="container">
+        <code class="cell-tag horizontal-tag">horizontal-scroll · scroll down, the line moves sideways</code>
+      </div>
+      <div class="horizontal" data-scrollfx="horizontal-scroll">
+        <p class="marquee">
+          <span>fade-up</span> <span class="dim">zoom-in</span> <span>flip-left</span>
+          <span class="dim">blur-in</span> <span>typewriter</span> <span class="dim">counter</span>
+          <span>grid-wave</span> <span class="dim">parallax</span>
+        </p>
+      </div>
+
+      <section class="container demo-section demo-end">
+        <p class="muted">That was every kind of effect. All 50 are on the animations page.</p>
+        <a class="button button-primary" href="/animations/">Browse all 50</a>
+      </section>
+    </main>
+
+    <!-- partial:footer -->
+  </body>
+</html>
