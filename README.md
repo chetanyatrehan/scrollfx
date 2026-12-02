@@ -2,7 +2,7 @@
 
 Animate elements as they scroll into view. The browser's IntersectionObserver decides when, and CSS animations do the motion, so nothing runs on every scroll event. Existing `data-aos` markup works unchanged.
 
-> **Status: early development.** The core engine and the 27 AOS-compatible animations are done. More animations, a React component and a docs site are on the [roadmap](ROADMAP.md). Not ready for production yet.
+> **Status: early development.** 42 animations are done: the 27 AOS-compatible ones and 15 new ones. Group effects, scroll-linked effects, a React component and a docs site are on the [roadmap](ROADMAP.md). Not ready for production yet.
 
 ## Install
 
@@ -48,7 +48,7 @@ Elements added to the page later (for example by a framework) are picked up auto
 
 With npm, replace `AOS.init(options)` with `init(options)` from scrollfx. The option names are the same.
 
-See [`packages/scrollfx/examples/aos-migration.html`](packages/scrollfx/examples/aos-migration.html) for a page that runs unchanged AOS markup.
+See [`examples/aos-migration.html`](packages/scrollfx/examples/aos-migration.html) for a page that runs unchanged AOS markup, and [`examples/modern.html`](packages/scrollfx/examples/modern.html) for the 15 new animations.
 
 ## Options
 
@@ -83,7 +83,9 @@ Invalid values fall back to the default instead of breaking the page.
 
 ## Animations
 
-27 animations, using the same names as AOS:
+### AOS-compatible (27)
+
+Same names as AOS:
 
 | Group | Names                                                                                                                                                   |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -93,6 +95,34 @@ Invalid values fall back to the default instead of breaking the page.
 | Flip  | `flip-up`, `flip-down`, `flip-left`, `flip-right`                                                                                                       |
 
 Slide animations move by the element's own size. Put the element inside a parent with `overflow: hidden` to keep it from showing outside its area, as with AOS.
+
+### New (15)
+
+| Name                                                      | Effect                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------- |
+| `blur-in`                                                 | Fades in from a blur                                          |
+| `reveal-up`, `reveal-down`, `reveal-left`, `reveal-right` | A curtain that uncovers the element in that direction         |
+| `circle-reveal`                                           | A circle that grows from the centre                           |
+| `rotate-in`, `skew-in`, `tilt-3d`                         | Rotates, skews or tilts into place                            |
+| `bounce-in`                                               | Grows past its size, then settles                             |
+| `text-letters`, `text-words`                              | Text rises in one letter or one word at a time                |
+| `typewriter`                                              | Text is typed one character at a time, with a caret           |
+| `counter`                                                 | The first number in the text counts up from 0                 |
+| `line-draw`                                               | SVG strokes draw themselves (put it on an `<svg>` or a shape) |
+
+```html
+<h2 data-scrollfx="text-letters">Letter by letter</h2>
+<p data-scrollfx="counter">Over 1,250 users</p>
+<svg data-scrollfx="line-draw" viewBox="0 0 320 160">
+  <path d="M10 80 C 60 10, 110 150, 160 80" fill="none" stroke="currentColor" />
+</svg>
+```
+
+Notes:
+
+- `text-letters`, `text-words`, `typewriter` and `counter` only change elements that contain plain text. Elements with nested tags (links, bold text) fade in instead.
+- Screen readers get the full text once, not letter by letter or half typed.
+- `blur-in` and the reveal animations change `filter` and `clip-path`, which can make the browser repaint during the animation. The other animations only use `opacity` and `transform`.
 
 ## API
 
@@ -106,12 +136,12 @@ Slide animations move by the element's own size. Put the element inside a parent
 
 - `init()` adds the class `sfx-ready` to `<html>`. Only then does the stylesheet hide elements, so the content stays visible if JavaScript fails.
 - An IntersectionObserver per offset value reports when an element crosses the trigger line. The engine adds `sfx-in`, and a CSS keyframe animation moves it into place.
-- Only `opacity` and `transform` are animated. Browsers run both on the compositor, without layout or paint work.
+- Most animations change only `opacity` and `transform`, which browsers run on the compositor without layout or paint work. Text, typewriter, counter and line-draw prepare the element once (splitting text, marking SVG paths), and the motion is still CSS where possible.
 - Hidden elements use `opacity: 0` only, never a transform, so the observer sees their real position.
 
 ## Accessibility
 
-When the operating system's "reduce motion" setting is on, every animation becomes a 200 ms fade with no movement.
+When the operating system's "reduce motion" setting is on, every animation becomes a 200 ms fade with no movement. Split text, typed text, counters and line drawings show their final state at once.
 
 ## Size
 
@@ -119,11 +149,11 @@ Measured with [size-limit](https://github.com/ai/size-limit) (minified and brotl
 
 | File            | Size    | Budget |
 | --------------- | ------- | ------ |
-| npm build (ESM) | 1.83 kB | 2.5 kB |
-| CDN build       | 2.14 kB | 3 kB   |
-| Styles          | 450 B   | 4 kB   |
+| npm build (ESM) | 3.06 kB | 3.5 kB |
+| CDN build       | 3.38 kB | 4 kB   |
+| Styles          | 1.08 kB | 1.5 kB |
 
-Zero runtime dependencies.
+For comparison, AOS 2.3.4 is 4.1 kB of JavaScript and 1.4 kB of CSS (measured the same way) for 27 animations. Zero runtime dependencies.
 
 ## Browser support
 
