@@ -60,7 +60,7 @@ The package has zero runtime dependencies and should stay that way. New dev depe
 
 ## Releasing
 
-Releases are published by the [Release workflow](.github/workflows/release.yml) when a version tag is pushed. It authenticates with npm [Trusted Publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token to leak, and every version carries a provenance statement linking it to the commit and workflow run that built it.
+Releases go through the [Release workflow](.github/workflows/release.yml) when a version tag is pushed. It authenticates with npm [Trusted Publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token to leak, and every version carries a provenance statement linking it to the commit and workflow run that built it. The workflow only stages the version; a maintainer makes it public by approving it with two-factor authentication.
 
 1. Apply the pending changesets. This bumps the version and writes the changelog:
 
@@ -79,11 +79,13 @@ Releases are published by the [Release workflow](.github/workflows/release.yml) 
    Only `dist/`, `package.json`, `README.md` and `LICENSE` should be listed.
 
 3. Commit as `chore: release x.y.z`, push, and wait for CI to pass.
-4. Tag the commit and push the tag. The workflow checks that the tag matches the package version, runs every check again, and publishes:
+4. Tag the commit and push the tag. The workflow checks that the tag matches the package version, runs every check again, and stages the version on npm:
 
    ```sh
    git tag vx.y.z
    git push origin vx.y.z
    ```
 
-The npm package's Trusted Publisher settings name this repository, the `release.yml` workflow and the `npm` environment. Publishing from anywhere else is rejected.
+5. Approve the staged version on npmjs.com (the package's staged versions page) or with `npm stage approve <stage-id>`. Both ask for two-factor authentication.
+
+The npm package's Trusted Publisher settings name this repository, the `release.yml` workflow and the `npm` environment, and allow staging only. Releasing from anywhere else is rejected.
