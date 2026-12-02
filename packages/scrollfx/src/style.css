@@ -19,13 +19,18 @@
   opacity: 0;
 }
 
+/*
+ * `backwards` fill applies the start frame during the delay, and once the
+ * animation ends the element falls back to its own styles, so a transform the
+ * page sets on the element itself is not overwritten.
+ */
 .sfx-ready [data-scrollfx].sfx-in {
   opacity: 1;
-  animation: sfx-reveal var(--sfx-duration, 900ms) var(--sfx-easing, ease) var(--sfx-delay, 0ms)
-    both;
+  animation: var(--sfx-keyframes, sfx-reveal) var(--sfx-duration, 900ms) var(--sfx-easing, ease)
+    var(--sfx-delay, 0ms) backwards;
 }
 
-/* Each animation only sets where it starts from. */
+/* Most animations only set where they start from. */
 @keyframes sfx-reveal {
   from {
     opacity: var(--sfx-from-opacity, 0);
@@ -134,10 +139,191 @@
   --sfx-to: perspective(600px) rotateY(0deg);
 }
 
-/* Reduced motion: no movement, only a short fade. */
+/* Rotate, skew, tilt */
+.sfx-ready [data-scrollfx="rotate-in"] {
+  --sfx-from: rotate(-25deg) scale(0.7);
+}
+.sfx-ready [data-scrollfx="skew-in"] {
+  --sfx-from: translate3d(0, 50px, 0) skewY(10deg);
+}
+.sfx-ready [data-scrollfx="tilt-3d"] {
+  --sfx-from: perspective(600px) rotateX(45deg) translate3d(0, 40px, 0);
+  --sfx-to: perspective(600px) rotateX(0deg) translate3d(0, 0, 0);
+}
+
+/* Bounce: overshoots, then settles. */
+.sfx-ready [data-scrollfx="bounce-in"] {
+  --sfx-keyframes: sfx-bounce;
+}
+@keyframes sfx-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  75% {
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Blur. Unlike opacity and transform, filter can make the browser repaint. */
+.sfx-ready [data-scrollfx="blur-in"] {
+  --sfx-keyframes: sfx-blur;
+}
+@keyframes sfx-blur {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* Reveal: a clip-path curtain. Also a paint-level property, like filter. */
+.sfx-ready [data-scrollfx^="reveal"],
+.sfx-ready [data-scrollfx="circle-reveal"] {
+  --sfx-keyframes: sfx-clip;
+}
+.sfx-ready [data-scrollfx="reveal-up"] {
+  --sfx-from-clip: inset(100% 0 0 0);
+}
+.sfx-ready [data-scrollfx="reveal-down"] {
+  --sfx-from-clip: inset(0 0 100% 0);
+}
+.sfx-ready [data-scrollfx="reveal-left"] {
+  --sfx-from-clip: inset(0 0 0 100%);
+}
+.sfx-ready [data-scrollfx="reveal-right"] {
+  --sfx-from-clip: inset(0 100% 0 0);
+}
+.sfx-ready [data-scrollfx="circle-reveal"] {
+  /* 75% of the box's diagonal radius covers the corners. */
+  --sfx-from-clip: circle(0% at 50% 50%);
+  --sfx-to-clip: circle(75% at 50% 50%);
+}
+@keyframes sfx-clip {
+  from {
+    opacity: 1;
+    clip-path: var(--sfx-from-clip);
+  }
+  to {
+    opacity: 1;
+    clip-path: var(--sfx-to-clip, inset(0 0 0 0));
+  }
+}
+
+/*
+ * Text, typewriter and line-draw: the element itself appears at once and its
+ * parts (letters, words, characters, strokes) carry the motion.
+ */
+.sfx-ready [data-scrollfx^="text-"],
+.sfx-ready [data-scrollfx="typewriter"],
+.sfx-ready [data-scrollfx="line-draw"] {
+  --sfx-keyframes: none;
+}
+
+/* Text split into letters or words. Each piece has --sfx-i, its position. */
+.sfx-piece,
+.sfx-word {
+  display: inline-block;
+}
+.sfx-word {
+  white-space: nowrap;
+}
+.sfx-ready [data-scrollfx="text-letters"] {
+  --sfx-step: calc(var(--sfx-duration, 900ms) * 0.05);
+}
+.sfx-ready [data-scrollfx="text-words"] {
+  --sfx-step: calc(var(--sfx-duration, 900ms) * 0.155);
+}
+.sfx-ready [data-scrollfx^="text-"] .sfx-piece {
+  opacity: 0;
+}
+.sfx-ready [data-scrollfx^="text-"].sfx-in .sfx-piece {
+  opacity: 1;
+  animation: sfx-rise calc(var(--sfx-duration, 900ms) * 0.6) var(--sfx-easing, ease)
+    calc(var(--sfx-delay, 0ms) + var(--sfx-i, 0) * var(--sfx-step)) backwards;
+}
+@keyframes sfx-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+  }
+}
+
+/* Typewriter caret: blinks three times after typing, then disappears. */
+.sfx-caret::after {
+  content: "|";
+}
+.sfx-typed .sfx-caret {
+  animation: sfx-blink 0.8s step-end 3 forwards;
+}
+@keyframes sfx-blink {
+  50%,
+  to {
+    opacity: 0;
+  }
+}
+
+/* Counter: equal-width digits so the text does not jitter while counting. */
+.sfx-ready [data-scrollfx="counter"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Line draw: shapes get pathLength="1", so a dash of length 1 covers the whole stroke. */
+.sfx-ready [data-scrollfx="line-draw"]:is(path, line, polyline, polygon, circle, ellipse, rect),
+.sfx-ready [data-scrollfx="line-draw"] :is(path, line, polyline, polygon, circle, ellipse, rect) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.sfx-ready
+  [data-scrollfx="line-draw"].sfx-in:is(path, line, polyline, polygon, circle, ellipse, rect),
+.sfx-ready
+  [data-scrollfx="line-draw"].sfx-in
+  :is(path, line, polyline, polygon, circle, ellipse, rect) {
+  stroke-dashoffset: 0;
+  animation: sfx-draw var(--sfx-duration, 900ms) var(--sfx-easing, ease) var(--sfx-delay, 0ms)
+    backwards;
+}
+@keyframes sfx-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Screen-reader copy of split or typed text. */
+.sfx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion: no movement, only a short fade. Text and strokes appear at once. */
 @media (prefers-reduced-motion: reduce) {
   .sfx-ready [data-scrollfx].sfx-in {
-    animation: sfx-fade 200ms ease both;
+    animation: sfx-fade 200ms ease backwards;
+  }
+  .sfx-ready [data-scrollfx^="text-"].sfx-in .sfx-piece,
+  .sfx-ready [data-scrollfx="line-draw"].sfx-in,
+  .sfx-ready [data-scrollfx="line-draw"].sfx-in * {
+    animation: none;
   }
 }
 
