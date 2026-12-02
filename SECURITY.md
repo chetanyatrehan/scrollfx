@@ -14,6 +14,7 @@ You should get a reply within 7 days.
 
 - The published package has zero runtime dependencies and no install scripts.
 - Only the `dist` folder is published (`files: ["dist"]`), and the file list is reviewed before each release.
+- Releases are published from GitHub Actions with npm Trusted Publishing, so no npm token exists to leak, and each version has a provenance statement linking it to its source commit.
 - Dev dependencies are pinned to exact versions that were at least 14 days old when added, and installed from a committed lockfile with `npm ci`.
 - `ignore-scripts=true` stops dependency install scripts from running.
 - CI runs `npm audit signatures` to verify registry signatures.

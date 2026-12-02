@@ -23,7 +23,7 @@ Run from the repository root:
 | `npm run typecheck` | Type-checks without emitting files                                    |
 | `npm run lint`      | Checks formatting and lint rules with Biome                           |
 | `npm run format`    | Applies Biome formatting and safe fixes                               |
-| `npm run size`      | Checks built files against the size budget (run `build` first)        |
+| `npm run size`      | Builds, then checks the output against the size budget                |
 
 ## Checking in a browser
 
@@ -60,11 +60,30 @@ The package has zero runtime dependencies and should stay that way. New dev depe
 
 ## Releasing
 
-Because `ignore-scripts=true` disables lifecycle hooks such as `prepublishOnly`, always build explicitly before packing:
+Releases are published by the [Release workflow](.github/workflows/release.yml) when a version tag is pushed. It authenticates with npm [Trusted Publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token to leak, and every version carries a provenance statement linking it to the commit and workflow run that built it.
 
-```sh
-npm run build
-npm pack --dry-run -w packages/scrollfx
-```
+1. Apply the pending changesets. This bumps the version and writes the changelog:
 
-Check that only `dist/`, `package.json`, `README.md` and `LICENSE` are listed.
+   ```sh
+   npx changeset version
+   npm run readme:npm
+   ```
+
+2. Build and check the package contents. `ignore-scripts=true` disables lifecycle hooks such as `prepublishOnly`, so the build is always explicit:
+
+   ```sh
+   npm run build
+   npm pack --dry-run -w packages/scrollfx
+   ```
+
+   Only `dist/`, `package.json`, `README.md` and `LICENSE` should be listed.
+
+3. Commit as `chore: release x.y.z`, push, and wait for CI to pass.
+4. Tag the commit and push the tag. The workflow checks that the tag matches the package version, runs every check again, and publishes:
+
+   ```sh
+   git tag vx.y.z
+   git push origin vx.y.z
+   ```
+
+The npm package's Trusted Publisher settings name this repository, the `release.yml` workflow and the `npm` environment. Publishing from anywhere else is rejected.
