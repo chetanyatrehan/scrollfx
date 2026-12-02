@@ -2,7 +2,7 @@
 
 Animate elements as they scroll into view. The browser's IntersectionObserver decides when, and CSS animations do the motion, so nothing runs on every scroll event. Existing `data-aos` markup works unchanged.
 
-> **Status: early development.** 45 animations are done: the 27 AOS-compatible ones, 15 new ones and 3 group effects. Scroll-linked effects, a React component and a docs site are planned. Not ready for production yet.
+> **Status: early development.** All 50 animations are done: 27 AOS-compatible, 15 new, 3 group effects and 5 scroll-linked effects. A React component and a docs site are planned. Not ready for production yet.
 
 ## Install
 
@@ -143,6 +143,40 @@ Put these on a container. Its direct children animate one after another.
 
 Without `data-scrollfx-stagger`, the gap follows the duration (180 ms for `stagger` at the default 900 ms). `grid-wave` reads the rendered rows and columns, so it works with CSS grid and flex-wrap layouts. Do not put a separate `data-scrollfx` on the children.
 
+### Scroll-linked effects (5)
+
+These follow the scroll position the whole time instead of playing once. The element is never hidden.
+
+| Name                | Use it on                                     | Effect                                                                                                                         |
+| ------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `progress-bar`      | An empty element                              | A bar fixed to the top of the page that fills as you scroll                                                                    |
+| `parallax`          | Any element                                   | Drifts as it passes through the screen. Set the distance with `--sfx-parallax` (default `80px`, negative drifts the other way) |
+| `scale-on-scroll`   | Any element                                   | Grows from 70% to full size as it scrolls to the centre                                                                        |
+| `sticky-reveal`     | A container; first child is a heading         | The heading sticks while the other children rise in                                                                            |
+| `horizontal-scroll` | A section whose first child is a row of items | Scrolling down moves the row sideways                                                                                          |
+
+```html
+<div data-scrollfx="progress-bar" style="color: royalblue"></div>
+
+<img data-scrollfx="parallax" style="--sfx-parallax: 120px" src="hill.png" alt="" />
+
+<section data-scrollfx="horizontal-scroll">
+  <div>
+    <article>One</article>
+    <article>Two</article>
+    <article>Three</article>
+  </div>
+</section>
+```
+
+Layout defaults (the bar's height and colour, the sticky heading, the row's layout) have zero specificity, so any class of yours overrides them. The bar uses `currentColor`.
+
+How they run:
+
+- In browsers with [CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) (Chrome and Edge 115+, Safari 26+), the motion is pure CSS.
+- Elsewhere (Firefox at the time of writing), one passive scroll listener updates every element once per frame.
+- An element inside a parent with `overflow: hidden`, `auto` or `scroll` also uses the script path, because such a parent would capture the CSS timeline and the element would never move. `overflow: clip` does not have this problem.
+
 ## API
 
 | Function         | What it does                                                              |
@@ -160,7 +194,7 @@ Without `data-scrollfx-stagger`, the gap follows the duration (180 ms for `stagg
 
 ## Accessibility
 
-When the operating system's "reduce motion" setting is on, every animation becomes a 200 ms fade with no movement. Split text, typed text, counters and line drawings show their final state at once, and group items fade in together.
+When the operating system's "reduce motion" setting is on, every animation becomes a 200 ms fade with no movement. Split text, typed text, counters and line drawings show their final state at once, and group items fade in together. Parallax, scale-on-scroll and sticky-reveal stop moving; the progress bar and the sideways row keep working, since they show position rather than decorate.
 
 ## Size
 
@@ -168,11 +202,11 @@ Measured with [size-limit](https://github.com/ai/size-limit) (minified and brotl
 
 | File            | Size    | Budget |
 | --------------- | ------- | ------ |
-| npm build (ESM) | 3.35 kB | 3.5 kB |
-| CDN build       | 3.68 kB | 4 kB   |
-| Styles          | 1.23 kB | 1.5 kB |
+| npm build (ESM) | 4.16 kB | 4.5 kB |
+| CDN build       | 4.49 kB | 5 kB   |
+| Styles          | 1.75 kB | 2 kB   |
 
-For comparison, AOS 2.3.4 is 4.1 kB of JavaScript and 1.4 kB of CSS (measured the same way) for 27 animations. Zero runtime dependencies.
+For comparison, AOS 2.3.4 measured the same way is 4.1 kB of JavaScript and 1.4 kB of CSS (5.5 kB) for 27 animations. The scrollfx CDN build with styles is 6.2 kB for 50 animations. Zero runtime dependencies.
 
 ## Browser support
 
