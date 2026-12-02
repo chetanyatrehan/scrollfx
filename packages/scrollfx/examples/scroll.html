@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scrollfx: scroll-linked effects</title>
+    <!-- Run `npm run build` first. This page loads the local build, not a CDN. -->
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        background: #f6f6f4;
+        color: #1d1d1b;
+      }
+      .bar {
+        color: #185fa5;
+      }
+      .spacer {
+        height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b6b66;
+      }
+      .label {
+        font: 13px ui-monospace, Consolas, monospace;
+        color: #6b6b66;
+        max-width: 720px;
+        margin: 0 auto 12px;
+      }
+      .stage {
+        position: relative;
+        max-width: 720px;
+        height: 360px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #ebebe7;
+      }
+      .dot {
+        position: absolute;
+        border-radius: 50%;
+      }
+      .scale {
+        max-width: 720px;
+        height: 320px;
+        margin: 0 auto;
+        border-radius: 24px;
+        background: #e6f1fb;
+      }
+      .sticky {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .sticky h2 {
+        background: #f6f6f4;
+        margin: 0;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      .sticky p {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        padding: 24px 16px;
+        margin: 16px 0;
+      }
+      .card {
+        width: 260px;
+        height: 200px;
+        margin-right: 24px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b6b66;
+      }
+      .row {
+        padding-left: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" data-scrollfx="progress-bar"></div>
+    <div class="spacer">The blue line at the top is progress-bar. Scroll down.</div>
+
+    <div class="label">parallax (background dots drift at different speeds)</div>
+    <div class="stage">
+      <div class="dot" data-scrollfx="parallax" style="--sfx-parallax: 40px; left: 40px; top: 60px; width: 120px; height: 120px; background: #e6f1fb"></div>
+      <div class="dot" data-scrollfx="parallax" style="--sfx-parallax: 120px; left: 280px; top: 140px; width: 80px; height: 80px; background: #eaf3de"></div>
+      <div class="dot" data-scrollfx="parallax" style="--sfx-parallax: -80px; left: 480px; top: 80px; width: 160px; height: 160px; background: #faeeda"></div>
+    </div>
+    <div class="spacer"></div>
+
+    <div class="label">scale-on-scroll</div>
+    <div class="scale" data-scrollfx="scale-on-scroll"></div>
+    <div class="spacer"></div>
+
+    <div class="label">sticky-reveal</div>
+    <section class="sticky" data-scrollfx="sticky-reveal">
+      <h2>My skills</h2>
+      <p>TypeScript</p>
+      <p>CSS animations</p>
+      <p>Accessibility</p>
+      <p>Testing</p>
+      <p>Performance</p>
+      <p>Open source</p>
+    </section>
+    <div class="spacer"></div>
+
+    <div class="label">horizontal-scroll</div>
+    <section data-scrollfx="horizontal-scroll">
+      <div class="row">
+        <div class="card">Card 1</div>
+        <div class="card">Card 2</div>
+        <div class="card">Card 3</div>
+        <div class="card">Card 4</div>
+        <div class="card">Card 5</div>
+        <div class="card">Card 6</div>
+        <div class="card">Card 7</div>
+      </div>
+    </section>
+    <div class="spacer">End of page</div>
+
+    <script src="../dist/scrollfx.global.js"></script>
+  </body>
+</html>
