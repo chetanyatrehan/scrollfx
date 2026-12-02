@@ -13,6 +13,11 @@ export interface ScrollfxOptions {
   once?: boolean;
   /** Distance in px from the bottom of the viewport at which the animation starts. Default: 120. */
   offset?: number;
+  /**
+   * Gap in ms (0–1000) between items of a group effect (`stagger`, `cascade`,
+   * `grid-wave`). Default: a share of the duration that suits each effect.
+   */
+  stagger?: number;
 }
 
 export interface ResolvedOptions {
@@ -21,6 +26,8 @@ export interface ResolvedOptions {
   easing: string;
   once: boolean;
   offset: number;
+  /** `null` means each group effect picks its own gap from the duration. */
+  stagger: number | null;
 }
 
 export const DEFAULT_OPTIONS: ResolvedOptions = {
@@ -29,9 +36,11 @@ export const DEFAULT_OPTIONS: ResolvedOptions = {
   easing: EASINGS.smooth,
   once: false,
   offset: 120,
+  stagger: null,
 };
 
 const MAX_DELAY = 3000;
+const MAX_STAGGER = 1000;
 
 function toFiniteNumber(value: number | string | null | undefined): number | undefined {
   if (value === null || value === undefined) return undefined;
@@ -40,9 +49,14 @@ function toFiniteNumber(value: number | string | null | undefined): number | und
   return Number.isFinite(number) ? number : undefined;
 }
 
-function resolveDelay(value: number | string | null | undefined, fallback: number): number {
+/** Clamps a readable number to 0–max, or returns `fallback` when it cannot be read. */
+function clampOr<Fallback extends number | null>(
+  value: number | string | null | undefined,
+  max: number,
+  fallback: Fallback,
+): number | Fallback {
   const ms = toFiniteNumber(value);
-  return ms === undefined ? fallback : Math.min(MAX_DELAY, Math.max(0, ms));
+  return ms === undefined ? fallback : Math.min(max, Math.max(0, ms));
 }
 
 function resolveOffset(value: number | string | null | undefined, fallback: number): number {
@@ -62,10 +76,11 @@ function resolveBoolean(value: string | null, fallback: boolean): boolean {
 export function resolveGlobalOptions(options: ScrollfxOptions = {}): ResolvedOptions {
   return {
     duration: resolveDuration(options.duration, DEFAULT_OPTIONS.duration),
-    delay: resolveDelay(options.delay, DEFAULT_OPTIONS.delay),
+    delay: clampOr(options.delay, MAX_DELAY, DEFAULT_OPTIONS.delay),
     easing: resolveEasing(options.easing, DEFAULT_OPTIONS.easing),
     once: typeof options.once === "boolean" ? options.once : DEFAULT_OPTIONS.once,
     offset: resolveOffset(options.offset, DEFAULT_OPTIONS.offset),
+    stagger: clampOr(options.stagger, MAX_STAGGER, DEFAULT_OPTIONS.stagger),
   };
 }
 
@@ -83,9 +98,10 @@ export function readElementOptions(element: Element, defaults: ResolvedOptions):
 
   return {
     duration: resolveDuration(readAttribute(element, "duration"), speed),
-    delay: resolveDelay(readAttribute(element, "delay"), defaults.delay),
+    delay: clampOr(readAttribute(element, "delay"), MAX_DELAY, defaults.delay),
     easing: resolveEasing(readAttribute(element, "easing"), defaults.easing),
     once: resolveBoolean(readAttribute(element, "once"), defaults.once),
     offset: resolveOffset(readAttribute(element, "offset"), defaults.offset),
+    stagger: clampOr(element.getAttribute("data-scrollfx-stagger"), MAX_STAGGER, defaults.stagger),
   };
 }

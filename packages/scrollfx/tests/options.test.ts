@@ -26,8 +26,22 @@ describe("resolveGlobalOptions", () => {
         easing: "ease-in",
         once: true,
         offset: 50,
+        stagger: 80,
       }),
-    ).toEqual({ duration: 1500, delay: 200, easing: "ease-in", once: true, offset: 50 });
+    ).toEqual({
+      duration: 1500,
+      delay: 200,
+      easing: "ease-in",
+      once: true,
+      offset: 50,
+      stagger: 80,
+    });
+  });
+
+  it("reads and clamps the stagger gap", () => {
+    expect(resolveGlobalOptions({ stagger: 120 }).stagger).toBe(120);
+    expect(resolveGlobalOptions({ stagger: 5000 }).stagger).toBe(1000);
+    expect(resolveGlobalOptions().stagger).toBeNull();
   });
 
   it("clamps delay to 0–3000 ms", () => {
@@ -62,6 +76,7 @@ describe("readElementOptions", () => {
         "data-scrollfx-easing": "bounce",
         "data-scrollfx-once": "",
         "data-scrollfx-offset": "0",
+        "data-scrollfx-stagger": "60",
       }),
       defaults,
     );
@@ -71,6 +86,7 @@ describe("readElementOptions", () => {
       easing: EASINGS.bounce,
       once: true,
       offset: 0,
+      stagger: 60,
     });
   });
 
@@ -91,6 +107,7 @@ describe("readElementOptions", () => {
       easing: EASINGS["ease-out-back"],
       once: true,
       offset: 200,
+      stagger: null,
     });
   });
 
