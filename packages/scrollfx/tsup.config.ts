@@ -12,8 +12,8 @@ export default defineConfig([
     target: "es2022",
   },
   {
-    // CDN consumers: one minified file that sets window.scrollfx.
-    entry: { scrollfx: "src/index.ts" },
+    // CDN consumers: one minified file that sets window.scrollfx and starts itself.
+    entry: { scrollfx: "src/cdn.ts" },
     format: ["iife"],
     globalName: "scrollfx",
     minify: true,
