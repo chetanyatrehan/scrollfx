@@ -15,7 +15,7 @@ export const MAX_DURATION = 3000;
 
 function isSpeedPreset(value: string): value is SpeedPreset {
   // An own-property check, so names like "toString" are not treated as presets.
-  return Object.prototype.hasOwnProperty.call(SPEED_PRESETS, value);
+  return Object.hasOwn(SPEED_PRESETS, value);
 }
 
 /**
@@ -30,7 +30,10 @@ function isSpeedPreset(value: string): value is SpeedPreset {
  * resolveDuration("5000", 900); // 3000
  * resolveDuration("quick", 900); // 900
  */
-export function resolveDuration(value: number | string | null | undefined, fallback: number): number {
+export function resolveDuration(
+  value: number | string | null | undefined,
+  fallback: number,
+): number {
   if (value === null || value === undefined) return fallback;
 
   const text = typeof value === "string" ? value.trim() : value;
