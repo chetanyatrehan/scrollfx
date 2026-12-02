@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scrollfx: modern animations</title>
+    <!-- Run `npm run build` first. This page loads the local build, not a CDN. -->
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #f6f6f4;
+        color: #1d1d1b;
+      }
+      .spacer {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b6b66;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        display: grid;
+        gap: 48px;
+      }
+      .label {
+        font: 13px ui-monospace, Consolas, monospace;
+        color: #6b6b66;
+        margin-bottom: 8px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 32px;
+        text-align: center;
+      }
+      .big {
+        font-size: 32px;
+        font-weight: 600;
+      }
+      svg {
+        color: #185fa5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="spacer">Scroll down to see the 15 modern animations.</div>
+    <main>
+      <section><div class="label">blur-in</div><div class="card" data-scrollfx="blur-in">Blur in</div></section>
+      <section><div class="label">reveal-up</div><div class="card" data-scrollfx="reveal-up">Reveal up</div></section>
+      <section><div class="label">reveal-down</div><div class="card" data-scrollfx="reveal-down">Reveal down</div></section>
+      <section><div class="label">reveal-left</div><div class="card" data-scrollfx="reveal-left">Reveal left</div></section>
+      <section><div class="label">reveal-right</div><div class="card" data-scrollfx="reveal-right">Reveal right</div></section>
+      <section><div class="label">circle-reveal</div><div class="card" data-scrollfx="circle-reveal">Circle reveal</div></section>
+      <section><div class="label">rotate-in</div><div class="card" data-scrollfx="rotate-in">Rotate in</div></section>
+      <section><div class="label">skew-in</div><div class="card" data-scrollfx="skew-in">Skew in</div></section>
+      <section><div class="label">tilt-3d</div><div class="card" data-scrollfx="tilt-3d">Tilt 3D</div></section>
+      <section><div class="label">bounce-in</div><div class="card" data-scrollfx="bounce-in">Bounce in</div></section>
+      <section><div class="label">text-letters</div><h2 class="big" data-scrollfx="text-letters">Letter by letter</h2></section>
+      <section><div class="label">text-words</div><h2 class="big" data-scrollfx="text-words">One word at a time</h2></section>
+      <section><div class="label">typewriter</div><p class="big" data-scrollfx="typewriter">Hello, I build things.</p></section>
+      <section><div class="label">counter</div><p class="big" data-scrollfx="counter">Over 1,250 users</p></section>
+      <section>
+        <div class="label">line-draw</div>
+        <svg data-scrollfx="line-draw" data-scrollfx-speed="slow" width="320" height="160" viewBox="0 0 320 160">
+          <path d="M10 80 C 60 10, 110 150, 160 80 S 260 10, 310 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </section>
+    </main>
+    <div class="spacer">End of page</div>
+    <script src="../dist/scrollfx.global.js"></script>
+  </body>
+</html>
