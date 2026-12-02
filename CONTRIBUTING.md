@@ -25,6 +25,10 @@ Run from the repository root:
 | `npm run format`    | Applies Biome formatting and safe fixes                               |
 | `npm run size`      | Checks built files against the size budget (run `build` first)        |
 
+## Checking in a browser
+
+`packages/scrollfx/examples/` has pages that load the local build from `../dist`. Run `npm run build`, then open an example in a browser. Rebuild and reload after each change.
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `build:`, `ci:`, `chore:`, `refactor:`, `perf:`. Keep each commit to one logical change.
