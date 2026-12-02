@@ -2,7 +2,7 @@
 
 Animate elements as they scroll into view. The browser's IntersectionObserver decides when, and CSS animations do the motion, so nothing runs on every scroll event. Existing `data-aos` markup works unchanged.
 
-> **Status: early development.** 42 animations are done: the 27 AOS-compatible ones and 15 new ones. Group effects, scroll-linked effects, a React component and a docs site are planned. Not ready for production yet.
+> **Status: early development.** 45 animations are done: the 27 AOS-compatible ones, 15 new ones and 3 group effects. Scroll-linked effects, a React component and a docs site are planned. Not ready for production yet.
 
 ## Install
 
@@ -42,7 +42,7 @@ Elements added to the page later (for example by a framework) are picked up auto
 
 ## Migrating from AOS
 
-1. Replace the AOS `<link>` and `<script>` tags with the two scrollfx tags above.
+1. Replace the AOS `<link>` and `<script>` tags with the two scrollfx tags above. Remove the AOS stylesheet completely: it hides `[data-aos]` elements until AOS itself shows them, so with it still on the page those elements stay invisible.
 2. Keep your HTML. `data-aos`, `data-aos-duration`, `-delay`, `-easing`, `-once` and `-offset` are all read.
 3. Keep your `AOS.init({...})` call. The CDN build answers `AOS.init()` and `AOS.refresh()`.
 
@@ -60,6 +60,7 @@ Set them for the whole page with `init()`, or per element with an attribute. Att
 | `easing`   | `data-scrollfx-easing`   | `smooth` | Any [named easing](#easings) or a CSS `cubic-bezier()`                  |
 | `once`     | `data-scrollfx-once`     | `false`  | `true`: animate only the first time. `false`: replay when scrolled back |
 | `offset`   | `data-scrollfx-offset`   | `120`    | Pixels above the bottom of the screen where the animation starts        |
+| `stagger`  | `data-scrollfx-stagger`  | auto     | 0–1000 ms between items of a [group effect](#group-effects-3)           |
 
 Invalid values fall back to the default instead of breaking the page.
 
@@ -122,6 +123,26 @@ Notes:
 - Screen readers get the full text once, not letter by letter or half typed.
 - `blur-in` and the reveal animations change `filter` and `clip-path`, which can make the browser repaint during the animation. The other animations only use `opacity` and `transform`.
 
+### Group effects (3)
+
+Put these on a container. Its direct children animate one after another.
+
+| Name        | Effect                                                                   |
+| ----------- | ------------------------------------------------------------------------ |
+| `stagger`   | Each item rises in after the previous one                                |
+| `cascade`   | Items swing in from the top left, like a staircase                       |
+| `grid-wave` | Items pop in diagonally from the top-left corner, row + column at a time |
+
+```html
+<ul data-scrollfx="stagger" data-scrollfx-stagger="120">
+  <li>Design</li>
+  <li>Build</li>
+  <li>Ship</li>
+</ul>
+```
+
+Without `data-scrollfx-stagger`, the gap follows the duration (180 ms for `stagger` at the default 900 ms). `grid-wave` reads the rendered rows and columns, so it works with CSS grid and flex-wrap layouts. Do not put a separate `data-scrollfx` on the children.
+
 ## API
 
 | Function         | What it does                                                              |
@@ -139,7 +160,7 @@ Notes:
 
 ## Accessibility
 
-When the operating system's "reduce motion" setting is on, every animation becomes a 200 ms fade with no movement. Split text, typed text, counters and line drawings show their final state at once.
+When the operating system's "reduce motion" setting is on, every animation becomes a 200 ms fade with no movement. Split text, typed text, counters and line drawings show their final state at once, and group items fade in together.
 
 ## Size
 
@@ -147,9 +168,9 @@ Measured with [size-limit](https://github.com/ai/size-limit) (minified and brotl
 
 | File            | Size    | Budget |
 | --------------- | ------- | ------ |
-| npm build (ESM) | 3.06 kB | 3.5 kB |
-| CDN build       | 3.38 kB | 4 kB   |
-| Styles          | 1.08 kB | 1.5 kB |
+| npm build (ESM) | 3.35 kB | 3.5 kB |
+| CDN build       | 3.68 kB | 4 kB   |
+| Styles          | 1.23 kB | 1.5 kB |
 
 For comparison, AOS 2.3.4 is 4.1 kB of JavaScript and 1.4 kB of CSS (measured the same way) for 27 animations. Zero runtime dependencies.
 
