@@ -8,6 +8,10 @@ updates:
     # versions are caught and removed within that window.
     cooldown:
       default-days: 14
+    ignore:
+      # TypeScript 7 has no compiler API yet, which tsup needs to emit .d.ts files.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: development
