@@ -302,6 +302,61 @@
   }
 }
 
+/*
+ * Group effects: put on a container. The container appears at once and each
+ * child animates after the previous one. The engine sets --sfx-gap on the
+ * container and --sfx-i (the child's position) on each child.
+ */
+.sfx-ready [data-scrollfx="stagger"],
+.sfx-ready [data-scrollfx="cascade"],
+.sfx-ready [data-scrollfx="grid-wave"] {
+  --sfx-keyframes: none;
+}
+.sfx-ready [data-scrollfx="stagger"] > *,
+.sfx-ready [data-scrollfx="cascade"] > *,
+.sfx-ready [data-scrollfx="grid-wave"] > * {
+  opacity: 0;
+}
+.sfx-ready [data-scrollfx="stagger"].sfx-in > *,
+.sfx-ready [data-scrollfx="cascade"].sfx-in > *,
+.sfx-ready [data-scrollfx="grid-wave"].sfx-in > * {
+  opacity: 1;
+  animation: var(--sfx-item-keyframes) calc(var(--sfx-duration, 900ms) * 0.7)
+    var(--sfx-easing, ease) calc(var(--sfx-delay, 0ms) + var(--sfx-i, 0) * var(--sfx-gap, 100ms))
+    backwards;
+}
+.sfx-ready [data-scrollfx="stagger"] {
+  --sfx-item-keyframes: sfx-item-rise;
+}
+.sfx-ready [data-scrollfx="cascade"] {
+  --sfx-item-keyframes: sfx-item-cascade;
+}
+.sfx-ready [data-scrollfx="grid-wave"] {
+  --sfx-item-keyframes: sfx-item-pop;
+}
+@keyframes sfx-item-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+}
+@keyframes sfx-item-cascade {
+  from {
+    opacity: 0;
+    transform: translate3d(-50px, -20px, 0) rotate(-6deg);
+  }
+}
+@keyframes sfx-item-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  /* A slight overshoot at 70% gives the wave its spring. */
+  70% {
+    transform: scale(1.08);
+  }
+}
+
 /* Screen-reader copy of split or typed text. */
 .sfx-sr {
   position: absolute;
@@ -318,6 +373,11 @@
 /* Reduced motion: no movement, only a short fade. Text and strokes appear at once. */
 @media (prefers-reduced-motion: reduce) {
   .sfx-ready [data-scrollfx].sfx-in {
+    animation: sfx-fade 200ms ease backwards;
+  }
+  .sfx-ready [data-scrollfx="stagger"].sfx-in > *,
+  .sfx-ready [data-scrollfx="cascade"].sfx-in > *,
+  .sfx-ready [data-scrollfx="grid-wave"].sfx-in > * {
     animation: sfx-fade 200ms ease backwards;
   }
   .sfx-ready [data-scrollfx^="text-"].sfx-in .sfx-piece,

@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
-import { AOS_ANIMATIONS, MODERN_ANIMATIONS } from "../src/animations";
+import { AOS_ANIMATIONS, GROUP_ANIMATIONS, MODERN_ANIMATIONS } from "../src/animations";
 import css from "../src/style.css?raw";
 
 const exactSelectors = new Set(css.match(/\[data-scrollfx="[^"]+"\]/g));
@@ -10,14 +10,15 @@ const prefixSelectors = [...css.matchAll(/\[data-scrollfx\^="([^"]+)"\]/g)].map(
 
 describe("style.css", () => {
   // "fade" is the base reveal (opacity only), so it needs no rule of its own.
-  it.each([...AOS_ANIMATIONS, ...MODERN_ANIMATIONS].filter((name) => name !== "fade"))(
-    "has a rule for %s",
-    (name) => {
-      const hasExactRule = exactSelectors.has(`[data-scrollfx="${name}"]`);
-      const hasPrefixRule = prefixSelectors.some((prefix) => prefix && name.startsWith(prefix));
-      expect(hasExactRule || hasPrefixRule).toBe(true);
-    },
-  );
+  it.each(
+    [...AOS_ANIMATIONS, ...MODERN_ANIMATIONS, ...GROUP_ANIMATIONS].filter(
+      (name) => name !== "fade",
+    ),
+  )("has a rule for %s", (name) => {
+    const hasExactRule = exactSelectors.has(`[data-scrollfx="${name}"]`);
+    const hasPrefixRule = prefixSelectors.some((prefix) => prefix && name.startsWith(prefix));
+    expect(hasExactRule || hasPrefixRule).toBe(true);
+  });
 
   it("hides elements only after init() marks the page ready", () => {
     // Top-level rules (not inside @keyframes or @media) that make something invisible.

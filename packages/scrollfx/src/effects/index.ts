@@ -1,4 +1,5 @@
 import { counter } from "./counter";
+import { cascade, gridWave, stagger } from "./group";
 import { lineDraw } from "./line-draw";
 import { splitText } from "./text";
 import type { Effect } from "./types";
@@ -11,6 +12,9 @@ export const EFFECTS: Readonly<Record<string, Effect>> = {
   typewriter,
   counter,
   "line-draw": lineDraw,
+  stagger,
+  cascade,
+  "grid-wave": gridWave,
 };
 
 export type { Effect, StyledElement } from "./types";

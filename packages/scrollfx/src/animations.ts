@@ -51,4 +51,10 @@ export const MODERN_ANIMATIONS = [
   "line-draw",
 ] as const;
 
-export type AnimationName = (typeof AOS_ANIMATIONS)[number] | (typeof MODERN_ANIMATIONS)[number];
+/** Put on a container; its children animate one after another. */
+export const GROUP_ANIMATIONS = ["stagger", "cascade", "grid-wave"] as const;
+
+export type AnimationName =
+  | (typeof AOS_ANIMATIONS)[number]
+  | (typeof MODERN_ANIMATIONS)[number]
+  | (typeof GROUP_ANIMATIONS)[number];
