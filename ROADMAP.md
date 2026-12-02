@@ -8,17 +8,18 @@ Each milestone ends with passing CI and a tagged release where it changes the pu
 - [x] Biome, Vitest with jsdom, size-limit budgets, Changesets
 - [x] CI on Node 22 and 24, Dependabot with a 14-day cooldown
 - [x] README, CONTRIBUTING, SECURITY, issue and pull request templates
-- [ ] Publish 0.0.1 to reserve the npm name
+- [x] Publish 0.0.1 to reserve the npm name (`@chetanyatrehan/scrollfx`)
 
 ## M1: Core engine and AOS-compatible animations
 
-- [ ] `init()` with global options: duration, easing, once, offset
-- [ ] Per-element attributes: `data-scrollfx`, `-duration`, `-delay`, `-easing`, `-once`, `-offset`, `-speed`
-- [ ] 27 animations matching AOS names: fade (9), zoom (10), slide (4), flip (4)
-- [ ] `data-aos` attributes read as aliases
-- [ ] IntersectionObserver trigger, CSS transitions for the motion
-- [ ] `prefers-reduced-motion` support
-- [ ] Tests for option parsing, triggering and cleanup
+- [x] `init()` with global options: duration, delay, easing, once, offset
+- [x] Per-element attributes: `data-scrollfx`, `-duration`, `-delay`, `-easing`, `-once`, `-offset`, `-speed`
+- [x] 27 animations matching AOS names: fade (9), zoom (10), slide (4), flip (4)
+- [x] `data-aos` attributes read as aliases; the CDN build answers `AOS.init()` and `AOS.refresh()`
+- [x] IntersectionObserver trigger, CSS keyframe animations for the motion
+- [x] `prefers-reduced-motion` support
+- [x] Tests for option parsing, triggering and cleanup
+- [ ] Publish 0.1.0
 
 ## M2: New animations (15)
 
