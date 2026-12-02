@@ -2,6 +2,8 @@
 
 Animate elements as they scroll into view. The browser's IntersectionObserver decides when, and CSS animations do the motion, so nothing runs on every scroll event. Existing `data-aos` markup works unchanged.
 
+**[Docs and live demos →](https://scrollfxjs.vercel.app)**
+
 > **Status: early development.** All 50 animations, the React component and the docs site are done. Polish and 1.0 are planned. Not ready for production yet.
 
 ## Install

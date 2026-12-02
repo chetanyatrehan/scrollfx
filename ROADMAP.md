@@ -43,7 +43,7 @@ Each milestone ends with passing CI and a tagged release where it changes the pu
 - [x] `mirror` option: animations also replay when scrolling back up
 - [x] `@chetanyatrehan/scrollfx/react` export with `<Reveal>`, React as an optional peer dependency
 - [x] Docs site in `apps/docs`: a page for all 50 animations with speed controls and copyable code, a live demo, full docs and an AOS migration guide
-- [ ] Deploy the docs site (Vercel)
+- [x] Deploy the docs site to https://scrollfxjs.vercel.app (Vercel)
 
 ## M6: 1.0.0
 

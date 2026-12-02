@@ -4,7 +4,7 @@
   "description": "Animate elements on scroll with one HTML attribute. 50 CSS-driven animations, AOS-compatible, zero dependencies.",
   "license": "MIT",
   "author": "Chetanya Trehan (https://github.com/chetanyatrehan)",
-  "homepage": "https://github.com/chetanyatrehan/scrollfx#readme",
+  "homepage": "https://scrollfxjs.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chetanyatrehan/scrollfx.git",
