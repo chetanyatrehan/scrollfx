@@ -2,7 +2,7 @@
 
 Animate elements as they scroll into view. The browser's IntersectionObserver decides when, and CSS animations do the motion, so nothing runs on every scroll event. Existing `data-aos` markup works unchanged.
 
-> **Status: early development.** All 50 animations are done: 27 AOS-compatible, 15 new, 3 group effects and 5 scroll-linked effects. A React component and a docs site are on the [roadmap](ROADMAP.md). Not ready for production yet.
+> **Status: early development.** All 50 animations, the React component and the docs site are done. Polish and 1.0 are on the [roadmap](ROADMAP.md). Not ready for production yet.
 
 ## Install
 
@@ -39,6 +39,23 @@ init({ duration: 600, once: true });
 ```
 
 Elements added to the page later (for example by a framework) are picked up automatically.
+
+### React
+
+```jsx
+import { Reveal } from "@chetanyatrehan/scrollfx/react";
+import "@chetanyatrehan/scrollfx/style.css";
+
+<Reveal effect="fade-up" delay={200}>
+  Hello
+</Reveal>;
+<Reveal as="section" effect="stagger" stagger={120}>
+  <div>One</div>
+  <div>Two</div>
+</Reveal>;
+```
+
+`<Reveal>` takes every option as a prop (`duration` also accepts a named speed), an `as` prop for the element to render, and any other HTML attribute. It starts the engine on first mount. It works in Next.js App Router pages: the component is marked `"use client"`. React 18 or newer is needed; React is an optional peer dependency, so plain HTML users never install it.
 
 ## Migrating from AOS
 
@@ -96,6 +113,8 @@ Same names as AOS:
 | Flip  | `flip-up`, `flip-down`, `flip-left`, `flip-right`                                                                                                       |
 
 Slide animations move by the element's own size. Put the element inside a parent with `overflow: hidden` to keep it from showing outside its area, as with AOS.
+
+Animations that come in from the side (`fade-left`, `slide-right`, `zoom-in-left`...) start partly outside their box, which can briefly add a horizontal scrollbar on phones. Add `overflow-x: clip` to your page wrapper (for example `main`) to prevent it. Prefer `clip` to `hidden`: `hidden` creates a scroll container, which breaks `position: sticky` and the scroll-linked effects.
 
 ### New (15)
 

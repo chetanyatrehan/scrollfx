@@ -29,6 +29,15 @@ Run from the repository root:
 
 `packages/scrollfx/examples/` has pages that load the local build from `../dist`. Run `npm run build`, then open an example in a browser. Rebuild and reload after each change.
 
+## Docs site
+
+`apps/docs` is the demo and documentation site. It imports the library's source directly, so library edits show up without a build:
+
+```sh
+npm run docs:dev     # local server with hot reload
+npm run docs:build   # production build into apps/docs/dist
+```
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `build:`, `ci:`, `chore:`, `refactor:`, `perf:`. Keep each commit to one logical change.
