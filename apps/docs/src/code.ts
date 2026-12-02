@@ -36,16 +36,38 @@ export function highlightStaticBlocks(): void {
   }
 }
 
-/** The text a copy button copies: a named element, or the visible panel of a tab group. */
-function copySource(button: HTMLButtonElement): string {
+/** The element a copy button copies: a named element, or the visible panel of a tab group. */
+function copySource(button: HTMLButtonElement): HTMLElement | null {
   if (button.dataset.copyActive) {
     const panels = document.querySelectorAll<HTMLElement>(
       `[data-panel="${button.dataset.copyActive}"]`,
     );
-    return [...panels].find((panel) => !panel.hidden)?.textContent ?? "";
+    return [...panels].find((panel) => !panel.hidden) ?? null;
   }
   const id = button.dataset.copy;
-  return (id && document.getElementById(id)?.textContent) || "";
+  return id ? document.getElementById(id) : null;
+}
+
+/**
+ * Copies an element's text and reports it on the button. If the clipboard is
+ * blocked, the text is selected instead so Ctrl+C still works.
+ */
+export async function copyFrom(
+  button: HTMLButtonElement,
+  source: HTMLElement | null,
+): Promise<void> {
+  if (!source) return;
+  const label = button.textContent;
+  try {
+    await navigator.clipboard.writeText((source.textContent ?? "").trim());
+    button.textContent = "Copied";
+  } catch {
+    getSelection()?.selectAllChildren(source);
+    button.textContent = "Press Ctrl+C";
+  }
+  setTimeout(() => {
+    button.textContent = label;
+  }, 1500);
 }
 
 /** Wires every copy button: [data-copy="id"] or [data-copy-active="panel group"]. */
@@ -53,17 +75,6 @@ export function setUpCopyButtons(): void {
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     "button[data-copy], button[data-copy-active]",
   )) {
-    button.addEventListener("click", async () => {
-      const label = button.textContent;
-      try {
-        await navigator.clipboard.writeText(copySource(button).trim());
-        button.textContent = "Copied";
-      } catch {
-        button.textContent = "Press Ctrl+C";
-      }
-      setTimeout(() => {
-        button.textContent = label;
-      }, 1500);
-    });
+    button.addEventListener("click", () => copyFrom(button, copySource(button)));
   }
 }

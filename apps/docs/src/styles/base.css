@@ -1,27 +1,31 @@
 /*
  * scrollfx site: shared tokens and components.
  *
- * Warm charcoal with cream text and one coral accent. Monospace throughout;
- * structure comes from 1px borders, not shadows or gradients.
+ * The idea: scroll is the timeline. The visual language comes from animation
+ * software rather than from other websites: keyframe diamonds, a playhead,
+ * lanes and timecodes. Concrete grey, black type, one signal-orange playhead.
  */
 
+@import "@chetanyatrehan/scrollfx/style.css";
+
 :root {
-  --bg: #262624;
-  --surface: #2d2d2a;
-  --surface-2: #343431;
-  --border: #3c3c38;
-  --border-strong: #56564f;
-  --text: #ebe8df;
-  --muted: #a3a097;
-  --faint: #78756c;
-  --accent: #e07a5f;
-  --on-text: #1f1f1d;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  --bg: #e6e4df;
+  --panel: #efeee9;
+  --sunken: #dbd8d1;
+  --line: #c8c4bb;
+  --ink: #141413;
+  --muted: #5b5851;
+  --faint: #8a867d;
+  --accent: #ff4f12;
+  --code-bg: #171716;
+  --code-text: #e8e5dd;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
   --serif: Georgia, "Times New Roman", serif;
-  --page: 1180px;
-  --gutter: 32px;
-  --header: 56px;
-  color-scheme: dark;
+  --page: 1200px;
+  --gutter: 40px;
+  --header: 64px;
+  color-scheme: light;
 }
 
 *,
@@ -31,20 +35,21 @@
 }
 
 html {
-  scroll-padding-top: 120px;
+  background: var(--bg);
+  scroll-padding-top: 110px;
 }
 
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
-  font: 15px / 1.7 var(--mono);
+  color: var(--ink);
+  font: 400 16px / 1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--on-text);
+  color: var(--ink);
 }
 
 h1,
@@ -54,23 +59,29 @@ p {
   margin: 0;
 }
 
+/* Display type: Archivo stretched wide, tight leading. */
 h1,
 h2,
+.display {
+  font-stretch: 125%;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
 h3 {
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 a {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
 a:hover {
-  text-decoration-color: var(--text);
+  text-decoration-color: var(--accent);
 }
 
 :focus-visible {
@@ -78,15 +89,17 @@ a:hover {
   outline-offset: 2px;
 }
 
-code {
+code,
+pre,
+kbd {
   font-family: var(--mono);
-  font-size: 0.92em;
 }
 
 :not(pre) > code {
-  padding: 1px 6px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 1px 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 0.85em;
 }
 
 /*
@@ -101,7 +114,7 @@ main {
 .container {
   width: 100%;
   max-width: var(--page);
-  margin: 0 auto;
+  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
@@ -109,11 +122,26 @@ main {
   color: var(--muted);
 }
 
-.label {
-  color: var(--faint);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* Timecode: small monospace labels, like the numbers on an editing timeline. */
+.timecode {
+  color: var(--muted);
+  font: 500 12px / 1.4 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+/* Keyframe: the diamond used to mark sections, steps and the current page. */
+.kf {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.kf-on {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .skip-link {
@@ -122,27 +150,36 @@ main {
   top: -60px;
   z-index: 2000;
   padding: 8px 12px;
-  background: var(--accent);
-  color: var(--on-text);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .skip-link:focus {
   top: 12px;
 }
 
-/* Wordmark: "scroll" set solid, "fx" in an italic serif, the part that moves. */
+/* The page's own scroll position, shown as an orange playhead line. */
+.playhead {
+  height: 3px;
+  color: var(--accent);
+  z-index: 1001;
+}
+
+/* Wordmark: "scroll" wide and heavy, "fx" in an italic serif: the part that moves. */
 .wordmark {
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 
 .wordmark em {
-  margin-left: 1px;
+  margin-left: 0.02em;
   color: var(--accent);
   font-family: var(--serif);
+  font-stretch: normal;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
 }
 
 /* Header */
@@ -152,7 +189,7 @@ main {
   top: 0;
   z-index: 100;
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-row {
@@ -164,85 +201,101 @@ main {
 
 .logo {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
-  font-size: 17px;
+  font-size: 22px;
   text-decoration: none;
 }
 
 .version {
-  padding: 1px 7px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0;
+  color: var(--faint);
+  font: 500 11px var(--mono);
 }
 
 .site-nav {
   display: flex;
-  gap: 4px;
+  gap: 28px;
   margin-left: auto;
 }
 
-.site-nav a,
-.header-link {
-  padding: 6px 10px;
-  border-bottom: 1px solid transparent;
-  white-space: nowrap;
+.site-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-size: 15px;
   text-decoration: none;
-  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.site-nav a:hover,
-.header-link:hover {
-  color: var(--text);
+.site-nav a:hover {
+  color: var(--ink);
 }
 
+/* The current page gets a filled keyframe in front of its name. */
 .site-nav a[aria-current="page"] {
-  border-bottom-color: var(--accent);
-  color: var(--text);
+  color: var(--ink);
 }
 
-.header-link {
-  border-left: 1px solid var(--border);
-  padding-left: 20px;
+.site-nav a[aria-current="page"]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.header-cta {
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.header-cta:hover {
+  background: var(--accent);
+  color: var(--ink);
 }
 
 /* Footer */
 
 .site-footer {
-  margin-top: 120px;
-  border-top: 1px solid var(--border);
+  margin-top: 160px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--ink);
+  overflow-x: clip;
+}
+
+.footer-mark {
+  margin: 32px 0 40px;
+  font-size: clamp(4rem, 17vw, 15rem);
+  line-height: 0.8;
 }
 
 .footer-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 32px;
-  padding-top: 28px;
-  padding-bottom: 40px;
-  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 20px;
+  gap: 6px 24px;
 }
 
 .footer-nav a {
-  color: var(--muted);
   text-decoration: none;
 }
 
 .footer-nav a:hover {
-  color: var(--text);
+  text-decoration: underline;
 }
 
 /* Buttons */
@@ -251,82 +304,85 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--border-strong);
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--ink);
   background: transparent;
-  color: var(--text);
-  font: 500 12px var(--mono);
-  letter-spacing: 0.08em;
+  color: var(--ink);
+  font: 500 15px var(--sans);
   text-decoration: none;
-  text-transform: uppercase;
   cursor: pointer;
 }
 
 .button:hover {
-  border-color: var(--text);
+  background: var(--panel);
 }
 
 .button-primary {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--on-text);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .button-primary:hover {
-  border-color: var(--accent);
   background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 .button-small {
-  height: 34px;
+  height: 36px;
   min-width: 40px;
-  padding: 0 12px;
+  padding: 0 14px;
+  font-size: 14px;
 }
 
-.button[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
+/* Chips: filters and named speeds */
 
-/* Segmented tabs and filter chips */
-
-.segmented {
+.chips {
   display: flex;
   flex-wrap: wrap;
+  gap: 6px;
 }
 
-.segmented button {
-  margin-right: -1px;
-  padding: 7px 12px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
-  font: 500 11px var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 13px var(--sans);
   cursor: pointer;
 }
 
-.segmented button:hover {
-  position: relative;
-  color: var(--text);
+.chip:hover {
+  border-color: var(--ink);
 }
 
-.segmented button[aria-pressed="true"],
-.segmented button[aria-selected="true"] {
-  position: relative;
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--on-text);
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
-/* Code */
+.chip-count {
+  color: var(--faint);
+  font: 500 11px var(--mono);
+}
+
+.chip[aria-pressed="true"] .chip-count {
+  color: var(--accent);
+}
+
+/* Code: a dark panel against the light page */
 
 .code-block {
-  border: 1px solid var(--border);
-  background: var(--surface);
+  position: relative;
+  background: var(--code-bg);
+  color: var(--code-text);
 }
 
 .code-head {
@@ -334,123 +390,116 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  min-height: 42px;
-  padding: 0 8px 0 14px;
-  border-bottom: 1px solid var(--border);
+  min-height: 44px;
+  padding: 0 10px 0 16px;
+  border-bottom: 1px solid #2c2c2a;
+}
+
+.code-title {
+  color: #8f8b82;
+  font: 500 12px var(--mono);
 }
 
 .code-tabs {
   display: flex;
   align-self: stretch;
-  gap: 16px;
+  gap: 18px;
 }
 
 .code-tabs button {
   padding: 0;
   border: 0;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
   background: none;
-  color: var(--faint);
-  font: 500 12px var(--mono);
+  color: #8f8b82;
+  font: 500 13px var(--mono);
   cursor: pointer;
 }
 
 .code-tabs button[aria-selected="true"] {
   border-bottom-color: var(--accent);
-  color: var(--accent);
+  color: var(--code-text);
 }
 
 .copy-button {
   flex-shrink: 0;
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--muted);
-  font: 11px var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1px solid #3a3a37;
+  background: transparent;
+  color: var(--code-text);
+  font: 500 12px var(--mono);
   cursor: pointer;
 }
 
 .copy-button:hover {
-  border-color: var(--text);
-  color: var(--text);
-}
-
-pre.code {
-  margin: 0;
-  padding: 16px 18px;
-  overflow-x: auto;
-  font: 13px / 1.75 var(--mono);
-  tab-size: 2;
-}
-
-.code-block:not(:has(.code-head)) pre.code {
-  padding-right: 80px;
-}
-
-.code-block {
-  position: relative;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .code-block > .copy-button {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
+}
+
+pre.code {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font: 13.5px / 1.75 var(--mono);
+  tab-size: 2;
+  scrollbar-color: #4a4a46 transparent;
+  scrollbar-width: thin;
+}
+
+.code-block > .copy-button + pre.code {
+  padding-right: 90px;
 }
 
 .tok-tag {
-  color: #d6c7a1;
+  color: #f0c28a;
 }
 
 .tok-keyword {
-  color: var(--accent);
+  color: #ff8a5c;
 }
 
 .tok-string {
-  color: #a6c48a;
+  color: #a9d18e;
 }
 
 .tok-expr {
-  color: #c7a0d6;
+  color: #c9a7e8;
 }
 
 .tok-comment {
-  color: var(--faint);
+  color: #7d7a72;
 }
 
 /* Tables */
 
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
+  border-top: 1px solid var(--ink);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 th,
 td {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
+  padding: 13px 16px 13px 0;
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 thead th {
-  background: var(--surface);
-  color: var(--faint);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-tbody tr:last-child > * {
-  border-bottom: 0;
+  color: var(--muted);
+  font: 500 12px var(--mono);
 }
 
 /* Attribute names read as one unit; the table scrolls sideways instead. */
@@ -458,21 +507,29 @@ td code {
   white-space: nowrap;
 }
 
-/* Page heading shared by inner pages */
+/* Heading shared by inner pages */
 
 .page-head {
-  padding-block: 72px 48px;
-  border-bottom: 1px solid var(--border);
+  padding-block: 88px 56px;
+}
+
+.page-head .timecode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .page-head h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  max-width: 14ch;
+  margin-top: 22px;
+  font-size: clamp(2.6rem, 6.5vw, 5.25rem);
 }
 
-.page-head p {
-  max-width: 640px;
-  margin-top: 14px;
+.page-head p:not(.timecode) {
+  max-width: 600px;
+  margin-top: 24px;
   color: var(--muted);
+  font-size: 18px;
 }
 
 /* Responsive */
@@ -482,38 +539,32 @@ td code {
     --gutter: 20px;
   }
 
-  /* Two rows on small screens: logo, then the nav, which can scroll sideways. */
+  /* Two rows on small screens: logo and npm, then the nav. */
   .header-row {
     flex-wrap: wrap;
     gap: 0;
     height: auto;
-    padding-top: 12px;
+    padding-block: 12px 10px;
   }
 
   .site-nav {
     order: 3;
-    width: calc(100% + 12px);
-    margin: 8px 0 0 -6px;
+    width: 100%;
+    margin: 10px 0 0;
+    gap: 20px;
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  .site-nav a {
-    padding-inline: 6px;
-    letter-spacing: 0.04em;
-  }
-
-  .header-link {
+  .header-cta {
     margin-left: auto;
-    border-left: 0;
   }
 
-  .footer-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  .page-head {
+    padding-block: 56px 40px;
   }
 
-  .footer-nav {
-    justify-content: flex-start;
+  .site-footer {
+    margin-top: 112px;
   }
 }

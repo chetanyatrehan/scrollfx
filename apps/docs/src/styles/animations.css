@@ -1,4 +1,4 @@
-/* Animations page: gallery grid and the preview dialog. */
+/* Animations page: grouped lanes with an inline detail panel. */
 
 .visually-hidden {
   position: absolute;
@@ -12,26 +12,37 @@
 .toolbar {
   position: sticky;
   top: var(--header);
-  z-index: 10;
+  z-index: 20;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+}
+
+.toolbar-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px 0 16px;
-  background: var(--bg);
+  align-items: center;
+  gap: 12px 20px;
+  padding-block: 12px;
 }
 
 .search {
-  flex: 1 1 260px;
+  position: relative;
+  flex: 0 1 300px;
 }
 
 .search input {
   width: 100%;
-  height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-  font: 13px var(--mono);
+  height: 36px;
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  color: var(--ink);
+  font: 15px var(--sans);
+}
+
+/* The browser's own clear button is blue; Escape clears the search instead. */
+.search input::-webkit-search-cancel-button {
+  display: none;
 }
 
 .search input::placeholder {
@@ -39,300 +50,114 @@
 }
 
 .search input:focus {
-  border-color: var(--text);
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
 }
 
-.result-count {
-  margin-bottom: 10px;
+.search kbd {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 12px;
+  transform: translateY(-50%);
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+/* Groups */
+
+.group {
+  padding-top: 72px;
 }
 
-.gallery-tile {
-  position: relative;
-  display: grid;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
-.gallery-tile[hidden] {
+.group-head h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+}
+
+.group-head .timecode {
+  margin-left: auto;
+}
+
+/* Lanes on this page also carry an open button. */
+.group .lane {
+  grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.6fr) auto;
+}
+
+.lane[hidden],
+.group[hidden] {
   display: none;
 }
 
-.gallery-tile:hover {
-  background: var(--surface);
-}
-
-.gallery-stage {
-  display: grid;
-  place-items: center;
-  height: 140px;
-  overflow: hidden;
-}
-
-.gallery-name {
-  padding: 8px 6px 14px;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: 11px var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.lane-toggle {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 500 13px var(--sans);
   cursor: pointer;
 }
 
-/* Stretch the button's hit area over the whole tile. */
-.gallery-name::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.lane-toggle:hover {
+  border-color: var(--ink);
 }
 
-.gallery-tile:hover .gallery-name,
-.gallery-name:focus-visible {
-  color: var(--text);
+.lane-toggle[aria-expanded="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
-.gallery-name:focus-visible {
-  outline: none;
+.lane-open {
+  border-bottom-color: transparent;
 }
 
-.gallery-name:focus-visible::after {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.empty {
-  padding: 48px 0;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* Samples: mini in the gallery, full in the dialog */
-
-.sample-block {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  width: 72px;
-  padding: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
-}
-
-.sample-dot {
-  width: 12px;
-  height: 12px;
-  margin-bottom: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.sample-card {
-  display: grid;
-  gap: 10px;
-  width: min(280px, 80%);
-  padding: 18px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
-}
-
-.sample-card-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.sample-card-head > span:last-child {
-  display: grid;
-}
-
-.sample-card-head small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.sample-avatar {
-  width: 36px;
-  height: 36px;
-  background: var(--accent);
-}
-
-.sample-bar {
-  height: 6px;
-  background: var(--border-strong);
-}
-
-.sample-bar-short {
-  width: 60%;
-}
-
-.sample-block .sample-bar {
-  height: 4px;
-}
-
-.sample-text {
-  padding: 0 12px;
-  font-size: 17px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.sample-number {
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-.sample-line-wrap {
-  width: 80%;
+.lane-open .lane-index {
   color: var(--accent);
 }
 
-.sample-line {
-  display: block;
-  width: 100%;
-}
-
-.sample-list {
+/* The detail panel under an open lane. */
+.lane-detail {
   display: grid;
-  gap: 6px;
-  width: 64%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  padding: 8px 0 28px;
+  border-bottom: 1px solid var(--ink);
 }
 
-.sample-list li {
-  min-height: 12px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
-}
-
-.sample-grid {
+.detail-preview {
   display: grid;
-  grid-template-columns: repeat(3, 14px);
-  gap: 4px;
+  gap: 12px;
+  align-content: start;
 }
 
-.sample-grid span {
-  aspect-ratio: 1;
-  background: var(--accent);
-}
-
-.sample-scroll {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  color: var(--faint);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.sample-scroll-mark {
-  color: var(--muted);
-  font-size: 22px;
-}
-
-/* Dialog */
-
-.inspector {
-  width: min(760px, calc(100vw - 32px));
-  max-height: calc(100vh - 48px);
-  padding: 0;
-  border: 1px solid var(--border-strong);
-  background: var(--bg);
-  color: var(--text);
-}
-
-.inspector::backdrop {
-  background: rgb(20 20 19 / 0.8);
-}
-
-.inspector-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 20px 20px 16px;
-  border-bottom: 1px solid var(--border);
-}
-
-.inspector-head h2 {
-  margin-top: 6px;
-  font-size: 22px;
-}
-
-.icon-button {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--text);
-  font: 18px / 1 var(--mono);
-  cursor: pointer;
-}
-
-.icon-button:hover {
-  border-color: var(--text);
-}
-
-.inspector-stage {
+.detail-stage {
   display: grid;
   place-items: center;
   height: 300px;
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--sunken);
 }
 
-.inspector-stage .sample-text {
-  font-size: clamp(1.4rem, 3.5vw, 2rem);
+.detail-transport {
+  display: flex;
+  gap: 8px;
 }
 
-.inspector-stage .sample-number {
-  font-size: 64px;
-}
-
-.inspector-stage .sample-line-wrap {
-  width: min(380px, 80%);
-}
-
-.inspector-stage .sample-list {
-  width: min(280px, 80%);
-  gap: 0;
-}
-
-.inspector-stage .sample-list li {
-  margin-top: -1px;
-  padding: 10px 14px;
-  font-size: 13px;
-}
-
-.inspector-stage .sample-grid {
-  grid-template-columns: repeat(5, 38px);
-  gap: 6px;
-}
-
-.inspector-stage .sample-scroll {
-  gap: 14px;
-  max-width: 320px;
-  font-size: 12px;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.inspector-controls {
+/* minmax(0, ...) stops a long code line from widening the column; the code scrolls instead. */
+.detail-controls {
   display: grid;
-  gap: 14px;
-  padding: 18px 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
 }
 
 .speed {
@@ -348,35 +173,101 @@
 }
 
 .speed output {
-  font-size: 13px;
+  font: 500 13px var(--mono);
   text-align: right;
 }
 
-.transport {
+/* Tall enough that a short search result can still sit under the pinned toolbar. */
+.results:has(.lane[hidden]) {
+  min-height: 100vh;
+}
+
+.empty {
+  padding: 80px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Full-size samples in the detail stage */
+
+.sample-card {
+  display: grid;
+  gap: 10px;
+  width: min(300px, 80%);
+  padding: 20px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+}
+
+.sample-card-head {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
 }
 
-.inspector .code-block {
-  margin: 0 20px 20px;
+.sample-card-head > span:last-child {
+  display: grid;
 }
 
-@media (max-width: 1000px) {
-  .gallery {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.sample-card-head small {
+  color: var(--muted);
 }
 
-@media (max-width: 640px) {
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.sample-avatar {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+}
+
+.detail-stage .sample-text {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.detail-stage .sample-number {
+  font-size: 72px;
+}
+
+.detail-stage .sample-line-wrap {
+  width: min(380px, 80%);
+}
+
+.detail-stage .sample-list {
+  width: min(280px, 80%);
+  gap: 0;
+}
+
+.detail-stage .sample-list li {
+  margin-top: -1px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.detail-stage .sample-grid {
+  grid-template-columns: repeat(5, 36px);
+  gap: 6px;
+}
+
+.detail-stage .sample-scroll {
+  flex-direction: column;
+  max-width: 300px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .group .lane {
+    grid-template-columns: 36px minmax(0, 1fr);
   }
 
-  .toolbar {
-    top: 92px;
+  .lane-toggle {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
-  .inspector-stage {
+  .lane-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-stage {
     height: 240px;
   }
 
@@ -386,5 +277,41 @@
 
   .speed label {
     grid-column: 1 / -1;
+  }
+
+  .toolbar {
+    top: 96px;
+  }
+
+  .toolbar-row {
+    gap: 10px;
+    padding-block: 10px;
+  }
+
+  .search {
+    flex-basis: 100%;
+  }
+
+  /* One row of filters that scrolls sideways, edge to edge, so the pinned toolbar stays short. */
+  #filters {
+    flex-wrap: nowrap;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #filters .chip {
+    flex-shrink: 0;
+  }
+
+  .group-head {
+    flex-wrap: wrap;
+  }
+
+  .group-head .timecode {
+    flex-basis: 100%;
+    margin-left: 23px;
   }
 }

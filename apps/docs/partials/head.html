@@ -1,0 +1,30 @@
+<meta name="theme-color" content="#e6e4df" />
+<meta name="color-scheme" content="light" />
+<!-- An empty icon: no logo in the browser tab, and no request for /favicon.ico. -->
+<link rel="icon" href="data:," />
+<!-- The page colour before any stylesheet arrives, so a page switch never flashes white. -->
+<style>
+  html {
+    background: #e6e4df;
+    color: #141413;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+<!-- Stylesheets load as links, so the page never paints unstyled. -->
+<link rel="stylesheet" href="/src/styles/base.css" />
+<script>
+  // Hide scroll-animated elements before the first paint. Without this they
+  // would show, then vanish when the deferred module starts, then animate in.
+  // If the module has not started within 3 s (offline, blocked), show everything.
+  document.documentElement.setAttribute("data-sfx-ready", "");
+  setTimeout(() => {
+    if (!document.documentElement.hasAttribute("data-site-started")) {
+      document.documentElement.removeAttribute("data-sfx-ready");
+    }
+  }, 3000);
+</script>

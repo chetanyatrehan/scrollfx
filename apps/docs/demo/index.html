@@ -5,24 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Live demo · scrollfx</title>
     <meta name="description" content="A real page built with scrollfx: reveal animations, group effects, text effects and scroll-linked effects." />
-    <meta name="theme-color" content="#262624" />
-    <link rel="icon" href="data:," />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/styles/demo.css" />
     <script type="module" src="/src/pages/demo.ts"></script>
   </head>
   <body data-page="demo">
-    <div class="page-progress" data-scrollfx="progress-bar" aria-hidden="true"></div>
     <!-- partial:header -->
 
     <main id="main">
       <header class="page-head container">
-        <p class="label">Live demo</p>
+        <p class="timecode"><span class="kf kf-on"></span>Live demo</p>
         <h1 data-scrollfx="text-words">A real page, built with scrollfx.</h1>
         <p>Scroll down. Every block arrives with one attribute. Scroll back up and down again to replay them. The line at the very top is <code>progress-bar</code>.</p>
       </header>
 
       <section class="container demo-section" aria-labelledby="reveal-title">
         <div class="demo-heading">
-          <p class="label">01 · Reveal</p>
+          <p class="timecode section-code"><span class="kf"></span>01 · Reveal</p>
           <h2 id="reveal-title">One attribute per block.</h2>
         </div>
         <div class="cells cells-3">
@@ -61,7 +60,7 @@
 
       <section class="container demo-section" aria-labelledby="group-title">
         <div class="demo-heading">
-          <p class="label">02 · Groups and text</p>
+          <p class="timecode section-code"><span class="kf"></span>02 · Groups and text</p>
           <h2 id="group-title" data-scrollfx="text-letters">Lists, grids and words.</h2>
         </div>
         <div class="cells cells-2">
@@ -101,7 +100,7 @@
 
       <section class="container demo-section" aria-labelledby="scroll-title">
         <div class="demo-heading">
-          <p class="label">03 · Scroll-linked</p>
+          <p class="timecode section-code"><span class="kf"></span>03 · Scroll-linked</p>
           <h2 id="scroll-title">These follow the scroll.</h2>
           <p class="muted">Chrome, Edge and Safari run them on CSS scroll timelines with no JavaScript per frame. Other browsers get one passive scroll listener.</p>
         </div>

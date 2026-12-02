@@ -1,0 +1,170 @@
+/*
+ * Lanes: one row per animation, like a track in a video editor. The sample in
+ * the track plays when the row scrolls into view.
+ */
+
+.lanes {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 132px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lane-title h3 {
+  font-size: 19px;
+}
+
+.lane-title p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* The track: a sunken strip with a centre line, where the sample plays. */
+.lane-track {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100px;
+  overflow: hidden;
+  background: var(--sunken);
+}
+
+.lane-code {
+  justify-self: end;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+:not(pre) > code.lane-code {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Samples */
+
+.sample-block {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 92px;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+}
+
+.sample-dot {
+  width: 12px;
+  height: 12px;
+  margin-bottom: 4px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.sample-bar {
+  height: 5px;
+  background: var(--line);
+}
+
+.sample-bar-short {
+  width: 60%;
+}
+
+.sample-text {
+  padding: 0 12px;
+  font-size: 22px;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.sample-number {
+  font-size: 40px;
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* 200px wide keeps the 320x120 drawing inside the 100px track. */
+.sample-line-wrap {
+  width: min(70%, 200px);
+  color: var(--accent);
+}
+
+.sample-line {
+  display: block;
+  width: 100%;
+}
+
+.sample-list {
+  display: grid;
+  gap: 5px;
+  width: 56%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sample-list li {
+  min-height: 12px;
+  padding: 0 10px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  font-size: 13px;
+}
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 16px);
+  gap: 5px;
+}
+
+.sample-grid span {
+  aspect-ratio: 1;
+  background: var(--ink);
+}
+
+.sample-grid span:nth-child(5) {
+  background: var(--accent);
+}
+
+.sample-scroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font: 500 12px var(--mono);
+}
+
+.sample-scroll-mark {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+@media (max-width: 860px) {
+  .lane {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+
+  .lane-track,
+  .lane-code {
+    grid-column: 1 / -1;
+  }
+
+  .lane-code {
+    justify-self: start;
+  }
+}

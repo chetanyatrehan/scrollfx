@@ -1,4 +1,4 @@
-/* Docs page: an article with an "On this page" sidebar. */
+/* Docs page: an article with an "On this page" timeline. */
 
 html {
   scroll-behavior: smooth;
@@ -12,89 +12,113 @@ html {
 
 .docs-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
-  gap: 64px;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 72px;
   align-items: start;
 }
 
 .doc {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .doc-head {
-  padding: 64px 0 40px;
-  border-bottom: 1px solid var(--border);
+  padding-block: 88px 48px;
+}
+
+.doc-head .timecode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .doc-head h1 {
-  margin-top: 12px;
-  font-size: clamp(2rem, 5vw, 3rem);
+  margin-top: 22px;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
 }
 
-.doc-head p {
-  margin-top: 12px;
+.doc-head p:not(.timecode) {
+  margin-top: 20px;
+  font-size: 18px;
 }
 
 .doc section {
   display: grid;
-  gap: 16px;
-  padding-top: 48px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 64px;
 }
 
 .doc h2 {
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
 .doc section > p {
   color: var(--muted);
 }
 
+/* The section list is drawn as a vertical timeline with a keyframe per section. */
 .toc {
   position: sticky;
-  top: calc(var(--header) + 64px);
+  top: calc(var(--header) + 40px);
   display: grid;
-  gap: 2px;
-  margin-top: 64px;
-  border-left: 1px solid var(--border);
+  margin-top: 96px;
 }
 
-.toc .label {
-  margin-bottom: 10px;
-  padding-left: 14px;
+.toc .timecode {
+  margin-bottom: 14px;
 }
 
 .toc a {
-  margin-left: -1px;
-  padding: 3px 0 3px 14px;
-  border-left: 1px solid transparent;
+  position: relative;
+  padding: 6px 0 6px 22px;
+  border-left: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   text-decoration: none;
 }
 
+.toc a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  transform: translateY(-50%) rotate(45deg);
+}
+
 .toc a:hover {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .toc a[aria-current="location"] {
-  border-left-color: var(--accent);
-  color: var(--text);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.toc a[aria-current="location"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .doc section > p > a {
-  color: var(--text);
+  color: var(--ink);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .docs-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .toc {
     display: none;
+  }
+
+  .doc-head {
+    padding-block: 56px 32px;
   }
 }

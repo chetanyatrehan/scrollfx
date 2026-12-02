@@ -1,35 +1,43 @@
 /* Demo page */
 
-.page-progress {
-  height: 2px;
-  color: var(--accent);
-}
-
 .demo-section {
-  padding-top: 96px;
+  padding-top: 112px;
 }
 
 .demo-heading {
   display: grid;
-  gap: 10px;
-  max-width: 640px;
-  margin-bottom: 32px;
+  gap: 18px;
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.section-code {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .demo-heading h2 {
-  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
 }
 
 .cell-tag {
   justify-self: start;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 13px;
 }
 
+:not(pre) > code.cell-tag {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Cells share 1px lines, like a contact sheet. */
 .cells {
   display: grid;
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--line);
 }
 
 .cells-2 {
@@ -45,9 +53,10 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 12px;
-  padding: 26px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
 }
 
 .cell-wide {
@@ -55,12 +64,11 @@
 }
 
 .cell h3 {
-  font-size: 18px;
+  font-size: 22px;
 }
 
 .cell > p:not([class]) {
   color: var(--muted);
-  font-size: 13.5px;
 }
 
 .steps {
@@ -74,21 +82,22 @@
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
   padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
 
 .steps li:first-child {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
 }
 
 .step-number {
   grid-row: span 2;
   color: var(--accent);
+  font: 500 14px var(--mono);
 }
 
 .steps li > span:last-child {
   color: var(--muted);
-  font-size: 13px;
+  font: 13px var(--mono);
   overflow-wrap: anywhere;
 }
 
@@ -100,19 +109,22 @@
 
 .wave span {
   aspect-ratio: 1;
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
+  background: var(--ink);
+}
+
+.wave span:nth-child(8) {
+  background: var(--accent);
 }
 
 .typed {
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  font-weight: 600;
+  font: 500 clamp(1rem, 2vw, 1.2rem) var(--mono);
   overflow-wrap: anywhere;
 }
 
 .big-number {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 600;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-stretch: 125%;
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -123,70 +135,72 @@
   color: var(--accent);
 }
 
-/* Parallax as depth: the nearer the word, the larger, brighter and faster. */
+/* Parallax as depth: the nearer the word, the larger, darker and faster. */
 .depth {
   display: grid;
   gap: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--ink);
 }
 
 .depth-stage {
   position: relative;
-  height: clamp(300px, 40vw, 500px);
+  height: clamp(300px, 40vw, 520px);
   /* clip, not hidden: hidden would capture the CSS scroll timeline. */
   overflow: clip;
 }
 
 .depth-stage span {
   position: absolute;
-  font-weight: 700;
+  font-stretch: 125%;
+  font-weight: 800;
   line-height: 0.85;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.06em;
   white-space: nowrap;
 }
 
 .depth-far {
   left: 0;
   top: 8%;
-  color: var(--border-strong);
+  color: var(--line);
   font-size: clamp(3rem, 8vw, 7rem);
 }
 
 .depth-mid {
-  left: 20%;
+  left: 18%;
   top: 34%;
-  color: var(--muted);
-  font-size: clamp(4.5rem, 13vw, 11.5rem);
+  color: var(--faint);
+  font-size: clamp(4.5rem, 12vw, 11rem);
 }
 
 .depth-near {
   right: 0;
   top: 54%;
-  color: var(--text);
-  font-size: clamp(6rem, 18vw, 16rem);
+  color: var(--ink);
+  font-size: clamp(5.5rem, 16vw, 15rem);
 }
 
 .scale-block {
   display: grid;
   align-content: space-between;
-  min-height: 360px;
-  margin-top: 32px;
-  padding: 28px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  min-height: 380px;
+  margin-top: 40px;
+  padding: 32px;
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .scale-block p {
-  max-width: 16ch;
-  font-size: clamp(1.8rem, 4.5vw, 3.25rem);
-  font-weight: 600;
+  max-width: 15ch;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-stretch: 125%;
+  font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .sticky-list {
-  margin-top: 96px;
+  margin-top: 112px;
 }
 
 .sticky-list h3 {
@@ -195,22 +209,24 @@
   display: grid;
   gap: 8px;
   padding: 18px 0;
-  border-bottom: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--ink);
   background: var(--bg);
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-stretch: 125%;
+  font-weight: 700;
 }
 
 .sticky-list p {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
 }
 
 .horizontal-tag {
   display: block;
-  margin-top: 96px;
+  margin-top: 112px;
   padding-top: 16px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--ink);
 }
 
 /* One line of giant type; vertical scrolling moves it sideways. */
@@ -218,8 +234,9 @@
   margin: 0;
   padding: 0 max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
   font-size: clamp(3.5rem, 10vw, 9rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.05em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -231,6 +248,7 @@
 .marquee .dim {
   color: var(--accent);
   font-family: var(--serif);
+  font-stretch: normal;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -239,7 +257,7 @@
 .demo-end {
   display: grid;
   justify-items: start;
-  gap: 16px;
+  gap: 18px;
 }
 
 @media (max-width: 760px) {
@@ -249,14 +267,14 @@
   }
 
   .cell {
-    padding: 22px 18px;
+    padding: 24px 20px;
   }
 
   .depth-mid {
-    left: 10%;
+    left: 8%;
   }
 
   .sticky-list h3 {
-    top: 92px;
+    top: 96px;
   }
 }

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Switching from AOS · scrollfx</title>
     <meta name="description" content="Move from AOS to scrollfx by changing two tags. data-aos markup and AOS.init() keep working." />
-    <meta name="theme-color" content="#262624" />
-    <link rel="icon" href="data:," />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/styles/from-aos.css" />
     <script type="module" src="/src/pages/from-aos.ts"></script>
   </head>
   <body data-page="from-aos">
@@ -14,13 +14,13 @@
 
     <main id="main">
       <header class="page-head container">
-        <p class="label">From AOS</p>
+        <p class="timecode"><span class="kf kf-on"></span>From AOS</p>
         <h1>Change two tags. Keep your HTML.</h1>
         <p>scrollfx reads <code>data-aos</code> attributes and answers <code>AOS.init()</code>, so a site using AOS moves over without touching its markup.</p>
       </header>
 
       <section class="container aos-section" aria-labelledby="steps-title">
-        <h2 id="steps-title" class="label">Three steps</h2>
+        <h2 id="steps-title" class="section-label"><span class="kf"></span>Three steps</h2>
         <ol class="aos-steps">
           <li data-scrollfx="fade-up">
             <span class="aos-step-number">01</span>
@@ -47,17 +47,17 @@
       </section>
 
       <section class="container aos-section" aria-labelledby="diff-title">
-        <h2 id="diff-title" class="label">Before and after</h2>
+        <h2 id="diff-title" class="section-label"><span class="kf"></span>Before and after</h2>
         <div class="aos-compare">
           <div class="code-block">
-            <div class="code-head"><span class="label">Before · AOS</span></div>
+            <div class="code-head"><span class="code-title">Before · AOS</span></div>
             <pre class="code"><code>&lt;link rel="stylesheet" href="https://unpkg.com/aos/dist/aos.css" /&gt;
 &lt;script src="https://unpkg.com/aos/dist/aos.js"&gt;&lt;/script&gt;
 &lt;script&gt;AOS.init({ duration: 800 });&lt;/script&gt;</code></pre>
           </div>
           <div class="code-block">
             <div class="code-head">
-              <span class="label">After · scrollfx</span>
+              <span class="code-title">After · scrollfx</span>
               <button class="copy-button" type="button" data-copy="aos-after">Copy</button>
             </div>
             <pre class="code"><code id="aos-after">&lt;link rel="stylesheet" href="https://unpkg.com/@chetanyatrehan/scrollfx/dist/style.css" /&gt;
@@ -68,7 +68,7 @@
       </section>
 
       <section class="container aos-section" aria-labelledby="table-title">
-        <h2 id="table-title" class="label">Side by side</h2>
+        <h2 id="table-title" class="section-label"><span class="kf"></span>Side by side</h2>
         <div class="table-wrap">
           <table class="aos-table">
             <thead>

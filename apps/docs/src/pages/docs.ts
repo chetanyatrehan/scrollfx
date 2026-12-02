@@ -1,4 +1,3 @@
-import "../styles/docs.css";
 import { startSite } from "../site";
 
 startSite();
