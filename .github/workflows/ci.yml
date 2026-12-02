@@ -52,3 +52,6 @@ jobs:
 
       - name: Size budget
         run: npm run size
+
+      - name: Build docs site
+        run: npm run docs:build
