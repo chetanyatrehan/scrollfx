@@ -129,6 +129,7 @@
 /* Reduced motion: no movement, only a short fade. */
 @media (prefers-reduced-motion: reduce) {
   .sfx-ready [data-scrollfx] {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat every animation's transform, including the more specific shown-state rules. */
     transform: none !important;
     transition-property: opacity;
     transition-duration: 200ms;
