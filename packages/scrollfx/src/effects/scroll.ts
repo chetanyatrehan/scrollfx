@@ -205,14 +205,19 @@ export const horizontalScroll: Effect = {
     if (!(track instanceof HTMLElement)) return undefined;
 
     const setDistance = () => {
-      const distance = Math.max(0, track.scrollWidth - section.clientWidth);
-      section.style.setProperty("--sfx-distance", `${distance}px`);
+      const value = `${Math.max(0, track.scrollWidth - section.clientWidth)}px`;
+      if (section.style.getPropertyValue("--sfx-distance") !== value) {
+        section.style.setProperty("--sfx-distance", value);
+      }
     };
     setDistance();
+    // Watch the row, not the section: the section's height is derived from the
+    // distance, so observing it would re-trigger after every update (a
+    // "ResizeObserver loop" error). The section's width follows the window.
     const resizeObserver =
       typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(setDistance);
-    resizeObserver?.observe(section);
     resizeObserver?.observe(track);
+    window.addEventListener("resize", setDistance, { passive: true });
 
     const native = supportsScrollTimeline() && !insideScrollBox(section);
     const stopFallback = native
@@ -223,6 +228,7 @@ export const horizontalScroll: Effect = {
 
     return () => {
       resizeObserver?.disconnect();
+      window.removeEventListener("resize", setDistance);
       stopFallback?.();
       section.style.removeProperty("--sfx-distance");
     };

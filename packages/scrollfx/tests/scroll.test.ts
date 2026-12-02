@@ -198,6 +198,27 @@ describe("horizontal-scroll", () => {
     expect(section.style.getPropertyValue("--sfx-distance")).toBe("");
   });
 
+  it("observes only the row, never the section whose height it sets", () => {
+    vi.stubGlobal("CSS", { supports: () => true });
+    const observed: Element[] = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe(element: Element) {
+          observed.push(element);
+        }
+        disconnect() {}
+      },
+    );
+    const section = document.createElement("section");
+    const row = document.createElement("div");
+    section.append(row);
+    document.body.append(section);
+
+    horizontalScroll.setup(section)?.();
+    expect(observed).toEqual([row]);
+  });
+
   it("declines a section without a row", () => {
     const section = document.createElement("section");
     expect(horizontalScroll.setup(section)).toBeUndefined();
