@@ -34,8 +34,9 @@ Each milestone ends with passing CI and a tagged release where it changes the pu
 
 ## M4: Scroll-linked effects (5)
 
-- [ ] parallax, progress-bar, scale-on-scroll, sticky-reveal, horizontal-scroll
-- [ ] CSS `animation-timeline` where supported, JavaScript fallback elsewhere
+- [x] parallax, progress-bar, scale-on-scroll, sticky-reveal, horizontal-scroll
+- [x] CSS `animation-timeline` where supported, JavaScript fallback elsewhere
+- [x] Script path for elements inside clipping parents, which capture CSS view timelines
 
 ## M5: React component and docs site
 
