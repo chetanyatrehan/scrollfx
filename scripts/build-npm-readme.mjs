@@ -7,7 +7,6 @@ import { join } from "node:path";
 const root = process.cwd();
 let text = readFileSync(join(root, "README.md"), "utf8");
 
-text = text.replace(/ on the \[roadmap\]\(ROADMAP\.md\)\./, " planned.");
 text = text.replace(/\n\nSee \[`examples\/aos-migration\.html`\][^\n]*\n/, "\n");
 text = text.replace(/## Contributing\n\n[^\n]*\n\n/, "");
 text = text.replace("[MIT](LICENSE)", "MIT");

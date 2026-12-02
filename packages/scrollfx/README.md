@@ -1,10 +1,17 @@
 # scrollfx
 
+[![npm version](https://img.shields.io/npm/v/@chetanyatrehan/scrollfx)](https://www.npmjs.com/package/@chetanyatrehan/scrollfx)
+[![CI](https://github.com/chetanyatrehan/scrollfx/actions/workflows/ci.yml/badge.svg)](https://github.com/chetanyatrehan/scrollfx/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/chetanyatrehan/scrollfx/blob/main/LICENSE)
+
 Animate elements as they scroll into view. The browser's IntersectionObserver decides when, and CSS animations do the motion, so nothing runs on every scroll event. Existing `data-aos` markup works unchanged.
 
 **[Docs and live demos →](https://scrollfxjs.vercel.app)**
 
-> **Status: early development.** All 50 animations, the React component and the docs site are done. Polish and 1.0 are planned. Not ready for production yet.
+- 50 animations: the 27 AOS ones, 15 new ones, 3 group effects and 5 scroll-linked effects
+- One attribute per element, or a React `<Reveal>` component
+- Respects the reduced-motion setting, and content stays visible if JavaScript fails
+- 6.4 kB with styles, zero dependencies, TypeScript types included
 
 ## Install
 
@@ -223,13 +230,14 @@ When the operating system's "reduce motion" setting is on, every animation becom
 
 Measured with [size-limit](https://github.com/ai/size-limit) (minified and brotli-compressed), and checked in CI:
 
-| File            | Size    | Budget |
-| --------------- | ------- | ------ |
-| npm build (ESM) | 4.21 kB | 4.5 kB |
-| CDN build       | 4.53 kB | 5 kB   |
-| Styles          | 1.78 kB | 2 kB   |
+| File            | Size    | Budget  |
+| --------------- | ------- | ------- |
+| npm build (ESM) | 4.31 kB | 4.4 kB  |
+| React component | 4.2 kB  | 4.4 kB  |
+| CDN build       | 4.63 kB | 4.75 kB |
+| Styles          | 1.78 kB | 1.9 kB  |
 
-For comparison, AOS 2.3.4 measured the same way is 4.1 kB of JavaScript and 1.4 kB of CSS (5.5 kB) for 27 animations. The scrollfx CDN build with styles is 6.3 kB for 50 animations. Zero runtime dependencies.
+For comparison, AOS 2.3.4 measured the same way is 4.1 kB of JavaScript and 1.4 kB of CSS (5.5 kB) for 27 animations. The scrollfx CDN build with styles is 6.4 kB for 50 animations. Zero runtime dependencies.
 
 ## Browser support
 
