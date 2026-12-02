@@ -2,18 +2,25 @@
   {
     "name": "npm build (ESM)",
     "path": "dist/index.js",
-    "limit": "4.5 kB"
+    "limit": "4.4 kB"
+  },
+  {
+    "name": "React component",
+    "path": "dist/react.js",
+    "import": "{ Reveal }",
+    "ignore": ["react"],
+    "limit": "4.4 kB"
   },
   {
     "name": "CDN build",
     "path": "dist/scrollfx.global.js",
     "rolldown": false,
-    "limit": "5 kB"
+    "limit": "4.75 kB"
   },
   {
     "name": "Styles",
     "path": "dist/style.css",
     "rolldown": false,
-    "limit": "2 kB"
+    "limit": "1.9 kB"
   }
 ]

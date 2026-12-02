@@ -16,7 +16,7 @@
     "typecheck": "npm run typecheck -w packages/scrollfx -w apps/docs",
     "docs:dev": "npm run dev -w apps/docs",
     "docs:build": "npm run build -w apps/docs",
-    "size": "npm run size -w packages/scrollfx",
+    "size": "npm run build && npm run size -w packages/scrollfx",
     "lint": "biome check .",
     "format": "biome check --write .",
     "changeset": "changeset",
