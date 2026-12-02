@@ -1,5 +1,5 @@
 {
-  "name": "scrollfx",
+  "name": "@chetanyatrehan/scrollfx",
   "version": "0.0.1",
   "description": "Scroll animations driven by CSS, with an IntersectionObserver fallback and AOS-compatible attributes.",
   "license": "MIT",
@@ -49,6 +49,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "test": "vitest run",

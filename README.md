@@ -9,8 +9,8 @@ Animate elements as they scroll into view, with the work done by CSS instead of 
 Plain HTML:
 
 ```html
-<script src="https://unpkg.com/scrollfx"></script>
-<link rel="stylesheet" href="https://unpkg.com/scrollfx/dist/style.css" />
+<script src="https://unpkg.com/@chetanyatrehan/scrollfx"></script>
+<link rel="stylesheet" href="https://unpkg.com/@chetanyatrehan/scrollfx/dist/style.css" />
 
 <h1 data-scrollfx="fade-up">Hello</h1>
 ```
@@ -18,8 +18,8 @@ Plain HTML:
 npm:
 
 ```js
-import { init } from "scrollfx";
-import "scrollfx/style.css";
+import { init } from "@chetanyatrehan/scrollfx";
+import "@chetanyatrehan/scrollfx/style.css";
 
 init({ duration: 600, once: true });
 ```
@@ -27,7 +27,7 @@ init({ duration: 600, once: true });
 React:
 
 ```jsx
-import { Reveal } from "scrollfx/react";
+import { Reveal } from "@chetanyatrehan/scrollfx/react";
 
 <Reveal effect="fade-up" delay={200}>
   Hello

@@ -37,7 +37,7 @@ Each milestone ends with passing CI and a tagged release where it changes the pu
 
 ## M5: React component and docs site
 
-- [ ] `scrollfx/react` export with `<Reveal>`, React as an optional peer dependency
+- [ ] `@chetanyatrehan/scrollfx/react` export with `<Reveal>`, React as an optional peer dependency
 - [ ] Docs site in `apps/docs`: gallery of all 50 animations, speed controls, copyable code
 
 ## M6: 1.0.0

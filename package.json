@@ -11,10 +11,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run build -w scrollfx",
-    "test": "npm test -w scrollfx",
-    "typecheck": "npm run typecheck -w scrollfx",
-    "size": "npm run size -w scrollfx",
+    "build": "npm run build -w packages/scrollfx",
+    "test": "npm test -w packages/scrollfx",
+    "typecheck": "npm run typecheck -w packages/scrollfx",
+    "size": "npm run size -w packages/scrollfx",
     "lint": "biome check .",
     "format": "biome check --write .",
     "changeset": "changeset"

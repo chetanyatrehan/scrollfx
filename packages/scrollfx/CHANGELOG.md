@@ -1,4 +1,4 @@
-# scrollfx
+# @chetanyatrehan/scrollfx
 
 ## 0.0.1
 

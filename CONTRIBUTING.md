@@ -49,7 +49,7 @@ Because `ignore-scripts=true` disables lifecycle hooks such as `prepublishOnly`,
 
 ```sh
 npm run build
-npm pack --dry-run -w scrollfx
+npm pack --dry-run -w packages/scrollfx
 ```
 
 Check that only `dist/`, `package.json`, `README.md` and `LICENSE` are listed.
