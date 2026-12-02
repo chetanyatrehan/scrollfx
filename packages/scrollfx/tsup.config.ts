@@ -2,9 +2,13 @@
 
 export default defineConfig([
   {
-    // npm consumers: ES modules + CommonJS with type declarations.
-    entry: { index: "src/index.ts" },
+    // npm consumers: ES modules + CommonJS with type declarations. Both entries
+    // are built together with code splitting, so "scrollfx" and "scrollfx/react"
+    // share one engine instead of each bundling its own copy.
+    entry: { index: "src/index.ts", react: "src/react.ts" },
     format: ["esm", "cjs"],
+    splitting: true,
+    external: ["react"],
     dts: true,
     // The three configs build in parallel, so only this one cleans, and it
     // keeps the files the other two write.
