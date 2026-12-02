@@ -19,13 +19,14 @@ Each milestone ends with passing CI and a tagged release where it changes the pu
 - [x] IntersectionObserver trigger, CSS keyframe animations for the motion
 - [x] `prefers-reduced-motion` support
 - [x] Tests for option parsing, triggering and cleanup
-- [ ] Publish 0.1.0
+- [x] Publish 0.1.0
 
 ## M2: New animations (15)
 
-- [ ] blur-in, reveal-up, reveal-down, reveal-left, reveal-right, circle-reveal
-- [ ] rotate-in, skew-in, tilt-3d, bounce-in
-- [ ] text-letters, text-words, typewriter, counter, line-draw
+- [x] blur-in, reveal-up, reveal-down, reveal-left, reveal-right, circle-reveal
+- [x] rotate-in, skew-in, tilt-3d, bounce-in
+- [x] text-letters, text-words, typewriter, counter, line-draw
+- [x] Screen-reader copy for split and typed text; reduced-motion shows final states
 
 ## M3: Group effects (3)
 
