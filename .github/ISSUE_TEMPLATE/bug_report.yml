@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A link (CodePen, StackBlitz) or the smallest HTML that shows the problem.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: scrollfx version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: "Firefox 140, Windows 11"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is scrollfx loaded?
+      options:
+        - CDN script tag
+        - npm import
+        - React component
+    validations:
+      required: true
