@@ -1,0 +1,19 @@
+[
+  {
+    "name": "npm build (ESM)",
+    "path": "dist/index.js",
+    "limit": "2.5 kB"
+  },
+  {
+    "name": "CDN build",
+    "path": "dist/scrollfx.global.js",
+    "rolldown": false,
+    "limit": "3 kB"
+  },
+  {
+    "name": "Styles",
+    "path": "dist/style.css",
+    "rolldown": false,
+    "limit": "4 kB"
+  }
+]
