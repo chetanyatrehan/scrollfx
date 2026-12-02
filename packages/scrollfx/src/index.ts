@@ -1,4 +1,4 @@
-export { type AnimationName, AOS_ANIMATIONS } from "./animations";
+export { type AnimationName, AOS_ANIMATIONS, MODERN_ANIMATIONS } from "./animations";
 export { EASINGS, type EasingName } from "./easing";
 export { destroy, init, refresh } from "./engine";
 export type { ScrollfxOptions } from "./options";

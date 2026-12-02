@@ -1,3 +1,4 @@
+import { EFFECTS, type Effect, type StyledElement } from "./effects";
 import {
   type ResolvedOptions,
   readElementOptions,
@@ -9,10 +10,11 @@ const READY_CLASS = "sfx-ready";
 const IN_CLASS = "sfx-in";
 const SELECTOR = "[data-scrollfx],[data-aos]";
 
-type StyledElement = HTMLElement | SVGElement;
-
 interface TrackedElement {
-  once: boolean;
+  options: ResolvedOptions;
+  effect: Effect | undefined;
+  /** Undoes the effect's DOM changes and stops its timers. */
+  undoEffect: (() => void) | undefined;
   offsetObserver: IntersectionObserver;
   /** True when the engine copied `data-aos` into `data-scrollfx`, so destroy() can undo it. */
   copiedAosName: boolean;
@@ -44,11 +46,24 @@ function stopObserving(element: StyledElement, entry: TrackedElement): void {
   state?.viewportObserver.unobserve(element);
 }
 
+function prefersReducedMotion(): boolean {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+}
+
 function reveal(element: Element): void {
-  if (!isStyled(element)) return;
+  // Both observers can report the same element; play it only once per entry.
+  if (!isStyled(element) || element.classList.contains(IN_CLASS)) return;
   element.classList.add(IN_CLASS);
   const entry = state?.tracked.get(element);
-  if (entry?.once) stopObserving(element, entry);
+  if (!entry) return;
+  entry.effect?.play?.(element, entry.options, prefersReducedMotion());
+  if (entry.options.once) stopObserving(element, entry);
+}
+
+function reset(element: Element): void {
+  if (!isStyled(element) || !element.classList.contains(IN_CLASS)) return;
+  element.classList.remove(IN_CLASS);
+  state?.tracked.get(element)?.effect?.rewind?.(element);
 }
 
 function onOffsetChange(entries: IntersectionObserverEntry[]): void {
@@ -74,7 +89,7 @@ function onViewportChange(entries: IntersectionObserverEntry[]): void {
     } else if (!entry.isIntersecting && isBelowViewport(entry)) {
       // Reset so it animates again when scrolled back into view.
       // Elements that left through the top stay visible, like in AOS.
-      entry.target.classList.remove(IN_CLASS);
+      reset(entry.target);
     }
   }
 }
@@ -102,8 +117,18 @@ function track(element: Element): void {
   element.style.setProperty("--sfx-delay", `${options.delay}ms`);
   element.style.setProperty("--sfx-easing", options.easing);
 
+  const effect = EFFECTS[element.getAttribute("data-scrollfx") ?? ""];
+  const undoEffect = effect?.setup(element);
+
   const offsetObserver = getOffsetObserver(state, options.offset);
-  state.tracked.set(element, { once: options.once, offsetObserver, copiedAosName });
+  state.tracked.set(element, {
+    options,
+    // An effect that declined the element (no text, no number) adds nothing; the CSS fade still runs.
+    effect: undoEffect ? effect : undefined,
+    undoEffect,
+    offsetObserver,
+    copiedAosName,
+  });
   offsetObserver.observe(element);
   state.viewportObserver.observe(element);
 }
@@ -116,6 +141,7 @@ function untrack(element: Element, restore: boolean): void {
 
   stopObserving(element, entry);
   state.tracked.delete(element);
+  entry.undoEffect?.();
 
   if (restore) {
     element.classList.remove(IN_CLASS);

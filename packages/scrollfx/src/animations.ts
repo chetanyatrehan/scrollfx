@@ -32,4 +32,23 @@ export const AOS_ANIMATIONS = [
   "flip-right",
 ] as const;
 
-export type AnimationName = (typeof AOS_ANIMATIONS)[number];
+/** Animations AOS does not have. */
+export const MODERN_ANIMATIONS = [
+  "blur-in",
+  "reveal-up",
+  "reveal-down",
+  "reveal-left",
+  "reveal-right",
+  "circle-reveal",
+  "rotate-in",
+  "skew-in",
+  "tilt-3d",
+  "bounce-in",
+  "text-letters",
+  "text-words",
+  "typewriter",
+  "counter",
+  "line-draw",
+] as const;
+
+export type AnimationName = (typeof AOS_ANIMATIONS)[number] | (typeof MODERN_ANIMATIONS)[number];
