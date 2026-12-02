@@ -38,7 +38,7 @@ npm run docs:dev     # local server with hot reload
 npm run docs:build   # production build into apps/docs/dist
 ```
 
-The site is deployed on Vercel. `vercel.json` holds the install and build commands, the output folder and the response headers, so the Vercel project needs no settings of its own. Every push to `main` deploys, and pull requests get a preview link.
+The site is deployed on Vercel with `apps/docs` as the project's root directory. `apps/docs/vercel.json` runs the install and build from the repository root and sets the output folder and response headers, so the Vercel project needs no settings of its own. Every push to `main` deploys, and pull requests get a preview link.
 
 ## Commit messages
 
