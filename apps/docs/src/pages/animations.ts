@@ -1,5 +1,5 @@
 import { type AnimationName, SPEED_PRESETS } from "@chetanyatrehan/scrollfx";
-import { ALL_ANIMATIONS, CATEGORIES, type Category, DESCRIPTIONS } from "../catalog";
+import { ALL_ANIMATIONS, CATEGORIES, type Category, DESCRIPTIONS, sampleKind } from "../catalog";
 import { copyFrom, highlight } from "../code";
 import { byId, h } from "../dom";
 import { sample } from "../samples";
@@ -20,7 +20,6 @@ interface Lane {
   name: AnimationName;
   category: Category;
   row: HTMLLIElement;
-  track: HTMLElement;
   toggle: HTMLButtonElement;
 }
 
@@ -140,11 +139,23 @@ function buildLanes(): void {
     const list = h("ul", { class: "lanes" });
     for (const name of category.names) {
       index += 1;
-      const track = h(
+      const stage = h(
         "div",
-        { class: "lane-track", "aria-hidden": "true" },
+        { class: "lane-stage", "aria-hidden": "true" },
         sample(name, ms, "mini"),
       );
+      const track = h("div", { class: "lane-track" }, stage);
+      // Scroll-linked samples follow the scroll, so there is nothing to replay.
+      if (sampleKind(name) !== "scroll") {
+        const replay = h(
+          "button",
+          { type: "button", class: "lane-replay", "aria-label": `Replay ${name}`, title: "Replay" },
+          "↻",
+        );
+        // A fresh element is picked up by the engine and plays from the start.
+        replay.addEventListener("click", () => stage.replaceChildren(sample(name, ms, "mini")));
+        track.append(replay);
+      }
       const toggle = h(
         "button",
         {
@@ -163,12 +174,8 @@ function buildLanes(): void {
         track,
         toggle,
       );
-      const lane: Lane = { name, category, row, track, toggle };
+      const lane: Lane = { name, category, row, toggle };
       toggle.addEventListener("click", () => openLane(lane));
-      // Hovering a lane replays it with a fresh element.
-      row.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") track.replaceChildren(sample(name, ms, "mini"));
-      });
       lanes.set(name, lane);
       list.append(row);
     }

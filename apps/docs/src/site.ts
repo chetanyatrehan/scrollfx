@@ -17,7 +17,8 @@ export function startSite(): void {
   setUpCopyButtons();
 
   // Replay: an element animates again each time it is scrolled back into view from below.
-  init({ once: false });
+  // mirror: animations also play again when scrolling back up.
+  init({ once: false, mirror: true });
   // Tells the boot script in <head> that the page started, so it keeps elements hidden.
   document.documentElement.setAttribute("data-site-started", "");
 }

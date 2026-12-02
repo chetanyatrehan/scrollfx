@@ -96,6 +96,33 @@
   display: none;
 }
 
+/* Replay: a small square in the track's corner. */
+.lane-replay {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font: 500 15px / 1 var(--sans);
+  cursor: pointer;
+}
+
+.lane-replay:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.lane-replay:active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
 .lane-toggle {
   height: 36px;
   padding: 0 14px;
