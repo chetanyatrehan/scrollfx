@@ -25,6 +25,7 @@ export function wrapText(element: StyledElement): WrappedText | undefined {
   reader.textContent = text;
 
   const visual = document.createElement("span");
+  visual.className = "sfx-visual";
   visual.setAttribute("aria-hidden", "true");
 
   element.replaceChildren(reader, visual);

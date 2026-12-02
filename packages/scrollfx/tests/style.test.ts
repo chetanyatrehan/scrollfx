@@ -41,6 +41,10 @@ describe("style.css", () => {
     expect(css).toMatch(/@keyframes sfx-fade \{\s*from \{\s*opacity: 0;\s*\}\s*\}/);
   });
 
+  it("keeps the animated text copy out of text selection, so copying gives the text once", () => {
+    expect(css).toMatch(/\.sfx-visual \{\s*user-select: none;/);
+  });
+
   it("never hides scroll-linked elements", () => {
     const exclusions = css.match(/\[data-scrollfx\]:not\(\s*:where\(([^)]*)\)/)?.[1] ?? "";
     for (const name of SCROLL_ANIMATIONS) {

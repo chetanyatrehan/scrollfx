@@ -490,6 +490,14 @@
   }
 }
 
+/*
+ * The animated copy cannot be selected, so copying the text gives the
+ * screen-reader copy once instead of both copies one after the other.
+ */
+.sfx-visual {
+  user-select: none;
+}
+
 /* Screen-reader copy of split or typed text. */
 .sfx-sr {
   position: absolute;

@@ -28,6 +28,11 @@ describe("wrapText", () => {
     expect(wrapped?.visual.getAttribute("aria-hidden")).toBe("true");
   });
 
+  it("marks the animated copy so the stylesheet can exclude it from text selection", () => {
+    const heading = element("<h1>Hello world</h1>");
+    expect(wrapText(heading)?.visual.className).toBe("sfx-visual");
+  });
+
   it("leaves elements with nested markup alone", () => {
     const paragraph = element("<p>Read <a href='#'>more</a></p>");
     expect(wrapText(paragraph)).toBeUndefined();
