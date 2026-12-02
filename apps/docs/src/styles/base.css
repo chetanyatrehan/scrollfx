@@ -270,6 +270,7 @@ main {
 
 .footer-mark {
   margin: 32px 0 40px;
+  text-align: center;
   font-size: clamp(4rem, 17vw, 15rem);
   line-height: 0.8;
 }
@@ -562,6 +563,12 @@ td code {
 
   .page-head {
     padding-block: 56px 40px;
+  }
+
+  /* Long lines scroll under the corner Copy button on phones, so the code starts below it. */
+  .code-block > .copy-button + pre.code {
+    padding-top: 56px;
+    padding-right: 20px;
   }
 
   .site-footer {
