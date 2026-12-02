@@ -11,6 +11,11 @@ export interface ScrollfxOptions {
   easing?: EasingName | (string & {});
   /** Animate only the first time the element enters the viewport. Default: false. */
   once?: boolean;
+  /**
+   * Also animate again when scrolling back up. An element resets once it is a
+   * full screen above the viewport, so the reset is never seen. Default: false.
+   */
+  mirror?: boolean;
   /** Distance in px from the bottom of the viewport at which the animation starts. Default: 120. */
   offset?: number;
   /**
@@ -25,6 +30,7 @@ export interface ResolvedOptions {
   delay: number;
   easing: string;
   once: boolean;
+  mirror: boolean;
   offset: number;
   /** `null` means each group effect picks its own gap from the duration. */
   stagger: number | null;
@@ -35,6 +41,7 @@ export const DEFAULT_OPTIONS: ResolvedOptions = {
   delay: 0,
   easing: EASINGS.smooth,
   once: false,
+  mirror: false,
   offset: 120,
   stagger: null,
 };
@@ -79,6 +86,7 @@ export function resolveGlobalOptions(options: ScrollfxOptions = {}): ResolvedOpt
     delay: clampOr(options.delay, MAX_DELAY, DEFAULT_OPTIONS.delay),
     easing: resolveEasing(options.easing, DEFAULT_OPTIONS.easing),
     once: typeof options.once === "boolean" ? options.once : DEFAULT_OPTIONS.once,
+    mirror: typeof options.mirror === "boolean" ? options.mirror : DEFAULT_OPTIONS.mirror,
     offset: resolveOffset(options.offset, DEFAULT_OPTIONS.offset),
     stagger: clampOr(options.stagger, MAX_STAGGER, DEFAULT_OPTIONS.stagger),
   };
@@ -101,6 +109,7 @@ export function readElementOptions(element: Element, defaults: ResolvedOptions):
     delay: clampOr(readAttribute(element, "delay"), MAX_DELAY, defaults.delay),
     easing: resolveEasing(readAttribute(element, "easing"), defaults.easing),
     once: resolveBoolean(readAttribute(element, "once"), defaults.once),
+    mirror: resolveBoolean(readAttribute(element, "mirror"), defaults.mirror),
     offset: resolveOffset(readAttribute(element, "offset"), defaults.offset),
     stagger: clampOr(element.getAttribute("data-scrollfx-stagger"), MAX_STAGGER, defaults.stagger),
   };

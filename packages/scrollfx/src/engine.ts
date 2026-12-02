@@ -33,6 +33,13 @@ interface EngineState {
    * end of the page), and resets elements that leave through the bottom.
    */
   viewportObserver: IntersectionObserver;
+  /**
+   * For `mirror` elements: watches an area that reaches one screen above the
+   * viewport, and resets elements that leave it through the top. Resetting
+   * that far up means the hidden state is never seen, and an element's start
+   * position (for example 50px lower for fade-up) cannot pull it back into view.
+   */
+  mirrorObserver: IntersectionObserver;
   mutationObserver: MutationObserver | undefined;
 }
 
@@ -46,6 +53,7 @@ function stopObserving(element: StyledElement, entry: TrackedElement): void {
   if (!entry.offsetObserver) return;
   entry.offsetObserver.unobserve(element);
   state?.viewportObserver.unobserve(element);
+  state?.mirrorObserver.unobserve(element);
 }
 
 function prefersReducedMotion(): boolean {
@@ -96,6 +104,15 @@ function onViewportChange(entries: IntersectionObserverEntry[]): void {
   }
 }
 
+function onMirrorChange(entries: IntersectionObserverEntry[]): void {
+  for (const entry of entries) {
+    const areaTop = entry.rootBounds?.top ?? -window.innerHeight;
+    if (!entry.isIntersecting && entry.boundingClientRect.bottom <= areaTop) {
+      reset(entry.target);
+    }
+  }
+}
+
 function getOffsetObserver(current: EngineState, offset: number): IntersectionObserver {
   let observer = current.offsetObservers.get(offset);
   if (!observer) {
@@ -137,6 +154,7 @@ function track(element: Element): void {
   if (offsetObserver) {
     offsetObserver.observe(element);
     state.viewportObserver.observe(element);
+    if (options.mirror && !options.once) state.mirrorObserver.observe(element);
   }
 }
 
@@ -196,6 +214,7 @@ export function init(options: ScrollfxOptions = {}): void {
     tracked: new Map(),
     offsetObservers: new Map(),
     viewportObserver: new IntersectionObserver(onViewportChange, { threshold: [0, 1] }),
+    mirrorObserver: new IntersectionObserver(onMirrorChange, { rootMargin: "100% 0px 0px 0px" }),
     mutationObserver:
       typeof MutationObserver === "undefined" ? undefined : new MutationObserver(onMutations),
   };
@@ -220,6 +239,7 @@ export function destroy(): void {
   for (const element of [...state.tracked.keys()]) untrack(element, true);
   for (const observer of state.offsetObservers.values()) observer.disconnect();
   state.viewportObserver.disconnect();
+  state.mirrorObserver.disconnect();
   state.mutationObserver?.disconnect();
   document.documentElement.removeAttribute(READY_ATTRIBUTE);
   state = null;

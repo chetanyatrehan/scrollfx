@@ -25,6 +25,7 @@ describe("resolveGlobalOptions", () => {
         delay: 200,
         easing: "ease-in",
         once: true,
+        mirror: true,
         offset: 50,
         stagger: 80,
       }),
@@ -33,6 +34,7 @@ describe("resolveGlobalOptions", () => {
       delay: 200,
       easing: "ease-in",
       once: true,
+      mirror: true,
       offset: 50,
       stagger: 80,
     });
@@ -85,6 +87,7 @@ describe("readElementOptions", () => {
       delay: 300,
       easing: EASINGS.bounce,
       once: true,
+      mirror: false,
       offset: 0,
       stagger: 60,
     });
@@ -97,6 +100,7 @@ describe("readElementOptions", () => {
         "data-aos-delay": "100",
         "data-aos-easing": "ease-out-back",
         "data-aos-once": "true",
+        "data-aos-mirror": "true",
         "data-aos-offset": "200",
       }),
       defaults,
@@ -106,6 +110,7 @@ describe("readElementOptions", () => {
       delay: 100,
       easing: EASINGS["ease-out-back"],
       once: true,
+      mirror: true,
       offset: 200,
       stagger: null,
     });

@@ -34,14 +34,19 @@ class FakeIntersectionObserver {
     this.observed.clear();
   }
 
-  report(element: Element, change: { isIntersecting: boolean; ratio?: number; top?: number }) {
+  report(
+    element: Element,
+    change: { isIntersecting: boolean; ratio?: number; top?: number; bottom?: number },
+  ) {
     if (!this.observed.has(element)) return;
+    // The mirror observer's area starts one screen above the viewport.
+    const areaTop = this.rootMargin.startsWith("100%") ? -VIEWPORT_HEIGHT : 0;
     const entry = {
       target: element,
       isIntersecting: change.isIntersecting,
       intersectionRatio: change.ratio ?? (change.isIntersecting ? 0.5 : 0),
-      boundingClientRect: { top: change.top ?? 0 },
-      rootBounds: { bottom: VIEWPORT_HEIGHT },
+      boundingClientRect: { top: change.top ?? 0, bottom: change.bottom ?? 0 },
+      rootBounds: { top: areaTop, bottom: VIEWPORT_HEIGHT },
     } as unknown as IntersectionObserverEntry;
     this.callback([entry], this as unknown as IntersectionObserver);
   }
@@ -52,6 +57,8 @@ const offsetObserver = (margin = "0px 0px -120px 0px") =>
   FakeIntersectionObserver.instances.find((o) => o.rootMargin === margin);
 const viewportObserver = () =>
   FakeIntersectionObserver.instances.find((o) => o.thresholds.includes(1));
+const mirrorObserver = () =>
+  FakeIntersectionObserver.instances.find((o) => o.rootMargin.startsWith("100%"));
 
 function addElement(attributes: Record<string, string>): HTMLElement {
   const div = document.createElement("div");
@@ -155,6 +162,42 @@ describe("revealing", () => {
     expect(offsetObserver()?.observed.has(element)).toBe(false);
     expect(viewportObserver()?.observed.has(element)).toBe(false);
     expect(element.hasAttribute("data-sfx-in")).toBe(true);
+  });
+});
+
+describe("mirror", () => {
+  it("is off by default, so elements are not watched above the viewport", () => {
+    const element = addElement({ "data-scrollfx": "fade-up" });
+    init();
+    expect(mirrorObserver()?.observed.has(element)).toBe(false);
+  });
+
+  it("resets an element a full screen above the viewport, so scrolling up replays it", () => {
+    const element = addElement({ "data-scrollfx": "fade-up" });
+    init({ mirror: true });
+    offsetObserver()?.report(element, { isIntersecting: true });
+    mirrorObserver()?.report(element, { isIntersecting: false, bottom: -VIEWPORT_HEIGHT - 10 });
+    expect(element.hasAttribute("data-sfx-in")).toBe(false);
+  });
+
+  it("does not report an element below the viewport as above it", () => {
+    const element = addElement({ "data-scrollfx": "fade-up" });
+    init({ mirror: true });
+    offsetObserver()?.report(element, { isIntersecting: true });
+    mirrorObserver()?.report(element, { isIntersecting: false, top: 900, bottom: 1000 });
+    expect(element.hasAttribute("data-sfx-in")).toBe(true);
+  });
+
+  it("can be turned on per element with data-aos-mirror", () => {
+    const element = addElement({ "data-aos": "fade-up", "data-aos-mirror": "true" });
+    init();
+    expect(mirrorObserver()?.observed.has(element)).toBe(true);
+  });
+
+  it("does not apply to once elements", () => {
+    const element = addElement({ "data-scrollfx": "fade-up", "data-scrollfx-once": "" });
+    init({ mirror: true });
+    expect(mirrorObserver()?.observed.has(element)).toBe(false);
   });
 });
 

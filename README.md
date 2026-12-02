@@ -60,7 +60,7 @@ import "@chetanyatrehan/scrollfx/style.css";
 ## Migrating from AOS
 
 1. Replace the AOS `<link>` and `<script>` tags with the two scrollfx tags above. Remove the AOS stylesheet completely: it hides `[data-aos]` elements until AOS itself shows them, so with it still on the page those elements stay invisible.
-2. Keep your HTML. `data-aos`, `data-aos-duration`, `-delay`, `-easing`, `-once` and `-offset` are all read.
+2. Keep your HTML. `data-aos`, `data-aos-duration`, `-delay`, `-easing`, `-once`, `-mirror` and `-offset` are all read.
 3. Keep your `AOS.init({...})` call. The CDN build answers `AOS.init()` and `AOS.refresh()`.
 
 With npm, replace `AOS.init(options)` with `init(options)` from scrollfx. The option names are the same.
@@ -78,6 +78,7 @@ Set them for the whole page with `init()`, or per element with an attribute. Att
 | `delay`    | `data-scrollfx-delay`    | `0`      | 0–3000 ms                                                               |
 | `easing`   | `data-scrollfx-easing`   | `smooth` | Any [named easing](#easings) or a CSS `cubic-bezier()`                  |
 | `once`     | `data-scrollfx-once`     | `false`  | `true`: animate only the first time. `false`: replay when scrolled back |
+| `mirror`   | `data-scrollfx-mirror`   | `false`  | `true`: also replay when scrolling back up                              |
 | `offset`   | `data-scrollfx-offset`   | `120`    | Pixels above the bottom of the screen where the animation starts        |
 | `stagger`  | `data-scrollfx-stagger`  | auto     | 0–1000 ms between items of a [group effect](#group-effects-3)           |
 
