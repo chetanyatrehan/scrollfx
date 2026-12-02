@@ -9,7 +9,8 @@ const prefixSelectors = [...css.matchAll(/\[data-scrollfx\^="([^"]+)"\]/g)].map(
 );
 
 describe("style.css", () => {
-  it.each(AOS_ANIMATIONS)("has a rule for %s", (name) => {
+  // "fade" is the base reveal (opacity only), so it needs no rule of its own.
+  it.each(AOS_ANIMATIONS.filter((name) => name !== "fade"))("has a rule for %s", (name) => {
     const hasExactRule = exactSelectors.has(`[data-scrollfx="${name}"]`);
     const hasPrefixRule = prefixSelectors.some((prefix) => prefix && name.startsWith(prefix));
     expect(hasExactRule || hasPrefixRule).toBe(true);
@@ -24,6 +25,13 @@ describe("style.css", () => {
   });
 
   it("removes motion when the user prefers reduced motion", () => {
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[^}]*transform: none !important/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[^}]*animation: sfx-fade/);
+    expect(css).toMatch(/@keyframes sfx-fade \{\s*from \{\s*opacity: 0;\s*\}\s*\}/);
+  });
+
+  it("never hides elements with a transform, which would skew IntersectionObserver", () => {
+    const hiddenRule = css.match(/\.sfx-ready \[data-scrollfx\] \{([^}]*)\}/)?.[1] ?? "";
+    expect(hiddenRule).toContain("opacity: 0");
+    expect(hiddenRule).not.toContain("transform");
   });
 });

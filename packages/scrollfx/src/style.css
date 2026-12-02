@@ -6,133 +6,143 @@
  * --sfx-duration, --sfx-delay and --sfx-easing on every tracked element, and
  * adds .sfx-in when the element should be shown.
  *
+ * The hidden state is only `opacity: 0`, never a transform. IntersectionObserver
+ * measures the transformed box, so a hidden element shifted by 100% (or clipped
+ * by an overflow: hidden parent) would trigger late or never. Movement happens
+ * only inside the reveal animation.
+ *
  * Only opacity and transform are animated: browsers run both on the compositor
  * without layout or paint work, which keeps scrolling smooth.
  */
 
 .sfx-ready [data-scrollfx] {
-  transition-property: opacity, transform;
-  transition-duration: var(--sfx-duration, 900ms);
-  transition-delay: var(--sfx-delay, 0ms);
-  transition-timing-function: var(--sfx-easing, cubic-bezier(0.2, 0.7, 0.2, 1));
+  opacity: 0;
+}
+
+.sfx-ready [data-scrollfx].sfx-in {
+  opacity: 1;
+  animation: sfx-reveal var(--sfx-duration, 900ms) var(--sfx-easing, ease) var(--sfx-delay, 0ms)
+    both;
+}
+
+/* Each animation only sets where it starts from. */
+@keyframes sfx-reveal {
+  from {
+    opacity: var(--sfx-from-opacity, 0);
+    transform: var(--sfx-from, none);
+  }
+  to {
+    opacity: 1;
+    transform: var(--sfx-to, none);
+  }
 }
 
 /* Fade */
-.sfx-ready [data-scrollfx^="fade"] {
-  opacity: 0;
-}
 .sfx-ready [data-scrollfx="fade-up"] {
-  transform: translate3d(0, 50px, 0);
+  --sfx-from: translate3d(0, 50px, 0);
 }
 .sfx-ready [data-scrollfx="fade-down"] {
-  transform: translate3d(0, -50px, 0);
+  --sfx-from: translate3d(0, -50px, 0);
 }
 .sfx-ready [data-scrollfx="fade-left"] {
-  transform: translate3d(60px, 0, 0);
+  --sfx-from: translate3d(60px, 0, 0);
 }
 .sfx-ready [data-scrollfx="fade-right"] {
-  transform: translate3d(-60px, 0, 0);
+  --sfx-from: translate3d(-60px, 0, 0);
 }
 .sfx-ready [data-scrollfx="fade-up-right"] {
-  transform: translate3d(-50px, 50px, 0);
+  --sfx-from: translate3d(-50px, 50px, 0);
 }
 .sfx-ready [data-scrollfx="fade-up-left"] {
-  transform: translate3d(50px, 50px, 0);
+  --sfx-from: translate3d(50px, 50px, 0);
 }
 .sfx-ready [data-scrollfx="fade-down-right"] {
-  transform: translate3d(-50px, -50px, 0);
+  --sfx-from: translate3d(-50px, -50px, 0);
 }
 .sfx-ready [data-scrollfx="fade-down-left"] {
-  transform: translate3d(50px, -50px, 0);
+  --sfx-from: translate3d(50px, -50px, 0);
 }
 
 /* Zoom */
-.sfx-ready [data-scrollfx^="zoom"] {
-  opacity: 0;
-}
 .sfx-ready [data-scrollfx="zoom-in"] {
-  transform: scale(0.6);
+  --sfx-from: scale(0.6);
 }
 .sfx-ready [data-scrollfx="zoom-in-up"] {
-  transform: translate3d(0, 60px, 0) scale(0.6);
+  --sfx-from: translate3d(0, 60px, 0) scale(0.6);
 }
 .sfx-ready [data-scrollfx="zoom-in-down"] {
-  transform: translate3d(0, -60px, 0) scale(0.6);
+  --sfx-from: translate3d(0, -60px, 0) scale(0.6);
 }
 .sfx-ready [data-scrollfx="zoom-in-left"] {
-  transform: translate3d(60px, 0, 0) scale(0.6);
+  --sfx-from: translate3d(60px, 0, 0) scale(0.6);
 }
 .sfx-ready [data-scrollfx="zoom-in-right"] {
-  transform: translate3d(-60px, 0, 0) scale(0.6);
+  --sfx-from: translate3d(-60px, 0, 0) scale(0.6);
 }
 .sfx-ready [data-scrollfx="zoom-out"] {
-  transform: scale(1.4);
+  --sfx-from: scale(1.4);
 }
 .sfx-ready [data-scrollfx="zoom-out-up"] {
-  transform: translate3d(0, 60px, 0) scale(1.4);
+  --sfx-from: translate3d(0, 60px, 0) scale(1.4);
 }
 .sfx-ready [data-scrollfx="zoom-out-down"] {
-  transform: translate3d(0, -60px, 0) scale(1.4);
+  --sfx-from: translate3d(0, -60px, 0) scale(1.4);
 }
 .sfx-ready [data-scrollfx="zoom-out-left"] {
-  transform: translate3d(60px, 0, 0) scale(1.4);
+  --sfx-from: translate3d(60px, 0, 0) scale(1.4);
 }
 .sfx-ready [data-scrollfx="zoom-out-right"] {
-  transform: translate3d(-60px, 0, 0) scale(1.4);
+  --sfx-from: translate3d(-60px, 0, 0) scale(1.4);
 }
 
-/* Slide: moves by the element's own size, without fading. */
+/* Slide: moves by the element's own size without fading, like AOS. */
+.sfx-ready [data-scrollfx^="slide"] {
+  --sfx-from-opacity: 1;
+}
 .sfx-ready [data-scrollfx="slide-up"] {
-  transform: translate3d(0, 100%, 0);
+  --sfx-from: translate3d(0, 100%, 0);
 }
 .sfx-ready [data-scrollfx="slide-down"] {
-  transform: translate3d(0, -100%, 0);
+  --sfx-from: translate3d(0, -100%, 0);
 }
 .sfx-ready [data-scrollfx="slide-left"] {
-  transform: translate3d(100%, 0, 0);
+  --sfx-from: translate3d(100%, 0, 0);
 }
 .sfx-ready [data-scrollfx="slide-right"] {
-  transform: translate3d(-100%, 0, 0);
+  --sfx-from: translate3d(-100%, 0, 0);
 }
 
-/* Flip: the end state keeps the same perspective so the rotation interpolates cleanly. */
+/* Flip: start and end share the same perspective so the rotation interpolates cleanly. */
 .sfx-ready [data-scrollfx^="flip"] {
+  --sfx-from-opacity: 1;
   backface-visibility: hidden;
 }
 .sfx-ready [data-scrollfx="flip-up"] {
-  transform: perspective(600px) rotateX(-90deg);
+  --sfx-from: perspective(600px) rotateX(-90deg);
+  --sfx-to: perspective(600px) rotateX(0deg);
 }
 .sfx-ready [data-scrollfx="flip-down"] {
-  transform: perspective(600px) rotateX(90deg);
+  --sfx-from: perspective(600px) rotateX(90deg);
+  --sfx-to: perspective(600px) rotateX(0deg);
 }
 .sfx-ready [data-scrollfx="flip-left"] {
-  transform: perspective(600px) rotateY(-90deg);
+  --sfx-from: perspective(600px) rotateY(-90deg);
+  --sfx-to: perspective(600px) rotateY(0deg);
 }
 .sfx-ready [data-scrollfx="flip-right"] {
-  transform: perspective(600px) rotateY(90deg);
-}
-
-/* Shown state */
-.sfx-ready [data-scrollfx].sfx-in {
-  opacity: 1;
-  transform: none;
-}
-.sfx-ready [data-scrollfx="flip-up"].sfx-in,
-.sfx-ready [data-scrollfx="flip-down"].sfx-in {
-  transform: perspective(600px) rotateX(0deg);
-}
-.sfx-ready [data-scrollfx="flip-left"].sfx-in,
-.sfx-ready [data-scrollfx="flip-right"].sfx-in {
-  transform: perspective(600px) rotateY(0deg);
+  --sfx-from: perspective(600px) rotateY(90deg);
+  --sfx-to: perspective(600px) rotateY(0deg);
 }
 
 /* Reduced motion: no movement, only a short fade. */
 @media (prefers-reduced-motion: reduce) {
-  .sfx-ready [data-scrollfx] {
-    /* biome-ignore lint/complexity/noImportantStyles: must beat every animation's transform, including the more specific shown-state rules. */
-    transform: none !important;
-    transition-property: opacity;
-    transition-duration: 200ms;
-    transition-delay: 0ms;
+  .sfx-ready [data-scrollfx].sfx-in {
+    animation: sfx-fade 200ms ease both;
+  }
+}
+
+@keyframes sfx-fade {
+  from {
+    opacity: 0;
   }
 }

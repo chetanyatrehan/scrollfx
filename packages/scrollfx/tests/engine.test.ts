@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { destroy, init, refresh } from "../src/engine";
 
+const VIEWPORT_HEIGHT = 800;
+
 /**
  * jsdom has no IntersectionObserver. This stand-in records what is observed and
  * lets a test report an element as entering or leaving.
@@ -39,6 +41,7 @@ class FakeIntersectionObserver {
       isIntersecting: change.isIntersecting,
       intersectionRatio: change.ratio ?? (change.isIntersecting ? 0.5 : 0),
       boundingClientRect: { top: change.top ?? 0 },
+      rootBounds: { bottom: VIEWPORT_HEIGHT },
     } as unknown as IntersectionObserverEntry;
     this.callback([entry], this as unknown as IntersectionObserver);
   }
@@ -127,6 +130,14 @@ describe("revealing", () => {
     offsetObserver()?.report(element, { isIntersecting: true });
     viewportObserver()?.report(element, { isIntersecting: false, top: 900 });
     expect(element.classList.contains("sfx-in")).toBe(false);
+  });
+
+  it("does not reset an element that is still partly on screen, such as mid-slide", () => {
+    const element = addElement({ "data-scrollfx": "slide-up" });
+    init();
+    offsetObserver()?.report(element, { isIntersecting: true });
+    viewportObserver()?.report(element, { isIntersecting: false, top: 700 });
+    expect(element.classList.contains("sfx-in")).toBe(true);
   });
 
   it("keeps an element visible when it leaves through the top", () => {

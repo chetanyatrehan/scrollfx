@@ -57,12 +57,22 @@ function onOffsetChange(entries: IntersectionObserverEntry[]): void {
   }
 }
 
+/**
+ * True only when the whole element is under the viewport. A slide animation can
+ * briefly move an element out of view (or behind an overflow: hidden parent)
+ * while it is still on screen; that must not count as leaving.
+ */
+function isBelowViewport(entry: IntersectionObserverEntry): boolean {
+  const viewportBottom = entry.rootBounds?.bottom ?? window.innerHeight;
+  return entry.boundingClientRect.top >= viewportBottom;
+}
+
 function onViewportChange(entries: IntersectionObserverEntry[]): void {
   for (const entry of entries) {
     if (entry.intersectionRatio >= 1) {
       reveal(entry.target);
-    } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
-      // Below the viewport: reset so it animates again when scrolled back into view.
+    } else if (!entry.isIntersecting && isBelowViewport(entry)) {
+      // Reset so it animates again when scrolled back into view.
       // Elements that left through the top stay visible, like in AOS.
       entry.target.classList.remove(IN_CLASS);
     }
